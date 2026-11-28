@@ -70,6 +70,8 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | ToggleToolbar | Toolbar, Burger | Buttons |
 | ActionBar | ActionBar | Buttons |
 | TextInput | TextInput, Textarea, PasswordInput, Input | Inputs |
+| InputGroup | Input groups: addons, currency, email, URL, phone | Inputs |
+| InputSections | Input sections: icons, Kbd, loader, clear, units | Inputs |
 | NumberInput | NumberInput, MaskInput, PhoneInput, PinInput | Inputs |
 | Select | Select, MultiSelect, Autocomplete, TagsInput, NativeSelect | Combobox |
 | SelectDropdown | Select (open) | Combobox |

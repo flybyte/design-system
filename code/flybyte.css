@@ -172,6 +172,24 @@
 .mantine-Input-input { background: var(--fb-input); border-color: var(--fb-border); color: var(--fb-text); }
 .mantine-Input-input:focus, .mantine-Input-input:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
 .mantine-Input-input[data-error] { border-color: var(--fb-err); }
+/* Input group (.fb-ig): one bordered field made of segments — addons (text / icon), inputs, selects, icon buttons */
+.fb-ig { display: flex; align-items: stretch; height: 36px; background: var(--fb-input); border: 1px solid var(--fb-border); border-radius: var(--mantine-radius-sm); overflow: hidden; }
+.fb-ig:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
+.fb-ig[data-error] { border-color: var(--fb-err); }
+.fb-ig > * { flex: none; }
+.fb-ig > * + * { border-left: 1px solid var(--fb-border); }
+.fb-ig > .mantine-TextInput-root, .fb-ig > .mantine-NumberInput-root, .fb-ig > .mantine-PasswordInput-root { flex: 1; min-width: 0; }
+.fb-ig .mantine-Input-input { height: 34px; min-height: 34px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.fb-ig .mantine-Select-root .mantine-Input-input { background: var(--fb-band); }
+.fb-ig-addon { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--fb-band); color: var(--fb-dimmed); font-size: var(--mantine-font-size-sm); white-space: nowrap; user-select: none; }
+.fb-ig-addon[data-mono] { font-family: var(--font-mono); font-size: 12.5px; }
+.fb-ig > .mantine-ActionIcon-root { width: 36px; height: auto; min-height: 0; border-radius: 0; color: var(--fb-dimmed); }
+.fb-ig > .mantine-ActionIcon-root:hover { color: var(--fb-text); background: var(--fb-btn-hover); }
+/* In-field sections separated by a divider (units, prefixes inside the input) */
+.fb-sections-divided .mantine-Input-section { color: var(--fb-dimmed); font-size: var(--mantine-font-size-sm); }
+.fb-sections-divided .mantine-Input-section[data-position="left"] { border-right: 1px solid var(--fb-border); }
+.fb-sections-divided .mantine-Input-section[data-position="right"] { border-left: 1px solid var(--fb-border); }
+.fb-sections-divided .mantine-Input-input { padding-inline: calc(var(--input-left-section-width, 36px) + 10px) calc(var(--input-right-section-width, 36px) + 10px); }
 .mantine-InputWrapper-label, .mantine-Input-label { font-size: 13.5px; font-weight: 500; color: var(--fb-text); margin-bottom: 6px; }
 .mantine-InputWrapper-description { color: var(--fb-dimmed); font-size: 11.5px; }
 .mantine-InputWrapper-error { color: var(--fb-err); font-size: 11.5px; }

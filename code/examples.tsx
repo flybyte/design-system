@@ -33,7 +33,7 @@ import {
   IconStar, IconSun, IconTrash, IconUnderline, IconUpload, IconUser, IconUsers, IconX, IconWorld, IconFilter, IconRefresh,
   IconChartBar, IconTicket, IconApi, IconPlayerPlay, IconHistory, IconLink, IconListDetails, IconAlignLeft, IconAlignCenter,
   IconAlignRight, IconCode, IconTag, IconExternalLink, IconArrowUpRight, IconArrowDownRight,
-  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt,
+  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard,
 } from '@tabler/icons-react';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -299,6 +299,72 @@ function ComboboxMultiDemo() {
     </SimpleGrid>
   );
 }
+/* ---------- Input groups (addons) and input sections ---------- */
+const CURRENCIES = ['CHF', 'EUR', 'USD', 'GBP', 'JPY'];
+const COUNTRIES = [{ value: 'CH', label: '🇨🇭 +41' }, { value: 'DE', label: '🇩🇪 +49' }, { value: 'AT', label: '🇦🇹 +43' }, { value: 'US', label: '🇺🇸 +1' }, { value: 'GB', label: '🇬🇧 +44' }];
+/** Flybyte input group: segments share one border; addons are text or icons, inputs and selects go borderless inside. */
+function IG({ label, description, error, children }: { label?: string; description?: string; error?: string; children: React.ReactNode }) {
+  return (
+    <Input.Wrapper label={label} description={description} error={error}>
+      <div className="fb-ig" data-error={error ? true : undefined}>{children}</div>
+    </Input.Wrapper>
+  );
+}
+const Addon = ({ children, mono }: { children: React.ReactNode; mono?: boolean }) => <span className="fb-ig-addon" data-mono={mono || undefined}>{children}</span>;
+function InputGroupDemo() {
+  return (
+    <SimpleGrid cols={2} spacing="md" verticalSpacing="md">
+      <IG label="Amount">
+        <NumberInput aria-label="Amount" placeholder="0.00" decimalScale={2} fixedDecimalScale thousandSeparator="’" defaultValue={1250} />
+        <Select aria-label="Currency" data={CURRENCIES} defaultValue="CHF" w={88} allowDeselect={false} />
+      </IG>
+      <IG label="Website">
+        <Addon mono>https://</Addon><TextInput aria-label="Website" placeholder="flybyte.io" ff="monospace" />
+      </IG>
+      <IG label="Email address" description="Domain as free text">
+        <TextInput aria-label="Name" placeholder="name" /><Addon>@</Addon><TextInput aria-label="Domain" placeholder="example.com" />
+      </IG>
+      <IG label="Email address" description="Domain from a list">
+        <TextInput aria-label="Name" placeholder="name" defaultValue="jane" /><Addon>@</Addon>
+        <Select aria-label="Domain" data={['flybyte.io', 'flybyte.ch', 'example.com']} defaultValue="flybyte.io" w={150} allowDeselect={false} />
+      </IG>
+      <IG label="Phone">
+        <Select aria-label="Country code" data={COUNTRIES} defaultValue="CH" w={104} allowDeselect={false} />
+        <TextInput aria-label="Phone number" placeholder="79 123 45 67" />
+      </IG>
+      <IG label="Username">
+        <Addon>{I(IconUser, 14)}</Addon><TextInput aria-label="Username" placeholder="Username" />
+      </IG>
+      <IG label="Price">
+        <Addon>{I(IconClock, 14)}</Addon><Addon>{I(IconStar, 14)}</Addon><TextInput aria-label="Price" placeholder="Price" /><Addon>$</Addon><Addon>.00</Addon>
+      </IG>
+      <IG label="Keyword">
+        <TextInput aria-label="Keyword" placeholder="Keyword" /><ActionIcon variant="subtle" aria-label="Search">{I(IconSearch, 15)}</ActionIcon>
+      </IG>
+      <IG label="Vote">
+        <ActionIcon variant="subtle" aria-label="Accept">{I(IconCheck, 15)}</ActionIcon><TextInput aria-label="Vote" placeholder="Vote" /><ActionIcon variant="subtle" aria-label="Reject">{I(IconX, 15)}</ActionIcon>
+      </IG>
+      <IG label="Subdomain" error="This subdomain is taken.">
+        <TextInput aria-label="Subdomain" defaultValue="acme" ff="monospace" /><Addon mono>.flybyte.io</Addon>
+      </IG>
+    </SimpleGrid>
+  );
+}
+function InputSectionsDemo() {
+  const [card, setCard] = useState('4352');
+  return (
+    <SimpleGrid cols={2} spacing="md" verticalSpacing="md">
+      <TextInput label="Search" placeholder="Search for everything" leftSection={I(IconSearch, 14)} rightSection={<Kbd size="xs">⌘K</Kbd>} rightSectionWidth={48} />
+      <TextInput label="Loading" placeholder="Processing…" readOnly leftSection={null} rightSection={<Loader size={14} />} />
+      <TextInput label="Card (clearable)" value={card} onChange={(e) => setCard(e.currentTarget.value)} leftSection={I(IconCreditCard, 14)}
+        rightSection={card ? <CloseButton size="sm" aria-label="Clear" onClick={() => setCard('')} /> : null} />
+      <PasswordInput label="Password" defaultValue="supersecret" leftSection={I(IconLock, 14)} />
+      <TextInput label="In-field units" placeholder="In label" className="fb-sections-divided" leftSection="$" rightSection=".00" />
+      <TextInput label="Email" placeholder="you@example.com" leftSection={I(IconMail, 14)} rightSection={<ActionIcon variant="subtle" size="sm" aria-label="Send">{I(IconSend, 13)}</ActionIcon>} />
+    </SimpleGrid>
+  );
+}
+
 function CheckboxDemo() {
   return (
     <Col>
@@ -1111,7 +1177,7 @@ function ApiClientScreen() {
 /* =========================================================== REGISTRY & MOUNT */
 export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
-  TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
+  TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
   Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
   NavLink: NavLinkDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsPaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonEmptyDemo, LoadingOverlay: LoadingOverlayDemo,

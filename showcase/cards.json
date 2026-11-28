@@ -56,6 +56,20 @@
   "wide": false
  },
  {
+  "name": "InputGroup",
+  "group": "Inputs",
+  "height": 440,
+  "covers": "Input groups: addons, currency, email, URL, phone",
+  "wide": false
+ },
+ {
+  "name": "InputSections",
+  "group": "Inputs",
+  "height": 260,
+  "covers": "Input sections: icons, Kbd, loader, clear, units",
+  "wide": false
+ },
+ {
   "name": "NumberInput",
   "group": "Inputs",
   "height": 250,
