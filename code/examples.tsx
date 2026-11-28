@@ -482,11 +482,43 @@ function TabsDemo() {
     </Col>
   );
 }
-function BreadcrumbsPaginationDemo() {
+type Crumb = { label: string; icon?: any; hidden?: { label: string }[] };
+/** Flybyte breadcrumbs: links in fb-text-2 without underline, current page last in fb-text (aria-current), optional icons and a collapsed "…" menu. */
+function Crumbs({ items, sep = 'chevron' }: { items: Crumb[]; sep?: 'chevron' | 'slash' }) {
+  const separator = sep === 'slash' ? <span className="fb-crumb-sep">/</span> : <IconChevronRight size={13} stroke={1.75} className="fb-crumb-sep" />;
+  return (
+    <Breadcrumbs separator={separator} className="fb-crumbs" separatorMargin={6}>
+      {items.map((it, i) => {
+        const last = i === items.length - 1;
+        if (it.hidden) return (
+          <Menu key={i} position="bottom-start" withinPortal={false}>
+            <Menu.Target><UnstyledButton className="fb-crumb" aria-label="Show hidden path">{I(IconDots, 14)}</UnstyledButton></Menu.Target>
+            <Menu.Dropdown>{it.hidden.map((h) => <Menu.Item key={h.label}>{h.label}</Menu.Item>)}</Menu.Dropdown>
+          </Menu>
+        );
+        const content = <>{it.icon && I(it.icon, 14)}{it.label && <span>{it.label}</span>}</>;
+        return last
+          ? <span key={i} className="fb-crumb" aria-current="page">{content}</span>
+          : <Anchor key={i} href="#" className="fb-crumb" underline="never" aria-label={it.label ? undefined : 'Home'}>{content}</Anchor>;
+      })}
+    </Breadcrumbs>
+  );
+}
+function BreadcrumbsDemo() {
   return (
     <Col>
-      <div><L>Breadcrumbs</L><Breadcrumbs separator="›"><Anchor href="#">Home</Anchor><Anchor href="#">Projects</Anchor><Text size="sm">Website relaunch</Text></Breadcrumbs></div>
+      <div><L>Default — chevron separators, current page last</L><Crumbs items={[{ label: 'Home' }, { label: 'Users' }, { label: 'Documents' }, { label: 'Work' }, { label: 'Reports' }]} /></div>
+      <div><L>Home icon, item icons, collapsed middle (click …)</L><Crumbs items={[{ label: '', icon: IconHome }, { label: '', hidden: [{ label: 'Catalogue' }, { label: 'Shop' }] }, { label: 'Products' }, { label: 'Electronics', icon: IconBolt }, { label: 'Laptops' }, { label: 'Dell' }]} /></div>
+      <div><L>Slash separators</L><Crumbs sep="slash" items={[{ label: '', icon: IconHome }, { label: 'Products' }, { label: 'Electronics', icon: IconBolt }, { label: 'Laptops' }, { label: 'Dell' }]} /></div>
+      <div><L>Above a page title</L><Stack gap={4}><Crumbs items={[{ label: 'Wiki' }, { label: 'Engineering' }, { label: 'Deploying' }]} /><Title order={3}>Deploying</Title></Stack></div>
+    </Col>
+  );
+}
+function PaginationDemo() {
+  return (
+    <Col>
       <div><L>Pagination</L><Pagination total={12} defaultValue={3} /></div>
+      <div><L>With range summary (under tables)</L><Group justify="space-between" maw={620}><Text size="sm" c="dimmed">Showing 41–60 of 340</Text><Pagination total={17} defaultValue={3} size="sm" /></Group></div>
       <div><L>Anchor</L><Row><Anchor href="#">Inline link</Anchor><Anchor href="#" underline="hover">Hover underline</Anchor><Anchor href="#" c="var(--fb-primary)">Accent link</Anchor></Row></div>
     </Col>
   );
@@ -1214,7 +1246,7 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
   Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
-  NavLink: NavLinkDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsPaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
+  NavLink: NavLinkDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonEmptyDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,
   Badge: BadgeDemo, Avatar: AvatarIndicatorDemo, Card: CardPaperDemo, Table: TableDemo, Timeline: ListTimelineDemo, Accordion: AccordionSpoilerDemo, ThemeIcon: ThemeIconKbdDemo, Image: ImageMediaDemo, OverflowList: MarqueeOverflowScrollerDemo,

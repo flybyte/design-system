@@ -232,6 +232,14 @@
 .fb-tabs-closeable .mantine-Tabs-tab:is(:hover, :focus-visible, [data-active]) .fb-tab-close { opacity: 1; }
 .fb-tab-close:hover { color: var(--fb-text); background: var(--fb-btn-hover); }
 .fb-tab-add { align-self: center; margin-left: 4px; color: var(--fb-dimmed); }
+/* Breadcrumbs (.fb-crumbs): plain links, small chevron or slash separators, current page last */
+.fb-crumbs { font-size: var(--mantine-font-size-sm); flex-wrap: wrap; }
+.fb-crumb { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; margin: 0 -4px; border-radius: var(--mantine-radius-xs); color: var(--fb-text-2); font-size: var(--mantine-font-size-sm); line-height: 20px; text-decoration: none; background: none; }
+a.fb-crumb:hover, button.fb-crumb:hover { color: var(--fb-text); background: var(--fb-nav-hover); text-decoration: none; }
+.fb-crumb[aria-current="page"] { color: var(--fb-text); font-weight: 500; }
+.fb-crumb svg { flex: none; }
+.fb-crumb-sep { color: var(--fb-dimmed); }
+span.fb-crumb-sep { font-size: 13px; }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
 .mantine-Modal-header, .mantine-Drawer-header { background: var(--fb-body); }
 .mantine-Modal-title, .mantine-Drawer-title { font-size: 20px; font-weight: 700; }

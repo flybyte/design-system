@@ -170,8 +170,15 @@
  {
   "name": "Breadcrumbs",
   "group": "Navigation",
-  "height": 190,
-  "covers": "Breadcrumbs, Pagination, Anchor",
+  "height": 300,
+  "covers": "Breadcrumbs",
+  "wide": false
+ },
+ {
+  "name": "Pagination",
+  "group": "Navigation",
+  "height": 200,
+  "covers": "Pagination, Anchor",
   "wide": false
  },
  {
