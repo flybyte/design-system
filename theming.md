@@ -16,25 +16,25 @@ Accents are numbered: **1–10** are the original presets, **11–20** their dee
 
 | # | Preset | Key | Dark primary | Text on it | Light primary | Text on it |
 |---|---|---|---|---|---|---|
-| **1** | Blue | `fbBlue` | `#3c7bff` | white 3.8:1 | `#264fa3` | white 7.7:1 |
-| **2** | Green | `fbGreen` | `#2ec56b` | ink 7.4:1 | `#1d7e44` | white 5.1:1 |
-| **3** | Yellow | `fbYellow` | `#f5c518` | ink 10.2:1 | `#8e720e` | white 4.6:1 |
-| **4** | Orange | `fbOrange` | `#ff8a20` | ink 7.1:1 | `#a35814` | white 5.3:1 |
-| **5** | Red | `fbRed` | `#e53935` | white 4.2:1 | `#932422` | white 8.3:1 |
-| **6** | Pink | `fbPink` | `#d14bff` | white 3.4:1 | `#8630a3` | white 7.1:1 |
-| **7** | Violet | `fbViolet` | `#7c5cff` | white 4.3:1 | `#4f3ba3` | white 8.4:1 |
-| **8** | Cyan | `fbCyan` | `#19d3e6` | ink 9.1:1 | `#0f818c` | white 4.6:1 |
-| **9** | Coral | `fbCoral` | `#ff6c5a` | ink 6.0:1 | `#a3453a` | white 6.1:1 |
+| **1** | Red | `fbRed` | `#e53935` | white 4.2:1 | `#932422` | white 8.3:1 |
+| **2** | Coral | `fbCoral` | `#ff6c5a` | ink 6.0:1 | `#a3453a` | white 6.1:1 |
+| **3** | Orange | `fbOrange` | `#ff8a20` | ink 7.1:1 | `#a35814` | white 5.3:1 |
+| **4** | Yellow | `fbYellow` | `#f5c518` | ink 10.2:1 | `#8e720e` | white 4.6:1 |
+| **5** | Green | `fbGreen` | `#2ec56b` | ink 7.4:1 | `#1d7e44` | white 5.1:1 |
+| **6** | Cyan | `fbCyan` | `#19d3e6` | ink 9.1:1 | `#0f818c` | white 4.6:1 |
+| **7** | Blue | `fbBlue` | `#3c7bff` | white 3.8:1 | `#264fa3` | white 7.7:1 |
+| **8** | Violet | `fbViolet` | `#7c5cff` | white 4.3:1 | `#4f3ba3` | white 8.4:1 |
+| **9** | Pink | `fbPink` | `#d14bff` | white 3.4:1 | `#8630a3` | white 7.1:1 |
 | **10** | Gray | `fbGray` | `#a3aab4` | ink 7.1:1 | `#5c636d` | white 6.1:1 |
-| **11** | Blue deep | `fbBlueDeep` | `#2b59b8` | white 6.5:1 | `#1c3976` | white 11.1:1 |
-| **12** | Green deep | `fbGreenDeep` | `#218e4d` | white 4.2:1 | `#155b31` | white 8.2:1 |
-| **13** | Yellow deep | `fbYellowDeep` | `#b08e11` | white 3.1:1 | `#715b0b` | white 6.6:1 |
-| **14** | Orange deep | `fbOrangeDeep` | `#b86317` | white 4.3:1 | `#763f0f` | white 8.4:1 |
-| **15** | Red deep | `fbRedDeep` | `#a52926` | white 7.1:1 | `#6a1a18` | white 11.8:1 |
-| **16** | Pink deep | `fbPinkDeep` | `#9636b8` | white 6.0:1 | `#602376` | white 10.5:1 |
-| **17** | Violet deep | `fbVioletDeep` | `#5942b8` | white 7.3:1 | `#392a76` | white 11.9:1 |
-| **18** | Cyan deep | `fbCyanDeep` | `#1298a6` | white 3.5:1 | `#0c616a` | white 7.2:1 |
-| **19** | Coral deep | `fbCoralDeep` | `#b84e41` | white 5.0:1 | `#76322a` | white 9.3:1 |
+| **11** | Red deep | `fbRedDeep` | `#a52926` | white 7.1:1 | `#6a1a18` | white 11.8:1 |
+| **12** | Coral deep | `fbCoralDeep` | `#b84e41` | white 5.0:1 | `#76322a` | white 9.3:1 |
+| **13** | Orange deep | `fbOrangeDeep` | `#b86317` | white 4.3:1 | `#763f0f` | white 8.4:1 |
+| **14** | Yellow deep | `fbYellowDeep` | `#b08e11` | white 3.1:1 | `#715b0b` | white 6.6:1 |
+| **15** | Green deep | `fbGreenDeep` | `#218e4d` | white 4.2:1 | `#155b31` | white 8.2:1 |
+| **16** | Cyan deep | `fbCyanDeep` | `#1298a6` | white 3.5:1 | `#0c616a` | white 7.2:1 |
+| **17** | Blue deep | `fbBlueDeep` | `#2b59b8` | white 6.5:1 | `#1c3976` | white 11.1:1 |
+| **18** | Violet deep | `fbVioletDeep` | `#5942b8` | white 7.3:1 | `#392a76` | white 11.9:1 |
+| **19** | Pink deep | `fbPinkDeep` | `#9636b8` | white 6.0:1 | `#602376` | white 10.5:1 |
 | **20** | Gray deep | `fbGrayDeep` | `#6f767f` | white 4.6:1 | `#40454c` | white 9.7:1 |
 
 - Dark scheme uses the swatch itself; light uses shade 7 so white text stays ≥4.5:1.

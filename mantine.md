@@ -177,25 +177,25 @@ import {
 /** Accent presets, numbered 1-20 (1-10 the original presets, 11-20 their deep variants).
  *  Shade 4 = dark-scheme primary (the swatch), shade 7 = light-scheme primary. */
 export const FLYBYTE_ACCENTS = {
-  fbBlue: ['#ecf2ff', '#cedeff', '#a7c4ff', '#76a3ff', '#3c7bff', '#356ce0', '#2e5dc2', '#264fa3', '#1f4085', '#183166'], // 1. Blue
-  fbGreen: ['#eaf9f0', '#cbf0da', '#a1e5bc', '#6dd697', '#2ec56b', '#28ad5e', '#239651', '#1d7e44', '#186638', '#124f2b'], // 2. Green
-  fbYellow: ['#fef9e8', '#fcf0c5', '#fbe597', '#f8d65d', '#f5c518', '#d3a915', '#b08e11', '#8e720e', '#715b0b', '#534308'], // 3. Yellow
-  fbOrange: ['#fff3e9', '#ffe2c7', '#ffca9b', '#ffad63', '#ff8a20', '#e0791c', '#c26918', '#a35814', '#854811', '#66370d'], // 4. Orange
-  fbRed: ['#fcebeb', '#f8cecc', '#f3a6a4', '#ed7472', '#e53935', '#ca322f', '#ae2b28', '#932422', '#771e1c', '#5c1715'], // 5. Red
-  fbPink: ['#faedff', '#f3d2ff', '#eaaeff', '#df81ff', '#d14bff', '#b842e0', '#9f39c2', '#8630a3', '#6d2785', '#541e66'], // 6. Pink
-  fbViolet: ['#f2efff', '#ded6ff', '#c4b6ff', '#a38dff', '#7c5cff', '#6d51e0', '#5e46c2', '#4f3ba3', '#403085', '#322566'], // 7. Violet
-  fbCyan: ['#e8fbfc', '#c6f4f9', '#98ebf4', '#5ee0ee', '#19d3e6', '#16b8c8', '#129caa', '#0f818c', '#0c6771', '#094e55'], // 8. Cyan
-  fbCoral: ['#fff0ee', '#ffdad6', '#ffbdb5', '#ff988c', '#ff6c5a', '#e05f4f', '#c25244', '#a3453a', '#85382f', '#662b24'], // 9. Coral
+  fbRed: ['#fcebeb', '#f8cecc', '#f3a6a4', '#ed7472', '#e53935', '#ca322f', '#ae2b28', '#932422', '#771e1c', '#5c1715'], // 1. Red
+  fbCoral: ['#fff0ee', '#ffdad6', '#ffbdb5', '#ff988c', '#ff6c5a', '#e05f4f', '#c25244', '#a3453a', '#85382f', '#662b24'], // 2. Coral
+  fbOrange: ['#fff3e9', '#ffe2c7', '#ffca9b', '#ffad63', '#ff8a20', '#e0791c', '#c26918', '#a35814', '#854811', '#66370d'], // 3. Orange
+  fbYellow: ['#fef9e8', '#fcf0c5', '#fbe597', '#f8d65d', '#f5c518', '#d3a915', '#b08e11', '#8e720e', '#715b0b', '#534308'], // 4. Yellow
+  fbGreen: ['#eaf9f0', '#cbf0da', '#a1e5bc', '#6dd697', '#2ec56b', '#28ad5e', '#239651', '#1d7e44', '#186638', '#124f2b'], // 5. Green
+  fbCyan: ['#e8fbfc', '#c6f4f9', '#98ebf4', '#5ee0ee', '#19d3e6', '#16b8c8', '#129caa', '#0f818c', '#0c6771', '#094e55'], // 6. Cyan
+  fbBlue: ['#ecf2ff', '#cedeff', '#a7c4ff', '#76a3ff', '#3c7bff', '#356ce0', '#2e5dc2', '#264fa3', '#1f4085', '#183166'], // 7. Blue
+  fbViolet: ['#f2efff', '#ded6ff', '#c4b6ff', '#a38dff', '#7c5cff', '#6d51e0', '#5e46c2', '#4f3ba3', '#403085', '#322566'], // 8. Violet
+  fbPink: ['#faedff', '#f3d2ff', '#eaaeff', '#df81ff', '#d14bff', '#b842e0', '#9f39c2', '#8630a3', '#6d2785', '#541e66'], // 9. Pink
   fbGray: ['#f4f5f7', '#e8eaed', '#d4d7db', '#bcc1c8', '#a3aab4', '#868e96', '#707780', '#5c636d', '#4b525c', '#343a40'], // 10. Gray
-  fbBlueDeep: ['#eaeef8', '#cad6ed', '#a0b4df', '#6b8bcd', '#2b59b8', '#264ea2', '#21448c', '#1c3976', '#162e60', '#11244a'], // 11. Blue deep
-  fbGreenDeep: ['#e9f4ed', '#c8e3d2', '#9bccaf', '#64b082', '#218e4d', '#1d7d44', '#196c3b', '#155b31', '#114a28', '#0d391f'], // 12. Green deep
-  fbYellowDeep: ['#f7f4e7', '#ebe3c4', '#dbcc94', '#c8b058', '#b08e11', '#9b7d0f', '#866c0d', '#715b0b', '#5c4a09', '#463907'], // 13. Yellow deep
-  fbOrangeDeep: ['#f8efe8', '#edd8c5', '#dfb997', '#cd925d', '#b86317', '#a25714', '#8c4b11', '#763f0f', '#60330c', '#4a2809'], // 14. Orange deep
-  fbRedDeep: ['#f6eae9', '#e8cac9', '#d69f9d', '#c06967', '#a52926', '#912421', '#7d1f1d', '#6a1a18', '#561514', '#42100f'], // 15. Red deep
-  fbPinkDeep: ['#f4ebf8', '#e5cded', '#d0a5df', '#b572cd', '#9636b8', '#8430a2', '#72298c', '#602376', '#4e1c60', '#3c164a'], // 16. Pink deep
-  fbVioletDeep: ['#eeecf8', '#d6d0ed', '#b4aadf', '#8b7bcd', '#5942b8', '#4e3aa2', '#44328c', '#392a76', '#2e2260', '#241a4a'], // 17. Violet deep
-  fbCyanDeep: ['#e7f5f6', '#c4e5e9', '#94d1d7', '#59b7c1', '#1298a6', '#108692', '#0e747e', '#0c616a', '#094f56', '#073d42'], // 18. Cyan deep
-  fbCoralDeep: ['#f8edec', '#edd3d0', '#dfafaa', '#cd837a', '#b84e41', '#a24539', '#8c3b31', '#76322a', '#602922', '#4a1f1a'], // 19. Coral deep
+  fbRedDeep: ['#f6eae9', '#e8cac9', '#d69f9d', '#c06967', '#a52926', '#912421', '#7d1f1d', '#6a1a18', '#561514', '#42100f'], // 11. Red deep
+  fbCoralDeep: ['#f8edec', '#edd3d0', '#dfafaa', '#cd837a', '#b84e41', '#a24539', '#8c3b31', '#76322a', '#602922', '#4a1f1a'], // 12. Coral deep
+  fbOrangeDeep: ['#f8efe8', '#edd8c5', '#dfb997', '#cd925d', '#b86317', '#a25714', '#8c4b11', '#763f0f', '#60330c', '#4a2809'], // 13. Orange deep
+  fbYellowDeep: ['#f7f4e7', '#ebe3c4', '#dbcc94', '#c8b058', '#b08e11', '#9b7d0f', '#866c0d', '#715b0b', '#5c4a09', '#463907'], // 14. Yellow deep
+  fbGreenDeep: ['#e9f4ed', '#c8e3d2', '#9bccaf', '#64b082', '#218e4d', '#1d7d44', '#196c3b', '#155b31', '#114a28', '#0d391f'], // 15. Green deep
+  fbCyanDeep: ['#e7f5f6', '#c4e5e9', '#94d1d7', '#59b7c1', '#1298a6', '#108692', '#0e747e', '#0c616a', '#094f56', '#073d42'], // 16. Cyan deep
+  fbBlueDeep: ['#eaeef8', '#cad6ed', '#a0b4df', '#6b8bcd', '#2b59b8', '#264ea2', '#21448c', '#1c3976', '#162e60', '#11244a'], // 17. Blue deep
+  fbVioletDeep: ['#eeecf8', '#d6d0ed', '#b4aadf', '#8b7bcd', '#5942b8', '#4e3aa2', '#44328c', '#392a76', '#2e2260', '#241a4a'], // 18. Violet deep
+  fbPinkDeep: ['#f4ebf8', '#e5cded', '#d0a5df', '#b572cd', '#9636b8', '#8430a2', '#72298c', '#602376', '#4e1c60', '#3c164a'], // 19. Pink deep
   fbGrayDeep: ['#eceef0', '#d6d9dd', '#b3b8bf', '#8d939b', '#6f767f', '#5f656d', '#4f555c', '#40454c', '#33373d', '#24272c'], // 20. Gray deep
 } satisfies Record<string, MantineColorsTuple>;
 
@@ -211,25 +211,25 @@ export const FLYBYTE_SEMANTIC = {
 
 /** Numbered list for pickers and settings. */
 export const FLYBYTE_ACCENT_LIST = [
-  { number: 1, key: 'fbBlue', label: 'Blue' },
-  { number: 2, key: 'fbGreen', label: 'Green' },
-  { number: 3, key: 'fbYellow', label: 'Yellow' },
-  { number: 4, key: 'fbOrange', label: 'Orange' },
-  { number: 5, key: 'fbRed', label: 'Red' },
-  { number: 6, key: 'fbPink', label: 'Pink' },
-  { number: 7, key: 'fbViolet', label: 'Violet' },
-  { number: 8, key: 'fbCyan', label: 'Cyan' },
-  { number: 9, key: 'fbCoral', label: 'Coral' },
+  { number: 1, key: 'fbRed', label: 'Red' },
+  { number: 2, key: 'fbCoral', label: 'Coral' },
+  { number: 3, key: 'fbOrange', label: 'Orange' },
+  { number: 4, key: 'fbYellow', label: 'Yellow' },
+  { number: 5, key: 'fbGreen', label: 'Green' },
+  { number: 6, key: 'fbCyan', label: 'Cyan' },
+  { number: 7, key: 'fbBlue', label: 'Blue' },
+  { number: 8, key: 'fbViolet', label: 'Violet' },
+  { number: 9, key: 'fbPink', label: 'Pink' },
   { number: 10, key: 'fbGray', label: 'Gray' },
-  { number: 11, key: 'fbBlueDeep', label: 'Blue deep' },
-  { number: 12, key: 'fbGreenDeep', label: 'Green deep' },
-  { number: 13, key: 'fbYellowDeep', label: 'Yellow deep' },
-  { number: 14, key: 'fbOrangeDeep', label: 'Orange deep' },
-  { number: 15, key: 'fbRedDeep', label: 'Red deep' },
-  { number: 16, key: 'fbPinkDeep', label: 'Pink deep' },
-  { number: 17, key: 'fbVioletDeep', label: 'Violet deep' },
-  { number: 18, key: 'fbCyanDeep', label: 'Cyan deep' },
-  { number: 19, key: 'fbCoralDeep', label: 'Coral deep' },
+  { number: 11, key: 'fbRedDeep', label: 'Red deep' },
+  { number: 12, key: 'fbCoralDeep', label: 'Coral deep' },
+  { number: 13, key: 'fbOrangeDeep', label: 'Orange deep' },
+  { number: 14, key: 'fbYellowDeep', label: 'Yellow deep' },
+  { number: 15, key: 'fbGreenDeep', label: 'Green deep' },
+  { number: 16, key: 'fbCyanDeep', label: 'Cyan deep' },
+  { number: 17, key: 'fbBlueDeep', label: 'Blue deep' },
+  { number: 18, key: 'fbVioletDeep', label: 'Violet deep' },
+  { number: 19, key: 'fbPinkDeep', label: 'Pink deep' },
   { number: 20, key: 'fbGrayDeep', label: 'Gray deep' },
 ] as const;
 
