@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Perfectly matches the head base to keep shadows from spilling over -->
+    <clipPath id="headClip">
+      <circle cx="200" cy="220" r="140" />
+    </clipPath>
+  </defs>
+
+  <!-- Left Outer Ear -->
+  <circle cx="80" cy="95" r="50" fill="#0EA5E9" />
+  <!-- Left Inner Ear -->
+  <circle cx="80" cy="95" r="22" fill="#0F172A" />
+
+  <!-- Right Outer Ear -->
+  <circle cx="320" cy="95" r="50" fill="#F59E0B" />
+  <!-- Right Inner Ear -->
+  <circle cx="320" cy="95" r="22" fill="#0F172A" />
+
+  <!-- Left Head Base -->
+  <path d="M 200,80 A 140,140 0 0,0 200,360 Z" fill="#2563EB" />
+
+  <!-- Right Head Base -->
+  <path d="M 200,80 A 140,140 0 0,1 200,360 Z" fill="#7C3AED" />
+
+  <!-- Geometric Shadow Facets -->
+  <g clip-path="url(#headClip)">
+    <!-- Forehead Shadow -->
+    <polygon points="120,60 280,60 200,200" fill="#0F172A" fill-opacity="0.15" />
+
+    <!-- Lower Left Diagonal Shadow -->
+    <polygon points="200,200 0,310 0,400 200,400" fill="#0F172A" fill-opacity="0.10" />
+
+    <!-- Lower Right Diagonal Shadow -->
+    <polygon points="200,200 400,310 400,400 200,400" fill="#0F172A" fill-opacity="0.10" />
+  </g>
+
+  <!-- Left Large Eye Mask -->
+  <circle cx="130" cy="205" r="55" fill="#1E293B" />
+
+  <!-- Right Large Eye Mask -->
+  <circle cx="270" cy="205" r="55" fill="#1E293B" />
+
+  <!-- Left Iris -->
+  <circle cx="130" cy="205" r="35" fill="#14B8A6" />
+
+  <!-- Right Iris -->
+  <circle cx="270" cy="205" r="35" fill="#F43F5E" />
+
+  <!-- Left Pupil -->
+  <circle cx="130" cy="205" r="22" fill="#0F172A" />
+  
+  <!-- Right Pupil -->
+  <circle cx="270" cy="205" r="22" fill="#0F172A" />
+
+  <!-- Left Catchlight (Top Right Quarter) -->
+  <circle cx="139" cy="196" r="6" fill="#FFFFFF" />
+
+  <!-- Right Catchlight (Top Right Quarter) -->
+  <circle cx="279" cy="196" r="6" fill="#FFFFFF" />
+
+  <!-- Left Snout Half (White) -->
+  <path d="M 200,265 C 150,265 130,295 130,325 C 130,345 165,360 200,360 Z" fill="#F8FAFC" />
+
+  <!-- Right Snout Half (Pure White) -->
+  <path d="M 200,265 C 250,265 270,295 270,325 C 270,345 235,360 200,360 Z" fill="#FFFFFF" />
+
+  <!-- Nose -->
+  <polygon points="188,290 212,290 200,305" fill="#0F172A" />
+
+  <!-- Mouth -->
+  <path d="M 180,315 Q 200,330 220,315" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round" />
+</svg>

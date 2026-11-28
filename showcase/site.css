@@ -1,0 +1,67 @@
+/* Flybyte UI showcase chrome — built from the design-system tokens (tokens.css). */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; background: var(--fb-body); color: var(--fb-text);
+  font: 14px/1.55 Inter, system-ui, sans-serif;
+}
+a { color: var(--fb-text); }
+code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; }
+
+.side {
+  width: 240px; flex: none; height: 100vh; overflow-y: auto; position: sticky; top: 0;
+  background: var(--fb-sidebar); border-right: 1px solid var(--fb-border); padding: 12px 10px 32px;
+}
+.side a { display: block; padding: 5px 10px; border-radius: 4px; color: var(--fb-text-2); text-decoration: none; font-size: 13px; }
+.side a:hover { background: var(--fb-nav-hover); color: var(--fb-text); }
+.side a.active {
+  color: var(--fb-text); font-weight: 600; border: 1px solid var(--fb-nav-active-border);
+  background: linear-gradient(90deg, var(--fb-nav-active-from), var(--fb-nav-active-to));
+}
+.side .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--fb-text); padding: 6px 10px 14px; }
+.side .brand:hover { background: none; }
+.nav-label {
+  margin: 16px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--fb-label);
+}
+
+.main { flex: 1; min-width: 0; }
+.top {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  height: 52px; padding: 0 24px; background: var(--fb-body); border-bottom: 1px solid var(--fb-border);
+}
+.top .crumb { font-weight: 600; }
+.top .spacer { flex: 1; }
+.btn {
+  height: 30px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 4px; cursor: pointer;
+  background: var(--fb-btn); border: 1px solid var(--fb-btn-border); color: var(--fb-text);
+  font: 500 13px Inter, system-ui, sans-serif; text-decoration: none;
+}
+.btn:hover { background: var(--fb-btn-hover); }
+
+.content { max-width: 1120px; padding: 28px 32px 80px; }
+.content h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
+.content h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 12px; border-top: 1px solid var(--fb-divider); }
+.content h3 { font-size: 15px; margin: 22px 0 6px; }
+.content p, .content li { font-family: 'Open Sans', system-ui, sans-serif; color: var(--fb-text); max-width: 78ch; }
+.content :not(pre) > code { background: var(--fb-code-bg); border: 1px solid var(--fb-border); padding: 1px 5px; border-radius: 3px; }
+.content pre { background: var(--fb-code-bg); border: 1px solid var(--fb-border); border-radius: 4px; padding: 12px 14px; overflow: auto; }
+.content table { border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.content th, .content td { border-bottom: 1px solid var(--fb-border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.content th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--fb-label); background: var(--fb-band); }
+.table-wrap { overflow-x: auto; }
+.overline { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-label); }
+.covers { color: var(--fb-dimmed); margin-top: 0; }
+.src { margin-top: 28px; font-size: 13px; color: var(--fb-dimmed); }
+
+.preview { margin: 18px 0 0; }
+.preview figcaption { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-label); margin-bottom: 6px; }
+.frame-wrap { border: 1px solid var(--fb-border); border-radius: 6px; overflow: auto; }
+.preview iframe { display: block; width: 100%; border: 0; }
+.preview.wide iframe { width: 1280px; }
+.readme { margin-top: 24px; }
+
+.tokens td:nth-child(2), .tokens td:nth-child(3) { white-space: nowrap; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--fb-border); }
+
+@media (max-width: 820px) { .side { display: none; } .content { padding: 20px 16px 60px; } }

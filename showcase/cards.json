@@ -1,0 +1,527 @@
+[
+ {
+  "name": "Button",
+  "group": "Buttons",
+  "height": 330,
+  "covers": "Button, Button.Group",
+  "wide": false
+ },
+ {
+  "name": "ActionIcon",
+  "group": "Buttons",
+  "height": 160,
+  "covers": "ActionIcon, ActionIcon.Group",
+  "wide": false
+ },
+ {
+  "name": "UtilityButtons",
+  "group": "Buttons",
+  "height": 260,
+  "covers": "CloseButton, CopyButton, FileButton, UnstyledButton",
+  "wide": false
+ },
+ {
+  "name": "ToggleButton",
+  "group": "Buttons",
+  "height": 300,
+  "covers": "Toggle button, toggle group",
+  "wide": false
+ },
+ {
+  "name": "SplitButton",
+  "group": "Buttons",
+  "height": 400,
+  "covers": "Split button",
+  "wide": false
+ },
+ {
+  "name": "ToggleToolbar",
+  "group": "Buttons",
+  "height": 230,
+  "covers": "Toolbar, Burger",
+  "wide": false
+ },
+ {
+  "name": "ActionBar",
+  "group": "Buttons",
+  "height": 170,
+  "covers": "ActionBar",
+  "wide": false
+ },
+ {
+  "name": "TextInput",
+  "group": "Inputs",
+  "height": 330,
+  "covers": "TextInput, Textarea, PasswordInput, Input",
+  "wide": false
+ },
+ {
+  "name": "NumberInput",
+  "group": "Inputs",
+  "height": 250,
+  "covers": "NumberInput, MaskInput, PhoneInput, PinInput",
+  "wide": false
+ },
+ {
+  "name": "Select",
+  "group": "Combobox",
+  "height": 260,
+  "covers": "Select, MultiSelect, Autocomplete, TagsInput, NativeSelect",
+  "wide": false
+ },
+ {
+  "name": "SelectDropdown",
+  "group": "Combobox",
+  "height": 300,
+  "covers": "Select (open)",
+  "wide": false
+ },
+ {
+  "name": "CascaderTreeSelect",
+  "group": "Combobox",
+  "height": 250,
+  "covers": "Cascader, TreeSelect, Mentions, PillsInput, Pill",
+  "wide": false
+ },
+ {
+  "name": "Combobox",
+  "group": "Combobox",
+  "height": 280,
+  "covers": "Combobox",
+  "wide": false
+ },
+ {
+  "name": "ComboboxMulti",
+  "group": "Combobox",
+  "height": 380,
+  "covers": "Combobox \u00b7 multiple selection",
+  "wide": false
+ },
+ {
+  "name": "Checkbox",
+  "group": "Inputs",
+  "height": 240,
+  "covers": "Checkbox, Checkbox.Group, CheckboxCard",
+  "wide": false
+ },
+ {
+  "name": "Radio",
+  "group": "Inputs",
+  "height": 200,
+  "covers": "Radio, Radio.Group, RadioCard",
+  "wide": false
+ },
+ {
+  "name": "Switch",
+  "group": "Inputs",
+  "height": 260,
+  "covers": "Switch, SwitchGroup, Chip, SegmentedControl",
+  "wide": false
+ },
+ {
+  "name": "Slider",
+  "group": "Inputs",
+  "height": 290,
+  "covers": "Slider, RangeSlider, AngleSlider, Rating",
+  "wide": false
+ },
+ {
+  "name": "ColorInput",
+  "group": "Inputs",
+  "height": 300,
+  "covers": "ColorInput, ColorPicker, ColorSwatch, HueSlider, AlphaSlider",
+  "wide": false
+ },
+ {
+  "name": "FileInput",
+  "group": "Inputs",
+  "height": 280,
+  "covers": "Fieldset, FileInput, JsonInput",
+  "wide": false
+ },
+ {
+  "name": "NavLink",
+  "group": "Navigation",
+  "height": 300,
+  "covers": "NavLink",
+  "wide": false
+ },
+ {
+  "name": "Tabs",
+  "group": "Navigation",
+  "height": 230,
+  "covers": "Tabs",
+  "wide": false
+ },
+ {
+  "name": "Breadcrumbs",
+  "group": "Navigation",
+  "height": 190,
+  "covers": "Breadcrumbs, Pagination, Anchor",
+  "wide": false
+ },
+ {
+  "name": "Stepper",
+  "group": "Navigation",
+  "height": 130,
+  "covers": "Stepper",
+  "wide": false
+ },
+ {
+  "name": "Tree",
+  "group": "Navigation",
+  "height": 230,
+  "covers": "Tree, TableOfContents, Menubar",
+  "wide": false
+ },
+ {
+  "name": "Alert",
+  "group": "Feedback",
+  "height": 380,
+  "covers": "Alert",
+  "wide": false
+ },
+ {
+  "name": "Notification",
+  "group": "Feedback",
+  "height": 300,
+  "covers": "Notification, Notifications (toasts)",
+  "wide": false
+ },
+ {
+  "name": "Progress",
+  "group": "Feedback",
+  "height": 260,
+  "covers": "Progress, RingProgress, SemiCircleProgress, Loader, RollingNumber",
+  "wide": false
+ },
+ {
+  "name": "Skeleton",
+  "group": "Feedback",
+  "height": 230,
+  "covers": "Skeleton, EmptyState",
+  "wide": false
+ },
+ {
+  "name": "LoadingOverlay",
+  "group": "Feedback",
+  "height": 170,
+  "covers": "LoadingOverlay",
+  "wide": false
+ },
+ {
+  "name": "Modal",
+  "group": "Overlays",
+  "height": 370,
+  "covers": "Modal, modals manager",
+  "wide": false
+ },
+ {
+  "name": "ConfirmDialog",
+  "group": "Overlays",
+  "height": 260,
+  "covers": "modals.openConfirmModal",
+  "wide": false
+ },
+ {
+  "name": "Drawer",
+  "group": "Overlays",
+  "height": 330,
+  "covers": "Drawer",
+  "wide": false
+ },
+ {
+  "name": "Menu",
+  "group": "Overlays",
+  "height": 270,
+  "covers": "Menu, Popover",
+  "wide": false
+ },
+ {
+  "name": "Tooltip",
+  "group": "Overlays",
+  "height": 220,
+  "covers": "Tooltip, HoverCard",
+  "wide": false
+ },
+ {
+  "name": "Dialog",
+  "group": "Overlays",
+  "height": 190,
+  "covers": "Dialog, Overlay",
+  "wide": false
+ },
+ {
+  "name": "Tour",
+  "group": "Overlays",
+  "height": 260,
+  "covers": "Tour",
+  "wide": false
+ },
+ {
+  "name": "Spotlight",
+  "group": "Overlays",
+  "height": 370,
+  "covers": "Spotlight (@mantine/spotlight)",
+  "wide": false
+ },
+ {
+  "name": "Badge",
+  "group": "Data display",
+  "height": 420,
+  "covers": "Badge",
+  "wide": false
+ },
+ {
+  "name": "Avatar",
+  "group": "Data display",
+  "height": 220,
+  "covers": "Avatar, Avatar.Group, Indicator",
+  "wide": false
+ },
+ {
+  "name": "Card",
+  "group": "Data display",
+  "height": 260,
+  "covers": "Card, Paper",
+  "wide": false
+ },
+ {
+  "name": "Table",
+  "group": "Data display",
+  "height": 260,
+  "covers": "Table",
+  "wide": false
+ },
+ {
+  "name": "Timeline",
+  "group": "Data display",
+  "height": 260,
+  "covers": "Timeline, List, DataList, NumberFormatter",
+  "wide": false
+ },
+ {
+  "name": "Accordion",
+  "group": "Data display",
+  "height": 200,
+  "covers": "Accordion, Spoiler",
+  "wide": false
+ },
+ {
+  "name": "ThemeIcon",
+  "group": "Data display",
+  "height": 200,
+  "covers": "ThemeIcon, Kbd, ColorSwatch",
+  "wide": false
+ },
+ {
+  "name": "Image",
+  "group": "Data display",
+  "height": 190,
+  "covers": "Image, BackgroundImage, AspectRatio",
+  "wide": false
+ },
+ {
+  "name": "OverflowList",
+  "group": "Data display",
+  "height": 260,
+  "covers": "OverflowList, Scroller, Marquee",
+  "wide": false
+ },
+ {
+  "name": "Typography",
+  "group": "Typography",
+  "height": 300,
+  "covers": "Title, Text, Typography",
+  "wide": false
+ },
+ {
+  "name": "Code",
+  "group": "Typography",
+  "height": 280,
+  "covers": "Code, Highlight, Mark, Blockquote",
+  "wide": false
+ },
+ {
+  "name": "Layout",
+  "group": "Layout",
+  "height": 330,
+  "covers": "Stack, Group, Flex, Grid, SimpleGrid, Container, Center, Divider, Space",
+  "wide": false
+ },
+ {
+  "name": "ScrollArea",
+  "group": "Layout",
+  "height": 200,
+  "covers": "ScrollArea, Splitter",
+  "wide": false
+ },
+ {
+  "name": "AppShell",
+  "group": "Layout",
+  "height": 360,
+  "covers": "AppShell + Flybyte rail and sub-navigation",
+  "wide": false
+ },
+ {
+  "name": "DatePickerInput",
+  "group": "Dates",
+  "height": 280,
+  "covers": "DatePickerInput, DateInput, DateTimePicker, TimeInput, TimePicker",
+  "wide": false
+ },
+ {
+  "name": "Calendar",
+  "group": "Dates",
+  "height": 360,
+  "covers": "DatePicker, MonthPicker, YearPicker, MiniCalendar, Calendar",
+  "wide": false
+ },
+ {
+  "name": "AreaChart",
+  "group": "Charts",
+  "height": 300,
+  "covers": "AreaChart, LineChart",
+  "wide": false
+ },
+ {
+  "name": "BarChart",
+  "group": "Charts",
+  "height": 300,
+  "covers": "BarChart, CompositeChart",
+  "wide": false
+ },
+ {
+  "name": "DonutChart",
+  "group": "Charts",
+  "height": 260,
+  "covers": "DonutChart, PieChart, Sparkline, BarsList",
+  "wide": false
+ },
+ {
+  "name": "RadarChart",
+  "group": "Charts",
+  "height": 280,
+  "covers": "RadarChart, ScatterChart, RadialBarChart",
+  "wide": false
+ },
+ {
+  "name": "FunnelChart",
+  "group": "Charts",
+  "height": 280,
+  "covers": "FunnelChart, Heatmap, GaugeChart",
+  "wide": false
+ },
+ {
+  "name": "Treemap",
+  "group": "Charts",
+  "height": 260,
+  "covers": "Treemap, SunburstChart, WaffleChart",
+  "wide": false
+ },
+ {
+  "name": "CandlestickChart",
+  "group": "Charts",
+  "height": 340,
+  "covers": "CandlestickChart, BulletChart, SankeyChart, BubbleChart",
+  "wide": false
+ },
+ {
+  "name": "Dropzone",
+  "group": "Extensions",
+  "height": 200,
+  "covers": "Dropzone",
+  "wide": false
+ },
+ {
+  "name": "Carousel",
+  "group": "Extensions",
+  "height": 200,
+  "covers": "Carousel",
+  "wide": false
+ },
+ {
+  "name": "SectionCard",
+  "group": "Flybyte patterns",
+  "height": 330,
+  "covers": "Paper + band header + setting rows",
+  "wide": false
+ },
+ {
+  "name": "ListRow",
+  "group": "Flybyte patterns",
+  "height": 300,
+  "covers": "Paper + rows + status tiles",
+  "wide": false
+ },
+ {
+  "name": "Attention",
+  "group": "Flybyte patterns",
+  "height": 170,
+  "covers": "Attention frame (hint)",
+  "wide": false
+ },
+ {
+  "name": "Kanban",
+  "group": "Flybyte patterns",
+  "height": 300,
+  "covers": "Kanban columns and cards",
+  "wide": false
+ },
+ {
+  "name": "StatCard",
+  "group": "Flybyte patterns",
+  "height": 130,
+  "covers": "Paper stat cards",
+  "wide": false
+ },
+ {
+  "name": "AuthCard",
+  "group": "Flybyte patterns",
+  "height": 460,
+  "covers": "Sign-in card",
+  "wide": false
+ },
+ {
+  "name": "AccentOverview",
+  "group": "Theming",
+  "height": 190,
+  "covers": "Accent palette \u00b7 numbered 1\u201320",
+  "wide": false
+ },
+ {
+  "name": "Accents",
+  "group": "Theming",
+  "height": 330,
+  "covers": "Accent presets (live)",
+  "wide": false
+ },
+ {
+  "name": "DashboardScreen",
+  "group": "Example screens",
+  "height": 780,
+  "covers": "Analytics dashboard",
+  "wide": true
+ },
+ {
+  "name": "WikiScreen",
+  "group": "Example screens",
+  "height": 780,
+  "covers": "Wiki page",
+  "wide": true
+ },
+ {
+  "name": "TicketsScreen",
+  "group": "Example screens",
+  "height": 780,
+  "covers": "Service desk",
+  "wide": true
+ },
+ {
+  "name": "ApiClientScreen",
+  "group": "Example screens",
+  "height": 780,
+  "covers": "API client",
+  "wide": true
+ }
+]

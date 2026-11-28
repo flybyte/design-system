@@ -1,0 +1,103 @@
+// Builds the static Flybyte UI showcase (GitHub Pages) into ./dist.
+// Every component page renders its live Mantine preview twice: dark and light.
+import { build } from 'esbuild';
+import { marked } from 'marked';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const REPO_URL = 'https://github.com/flybyte/design-system';
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const write = (p, s) => { const f = path.join(DIST, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+
+// ---- JS bundle (all previews) ----
+await build({
+  entryPoints: [path.join(ROOT, 'showcase/entry.tsx')],
+  bundle: true, minify: true, format: 'iife', target: 'es2020', jsx: 'automatic',
+  define: { 'process.env.NODE_ENV': '"production"' },
+  outfile: path.join(DIST, 'assets/bundle.js'), logLevel: 'warning',
+});
+
+// ---- CSS: Mantine styles, then flybyte.css (fonts @import must come first) ----
+const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');";
+const MANTINE = ['core', 'dates', 'charts', 'notifications', 'spotlight', 'dropzone', 'carousel', 'code-highlight', 'nprogress'];
+const css = [FONTS, ...MANTINE.map((p) => `/* @mantine/${p} */\n` + read(`node_modules/@mantine/${p}/styles.css`)), read('code/flybyte.css')]
+  .join('\n').replace(/^@import url\([^)]*\);\s*$/gm, (m, off) => (off === 0 ? m : ''));
+write('assets/bundle.css', css);
+write('assets/tokens.css', read('tokens.css'));
+for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) if (f.endsWith('.svg')) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(DIST, 'assets', f));
+
+// ---- Preview host: preview.html?c=Button&theme=dark ----
+write('preview.html', `<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flybyte UI preview</title>
+<script>var q=new URLSearchParams(location.search);document.documentElement.setAttribute('data-theme',q.get('theme')==='light'?'light':'dark');window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';</script>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/bundle.css">
+<style>html,body{margin:0;background:var(--fb-body)}</style></head>
+<body><div id="root"></div><script src="assets/bundle.js"></script>
+<script>
+FlybyteUI.mount(q.get('c')||'Button',document.getElementById('root'));
+var id=q.get('id');function post(){parent.postMessage({fbPreview:id,height:document.documentElement.scrollHeight},'*')}
+new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(post,1200);
+</script></body></html>`);
+
+// ---- Docs pages ----
+const cards = JSON.parse(read('showcase/cards.json'));
+const groups = [...new Set(cards.map((c) => c.group))];
+const DOCS = [['index', 'Overview', 'README.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null]];
+const md = (s) => marked.parse(s).replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`);
+
+const nav = (active, pre) => `
+<a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-mascot.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>
+<div class="nav-label">Guide</div>
+${DOCS.map(([k, t]) => `<a href="${pre}${k}.html"${active === k ? ' class="active"' : ''}>${t}</a>`).join('')}
+${groups.map((g) => `<div class="nav-label">${esc(g)}</div>${cards.filter((c) => c.group === g).map((c) => `<a href="${pre}components/${c.name}.html"${active === c.name ? ' class="active"' : ''}>${esc(c.name)}</a>`).join('')}`).join('')}`;
+
+const page = (title, active, body, pre = '') => `<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · Flybyte UI</title>
+<script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/tokens.css"><link rel="stylesheet" href="${pre}site.css">
+</head><body>
+<aside class="side">${nav(active, pre)}</aside>
+<main class="main">
+<header class="top"><span class="crumb">${esc(title)}</span><span class="spacer"></span>
+<a class="btn" href="${REPO_URL}">GitHub</a><button class="btn" id="theme-toggle" type="button">Toggle theme</button></header>
+<article class="content">${body}</article></main>
+<script>
+document.getElementById('theme-toggle').onclick=function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('fb-theme',n)}catch(e){}};
+addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(f)f.style.height=Math.max(+f.dataset.min,d.height)+'px'});
+</script></body></html>`;
+
+for (const [k, t, src] of DOCS) if (src) write(`${k}.html`, page(t, k, md(read(src))));
+
+// Tokens page
+const tokens = JSON.parse(read('tokens.json'));
+const sw = (v) => `<span class="sw" style="background:${esc(v)}"></span><code>${esc(v)}</code>`;
+const rows = tokens.color.tokens.map((t) => `<tr><td><code>--${esc(t.name)}</code></td><td>${sw(t.value.dark)}</td><td>${sw(t.value.light)}</td><td>${esc(t.usage || '')}</td></tr>`).join('');
+const other = Object.entries(tokens).filter(([k]) => !['name', 'version', 'color'].includes(k))
+  .map(([k, v]) => `<h2>${esc(k[0].toUpperCase() + k.slice(1))}</h2><pre><code>${esc(JSON.stringify(v, null, 2))}</code></pre>`).join('');
+write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>tokens.json</code> and <code>tokens.css</code>. Colours per scheme; use them as <code>var(--fb-*)</code>.</p>
+<h2>Colour</h2><div class="table-wrap"><table class="tokens"><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Usage</th></tr></thead><tbody>${rows}</tbody></table></div>${other}`));
+
+// Component pages
+for (const c of cards) {
+  const readmePath = `components/${c.name}/README.md`;
+  const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath)) : '';
+  const frame = (theme) => `<figure class="preview${c.wide ? ' wide' : ''}"><figcaption>${theme === 'dark' ? 'Dark' : 'Light'}</figcaption>
+<div class="frame-wrap"><iframe id="p-${theme}" data-min="${c.height}" style="height:${c.height}px" loading="lazy" title="${esc(c.name)} — ${theme}" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;theme=${theme}&amp;id=p-${theme}"></iframe></div></figure>`;
+  write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}</h1><p class="covers">${esc(c.covers)}</p>
+${frame('dark')}${frame('light')}
+<section class="readme">${readme}</section>
+<p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
+}
+
+write('site.css', read('showcase/site.css'));
+write('.nojekyll', '');
+console.log(`Built ${DOCS.length} guide pages and ${cards.length} component pages into dist/`);

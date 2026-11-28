@@ -1,0 +1,228 @@
+// Flybyte UI — Mantine 9 theme (tested with @mantine/core 9.8.0, React 19.2+).
+// Use together with flybyte.css (tokens for both colour schemes + Mantine alignment + brand pattern classes).
+import {
+  createTheme,
+  rem,
+  defaultVariantColorsResolver,
+  type MantineColorsTuple,
+  type VariantColorsResolver,
+  type CSSVariablesResolver,
+  ActionIcon, Alert, Anchor, Badge, Button, Toggle, Card, Checkbox, Chip, Combobox, Drawer, HoverCard, Input,
+  Kbd, Loader, Menu, Modal, NavLink, Notification, NumberInput, Pagination, Paper, Popover, Progress,
+  Radio, RingProgress, ScrollArea, SegmentedControl, Select, Skeleton, Slider, Stepper, Switch, Table,
+  Tabs, Textarea, TextInput, ThemeIcon, Timeline, Title, Tooltip,
+} from '@mantine/core';
+
+/* ---------------------------------------------------------------- palettes */
+
+/** Accent presets, numbered 1-20 (1-10 the original presets, 11-20 their deep variants).
+ *  Shade 4 = dark-scheme primary (the swatch), shade 7 = light-scheme primary. */
+export const FLYBYTE_ACCENTS = {
+  fbBlue: ['#ecf2ff', '#cedeff', '#a7c4ff', '#76a3ff', '#3c7bff', '#356ce0', '#2e5dc2', '#264fa3', '#1f4085', '#183166'], // 1. Blue
+  fbGreen: ['#eaf9f0', '#cbf0da', '#a1e5bc', '#6dd697', '#2ec56b', '#28ad5e', '#239651', '#1d7e44', '#186638', '#124f2b'], // 2. Green
+  fbYellow: ['#fef9e8', '#fcf0c5', '#fbe597', '#f8d65d', '#f5c518', '#d3a915', '#b08e11', '#8e720e', '#715b0b', '#534308'], // 3. Yellow
+  fbOrange: ['#fff3e9', '#ffe2c7', '#ffca9b', '#ffad63', '#ff8a20', '#e0791c', '#c26918', '#a35814', '#854811', '#66370d'], // 4. Orange
+  fbRed: ['#fcebeb', '#f8cecc', '#f3a6a4', '#ed7472', '#e53935', '#ca322f', '#ae2b28', '#932422', '#771e1c', '#5c1715'], // 5. Red
+  fbPink: ['#faedff', '#f3d2ff', '#eaaeff', '#df81ff', '#d14bff', '#b842e0', '#9f39c2', '#8630a3', '#6d2785', '#541e66'], // 6. Pink
+  fbViolet: ['#f2efff', '#ded6ff', '#c4b6ff', '#a38dff', '#7c5cff', '#6d51e0', '#5e46c2', '#4f3ba3', '#403085', '#322566'], // 7. Violet
+  fbCyan: ['#e8fbfc', '#c6f4f9', '#98ebf4', '#5ee0ee', '#19d3e6', '#16b8c8', '#129caa', '#0f818c', '#0c6771', '#094e55'], // 8. Cyan
+  fbCoral: ['#fff0ee', '#ffdad6', '#ffbdb5', '#ff988c', '#ff6c5a', '#e05f4f', '#c25244', '#a3453a', '#85382f', '#662b24'], // 9. Coral
+  fbGray: ['#f4f5f7', '#e8eaed', '#d4d7db', '#bcc1c8', '#a3aab4', '#868e96', '#707780', '#5c636d', '#4b525c', '#343a40'], // 10. Gray
+  fbBlueDeep: ['#eaeef8', '#cad6ed', '#a0b4df', '#6b8bcd', '#2b59b8', '#264ea2', '#21448c', '#1c3976', '#162e60', '#11244a'], // 11. Blue deep
+  fbGreenDeep: ['#e9f4ed', '#c8e3d2', '#9bccaf', '#64b082', '#218e4d', '#1d7d44', '#196c3b', '#155b31', '#114a28', '#0d391f'], // 12. Green deep
+  fbYellowDeep: ['#f7f4e7', '#ebe3c4', '#dbcc94', '#c8b058', '#b08e11', '#9b7d0f', '#866c0d', '#715b0b', '#5c4a09', '#463907'], // 13. Yellow deep
+  fbOrangeDeep: ['#f8efe8', '#edd8c5', '#dfb997', '#cd925d', '#b86317', '#a25714', '#8c4b11', '#763f0f', '#60330c', '#4a2809'], // 14. Orange deep
+  fbRedDeep: ['#f6eae9', '#e8cac9', '#d69f9d', '#c06967', '#a52926', '#912421', '#7d1f1d', '#6a1a18', '#561514', '#42100f'], // 15. Red deep
+  fbPinkDeep: ['#f4ebf8', '#e5cded', '#d0a5df', '#b572cd', '#9636b8', '#8430a2', '#72298c', '#602376', '#4e1c60', '#3c164a'], // 16. Pink deep
+  fbVioletDeep: ['#eeecf8', '#d6d0ed', '#b4aadf', '#8b7bcd', '#5942b8', '#4e3aa2', '#44328c', '#392a76', '#2e2260', '#241a4a'], // 17. Violet deep
+  fbCyanDeep: ['#e7f5f6', '#c4e5e9', '#94d1d7', '#59b7c1', '#1298a6', '#108692', '#0e747e', '#0c616a', '#094f56', '#073d42'], // 18. Cyan deep
+  fbCoralDeep: ['#f8edec', '#edd3d0', '#dfafaa', '#cd837a', '#b84e41', '#a24539', '#8c3b31', '#76322a', '#602922', '#4a1f1a'], // 19. Coral deep
+  fbGrayDeep: ['#eceef0', '#d6d9dd', '#b3b8bf', '#8d939b', '#6f767f', '#5f656d', '#4f555c', '#40454c', '#33373d', '#24272c'], // 20. Gray deep
+} satisfies Record<string, MantineColorsTuple>;
+
+/** Semantic palettes. Main variants are mapped to the exact fb-* tokens by the variant resolver below. */
+export const FLYBYTE_SEMANTIC = {
+  fbOk: ['#edf9f3', '#d2f0e2', '#aee4ca', '#82d5ad', '#4cc38a', '#43ac79', '#3a9469', '#317d58', '#286548', '#1e4e37'],
+  fbWarn: ['#fff7ed', '#ffecd1', '#ffddac', '#ffca7e', '#ffb347', '#dd9b3e', '#bb8334', '#996b2b', '#7a5622', '#5c401a'],
+  fbErr: ['#fff3f3', '#ffe1e1', '#ffc9c9', '#ffabab', '#ff8787', '#e07777', '#c26767', '#a35656', '#854646', '#663636'],
+  fbInfo: ['#f5f8fe', '#e6ecfc', '#d3ddfb', '#bacbf8', '#9db4f5', '#8a9ed8', '#7789ba', '#64739d', '#525e7f', '#3f4862'],
+  fbHint: ['#fef6e9', '#fce9c8', '#fbd79c', '#f8c165', '#f5a623', '#d8921f', '#ba7e1b', '#9d6a16', '#7f5612', '#62420e'],
+  fbNeutral: ['#f4f5f7', '#e8eaed', '#d4d7db', '#bcc1c8', '#a3aab4', '#868e96', '#707780', '#5c636d', '#4b525c', '#343a40'],
+} satisfies Record<string, MantineColorsTuple>;
+
+/** Numbered list for pickers and settings. */
+export const FLYBYTE_ACCENT_LIST = [
+  { number: 1, key: 'fbBlue', label: 'Blue' },
+  { number: 2, key: 'fbGreen', label: 'Green' },
+  { number: 3, key: 'fbYellow', label: 'Yellow' },
+  { number: 4, key: 'fbOrange', label: 'Orange' },
+  { number: 5, key: 'fbRed', label: 'Red' },
+  { number: 6, key: 'fbPink', label: 'Pink' },
+  { number: 7, key: 'fbViolet', label: 'Violet' },
+  { number: 8, key: 'fbCyan', label: 'Cyan' },
+  { number: 9, key: 'fbCoral', label: 'Coral' },
+  { number: 10, key: 'fbGray', label: 'Gray' },
+  { number: 11, key: 'fbBlueDeep', label: 'Blue deep' },
+  { number: 12, key: 'fbGreenDeep', label: 'Green deep' },
+  { number: 13, key: 'fbYellowDeep', label: 'Yellow deep' },
+  { number: 14, key: 'fbOrangeDeep', label: 'Orange deep' },
+  { number: 15, key: 'fbRedDeep', label: 'Red deep' },
+  { number: 16, key: 'fbPinkDeep', label: 'Pink deep' },
+  { number: 17, key: 'fbVioletDeep', label: 'Violet deep' },
+  { number: 18, key: 'fbCyanDeep', label: 'Cyan deep' },
+  { number: 19, key: 'fbCoralDeep', label: 'Coral deep' },
+  { number: 20, key: 'fbGrayDeep', label: 'Gray deep' },
+] as const;
+
+export type FlybyteAccent = keyof typeof FLYBYTE_ACCENTS | 'fbCustom';
+export type FlybyteSemantic = keyof typeof FLYBYTE_SEMANTIC;
+export const DEFAULT_ACCENT: FlybyteAccent = 'fbGray';
+
+/** Neutrals. Mantine reads dark[0] text, dark[2] dimmed, dark[4] borders, dark[6] default, dark[7] body. */
+const dark: MantineColorsTuple = ['#eceef1', '#c9cdd3', '#a3aab4', '#6f767f', '#42464c', '#373b43', '#292c32', '#1c2027', '#13171c', '#0e1115'];
+const gray: MantineColorsTuple = ['#f7f8fa', '#f0f1f3', '#e8eaed', '#e1e3e5', '#d4d7db', '#adb5bd', '#868e96', '#5c636d', '#4b525c', '#1b1e26'];
+
+export const UI_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
+export const READING_FONT = "'Open Sans', Inter, system-ui, sans-serif";
+export const MONO_FONT = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
+
+/* --------------------------------------------------------- variant colours */
+
+const SEMANTIC_TOKEN: Record<string, string> = { fbOk: 'ok', fbWarn: 'warn', fbErr: 'err', fbInfo: 'info', fbHint: 'hint' };
+const NEUTRAL = new Set(['gray', 'dark', 'fbNeutral']);
+const border = (c: string) => `${rem(1)} solid ${c}`;
+
+/**
+ * - Semantic colours (fbOk, fbWarn, fbErr, fbInfo, fbHint) use the exact fb-* token pairs.
+ * - Neutral colours (gray, dark, fbNeutral) use fb-badge / fb-text-2 surfaces.
+ * - Extra variants: 'danger' (filled destructive), 'danger-outline' (list-level destructive).
+ * - 'default' uses the Flybyte button surface.
+ */
+const variantColorResolver: VariantColorsResolver = (input) => {
+  const { variant, color } = input;
+  if (variant === 'danger') return { background: 'var(--fb-danger)', hover: 'var(--fb-danger)', color: 'var(--fb-on-danger)', border: border('transparent') };
+  if (variant === 'danger-outline') return { background: 'var(--fb-surface)', hover: 'var(--fb-err-soft)', color: 'var(--fb-err)', border: border('var(--fb-btn-border)') };
+  if (variant === 'default') return { background: 'var(--fb-btn)', hover: 'var(--fb-btn-hover)', color: 'var(--fb-text)', border: border('var(--fb-btn-border)') };
+
+  const sem = color ? SEMANTIC_TOKEN[color] : undefined;
+  if (sem) {
+    const strong = sem === 'hint' ? 'var(--fb-hint)' : `var(--fb-${sem})`;
+    const text = sem === 'hint' ? 'var(--fb-hint-text)' : `var(--fb-${sem})`;
+    const soft = `var(--fb-${sem}-soft)`;
+    const on = sem === 'hint' ? 'var(--fb-on-hint)' : 'var(--fb-on-status)';
+    switch (variant) {
+      case 'filled': return { background: strong, hover: strong, color: on, border: border('transparent') };
+      case 'light': return { background: soft, hover: soft, color: text, border: border('transparent') };
+      case 'outline': return { background: 'transparent', hover: soft, color: text, border: border(strong) };
+      case 'subtle': return { background: 'transparent', hover: soft, color: text, border: border('transparent') };
+      case 'transparent': return { background: 'transparent', hover: 'transparent', color: text, border: border('transparent') };
+      default: break;
+    }
+  }
+  if (color && NEUTRAL.has(color)) {
+    switch (variant) {
+      case 'filled': return { background: 'var(--fb-text-2)', hover: 'var(--fb-text-2)', color: 'var(--fb-body)', border: border('transparent') };
+      case 'light': return { background: 'var(--fb-badge)', hover: 'var(--fb-btn-hover)', color: 'var(--fb-on-badge)', border: border('transparent') };
+      case 'outline': return { background: 'transparent', hover: 'var(--fb-row-hover)', color: 'var(--fb-text-2)', border: border('var(--fb-border-strong)') };
+      case 'subtle': return { background: 'transparent', hover: 'var(--fb-row-hover)', color: 'var(--fb-text-2)', border: border('transparent') };
+      default: break;
+    }
+  }
+  return defaultVariantColorsResolver(input);
+};
+
+/* ------------------------------------------------------------ css variables */
+
+const schemeVars = {
+  '--mantine-color-body': 'var(--fb-body)',
+  '--mantine-color-text': 'var(--fb-text)',
+  '--mantine-color-dimmed': 'var(--fb-dimmed)',
+  '--mantine-color-placeholder': 'var(--fb-dimmed)',
+  '--mantine-color-default': 'var(--fb-btn)',
+  '--mantine-color-default-hover': 'var(--fb-btn-hover)',
+  '--mantine-color-default-color': 'var(--fb-text)',
+  '--mantine-color-default-border': 'var(--fb-btn-border)',
+  '--mantine-color-anchor': 'var(--fb-text-2)',
+  '--mantine-color-error': 'var(--fb-err)',
+};
+
+/** Maps Mantine's semantic variables onto Flybyte tokens (declared in flybyte.css). */
+export const flybyteCssVariables: CSSVariablesResolver = () => ({ variables: {}, light: schemeVars, dark: schemeVars });
+
+/* ----------------------------------------------------------------- theme */
+
+export const flybyteTheme = createTheme({
+  primaryColor: DEFAULT_ACCENT,
+  primaryShade: { light: 7, dark: 4 },
+  autoContrast: true,
+  luminanceThreshold: 0.3,
+  colors: { ...FLYBYTE_ACCENTS, ...FLYBYTE_SEMANTIC, dark, gray },
+  white: '#ffffff',
+  black: '#1b1e26',
+  fontFamily: UI_FONT,
+  fontFamilyMonospace: MONO_FONT,
+  headings: {
+    fontFamily: UI_FONT,
+    fontWeight: '700',
+    sizes: {
+      h1: { fontSize: rem(28), lineHeight: '1.25' }, // page title
+      h2: { fontSize: rem(20), lineHeight: '1.2' }, // dialog / panel title
+      h3: { fontSize: rem(15), lineHeight: '1.3' }, // card title
+      h4: { fontSize: rem(14), lineHeight: '1.3' },
+      h5: { fontSize: rem(13), lineHeight: '1.3' },
+      h6: { fontSize: rem(12), lineHeight: '1.3' },
+    },
+  },
+  fontSizes: { xs: rem(12), sm: rem(13), md: rem(14), lg: rem(15), xl: rem(20) },
+  lineHeights: { xs: '1.4', sm: '1.45', md: '1.45', lg: '1.6', xl: '1.3' },
+  spacing: { xs: rem(6), sm: rem(10), md: rem(14), lg: rem(20), xl: rem(36) },
+  radius: { xs: rem(3), sm: rem(4), md: rem(8), lg: rem(12), xl: rem(999) },
+  defaultRadius: 'sm',
+  shadows: { xs: 'none', sm: 'none', md: 'none', lg: 'var(--shadow-lg)', xl: 'var(--shadow-lg)' },
+  cursorType: 'pointer',
+  focusRing: 'auto',
+  variantColorResolver,
+  components: {
+    ActionIcon: ActionIcon.extend({ defaultProps: { variant: 'default', size: 28 } }),
+    Alert: Alert.extend({ defaultProps: { variant: 'light', radius: 'sm', color: 'fbInfo' } }),
+    Anchor: Anchor.extend({ defaultProps: { underline: 'always', c: 'var(--fb-text-2)' } }),
+    Badge: Badge.extend({ defaultProps: { radius: 'xl', variant: 'light', color: 'gray', tt: 'none', fw: 600 } }),
+    Button: Button.extend({ defaultProps: { variant: 'default', size: 'xs' } }),
+    Card: Card.extend({ defaultProps: { withBorder: true, radius: 'sm', shadow: 'none', padding: 'md' } }),
+    Checkbox: Checkbox.extend({ defaultProps: { size: 'xs', radius: 'xs' } }),
+    Chip: Chip.extend({ defaultProps: { size: 'xs', radius: 'xl' } }),
+    Toggle: Toggle.extend({ defaultProps: { autoWidth: true, size: 'md' } }),
+    Combobox: Combobox.extend({ defaultProps: { shadow: 'lg' } }),
+    Drawer: Drawer.extend({ defaultProps: { overlayProps: { color: 'var(--fb-overlay)', backgroundOpacity: 1, blur: 1.5 } } }),
+    HoverCard: HoverCard.extend({ defaultProps: { shadow: 'lg', radius: 'sm' } }),
+    Input: Input.extend({ defaultProps: { size: 'sm' } }),
+    Kbd: Kbd.extend({ defaultProps: { size: 'xs' } }),
+    Loader: Loader.extend({ defaultProps: { size: 'sm', type: 'oval' } }),
+    Menu: Menu.extend({ defaultProps: { shadow: 'lg', radius: 'sm', width: 200, position: 'bottom-end' } }),
+    Modal: Modal.extend({ defaultProps: { radius: 'sm', shadow: 'lg', overlayProps: { color: 'var(--fb-overlay)', backgroundOpacity: 1, blur: 1.5 } } }),
+    NavLink: NavLink.extend({ defaultProps: { variant: 'subtle' } }),
+    Notification: Notification.extend({ defaultProps: { radius: 'sm', withBorder: true } }),
+    NumberInput: NumberInput.extend({ defaultProps: { size: 'sm', hideControls: true } }),
+    Pagination: Pagination.extend({ defaultProps: { size: 'sm', radius: 'sm' } }),
+    Paper: Paper.extend({ defaultProps: { withBorder: true, radius: 'sm', shadow: 'none' } }),
+    Popover: Popover.extend({ defaultProps: { shadow: 'lg', radius: 'sm' } }),
+    Progress: Progress.extend({ defaultProps: { size: 6, radius: 'xl' } }),
+    Radio: Radio.extend({ defaultProps: { size: 'sm' } }),
+    RingProgress: RingProgress.extend({ defaultProps: { thickness: 6, roundCaps: true } }),
+    ScrollArea: ScrollArea.extend({ defaultProps: { scrollbarSize: 8, type: 'hover' } }),
+    SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: 'xl', size: 'sm' } }),
+    Select: Select.extend({ defaultProps: { size: 'sm', checkIconPosition: 'left', comboboxProps: { shadow: 'lg' } } }),
+    Skeleton: Skeleton.extend({ defaultProps: { radius: 'sm' } }),
+    Slider: Slider.extend({ defaultProps: { size: 'sm', thumbSize: 16, label: null } }),
+    Stepper: Stepper.extend({ defaultProps: { size: 'sm', iconSize: 28 } }),
+    Switch: Switch.extend({ defaultProps: { size: 'md' } }),
+    Table: Table.extend({ defaultProps: { highlightOnHover: true, verticalSpacing: 'sm', horizontalSpacing: 'md' } }),
+    Tabs: Tabs.extend({ defaultProps: { variant: 'default' } }),
+    Textarea: Textarea.extend({ defaultProps: { size: 'sm', minRows: 3 } }),
+    TextInput: TextInput.extend({ defaultProps: { size: 'sm' } }),
+    ThemeIcon: ThemeIcon.extend({ defaultProps: { variant: 'light', radius: 'sm', color: 'gray' } }),
+    Timeline: Timeline.extend({ defaultProps: { bulletSize: 22, lineWidth: 2 } }),
+    Title: Title.extend({ defaultProps: { c: 'var(--fb-text)' } }),
+    Tooltip: Tooltip.extend({ defaultProps: { openDelay: 400, radius: 'sm' } }),
+  },
+});

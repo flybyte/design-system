@@ -1,0 +1,41 @@
+{
+  "name": "@flybyte/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flybyte UI \u2014 Mantine 9 theme, tokens, docs and live showcase",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "node showcase/build.mjs",
+    "dev": "node showcase/build.mjs && npx --yes serve dist"
+  },
+  "dependencies": {
+    "@mantine/carousel": "^9.8.0",
+    "@mantine/charts": "^9.8.0",
+    "@mantine/code-highlight": "^9.8.0",
+    "@mantine/colors-generator": "^9.8.0",
+    "@mantine/core": "^9.8.0",
+    "@mantine/dates": "^9.8.0",
+    "@mantine/dropzone": "^9.8.0",
+    "@mantine/hooks": "^9.8.0",
+    "@mantine/modals": "^9.8.0",
+    "@mantine/notifications": "^9.8.0",
+    "@mantine/nprogress": "^9.8.0",
+    "@mantine/spotlight": "^9.8.0",
+    "@tabler/icons-react": "^3.53.0",
+    "chroma-js": "^3.3.0",
+    "dayjs": "^1.11.23",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "marked": "^18.3.0"
+  }
+}

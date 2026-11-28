@@ -1,0 +1,104 @@
+# Flybyte UI
+
+The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines and live previews of every component in dark and light.
+
+**Showcase:** https://flybyte.github.io/design-system/
+
+| Path | Contents |
+|---|---|
+| `code/theme.ts`, `code/accent.ts`, `code/flybyte.css` | Theme, accent switching and brand CSS: copy these into an app |
+| `code/examples.tsx` | Source of every preview and example screen |
+| `tokens.json`, `tokens.css` | Colour, type, spacing, radius and shadow tokens |
+| `theming.md`, `patterns.md`, `mantine.md` | Theming and accents, app patterns, Mantine component inventory |
+| `components/<Name>/README.md` | Usage guideline per component |
+| `assets/` | Logo and mascot |
+| `showcase/` | Builds the static showcase site (GitHub Pages) |
+
+Local build: `npm ci && npm run typecheck && npm run build` writes the site to `dist/`. Every push to `main` redeploys it.
+
+Flybyte UI is the interface language for every Flybyte product: analytics, wiki, project management, service desk, API client, CI/CD, portfolio and whatever comes next. It is **Mantine 9** (React 19.2+) with a Flybyte theme. Every Mantine component is available and styled; this system says how each one looks and when to use which variant. All apps share one calm, dense, neutral workspace with a single user-chosen accent and orange reserved for "this needs you".
+
+## How to use this system (agents read this first)
+
+1. Install `@mantine/core@9` and `@mantine/hooks@9` (plus any extension you need: `@mantine/dates` + `dayjs`, `@mantine/charts` + `recharts`, `@mantine/notifications`, `@mantine/modals`, `@mantine/spotlight`, `@mantine/dropzone`, `@mantine/carousel` + `embla-carousel-react`, `@mantine/colors-generator` + `chroma-js` for custom accents) and `@tabler/icons-react`.
+2. Copy `code/theme.ts`, `code/flybyte.css` and `code/accent.ts` from this system into the app. Import Mantine's CSS (core and each extension's `styles.css`), then `flybyte.css`.
+3. Wrap the app: `<MantineProvider theme={useFlybyteTheme(accent, customHex)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`.
+4. Build every screen from Mantine components with the props the component cards here prescribe. The previews are real Mantine 9 components rendered with this theme: if your result looks different, a prop or the CSS is missing. Use the `fb-*` classes only for the Flybyte patterns Mantine has no component for (app rail, section band, status tiles, attention frame, kanban).
+5. Never hard-code colours. Use semantic colours (`fbOk`, `fbWarn`, `fbErr`, `fbInfo`, `fbHint`, `gray`) on Mantine components and `var(--fb-*)` tokens in CSS. Test in both colour schemes and with at least two accent presets.
+6. Start from the **Example screens** (dashboard, wiki, service desk, API client) and the **App patterns** section for layouts.
+
+## Content fundamentals
+
+- **Voice:** plain, calm and specific. Address the user as *you*; the product speaks as itself, never "we". Say what happens, not how it works: "Changes apply to everyone in this workspace after saving." "Invoices are sent on the first day of each month."
+- **Casing:** sentence case for titles, buttons, tabs, menu items and labels ("New document", "Mark all read", "Billing & invoices"). Uppercase only for overline labels, section bands and table headers, and only through CSS.
+- **Buttons are verbs**, one or two words: Save, Cancel, Invite, Export, Approve, Delete. A trailing ellipsis means "opens a dialog or menu": `Upload image...`, `Change password...`.
+- **Destructive confirmations name the consequence**: "Delete “Q3 report”?" with the confirm button saying exactly what happens: "Delete document". Never "OK" or "Yes".
+- **References to places in the UI** use guillemets: «Settings › Members». Paths use `›` in breadcrumbs and prose.
+- **Meta lines** join facts with ` · `: "PDF · 2.4 MB", "Mia Keller · 2 h ago". Relative times: "3 min ago", "1 h ago", "Yesterday", "2 days ago". Units with a space: "60 %", "142 ms". Swiss number format: `48'210`, `CHF 1'240.00`; dates `DD.MM.YYYY`, 24-hour time.
+- **Empty states** say what is missing and when it appears: "No documents yet. Documents you create or upload appear here."
+- **Monospace** (JetBrains Mono) for anything a machine reads: IDs (`SUP-1042`), paths, URLs, versions (`v2.4.0`), API keys, field names, JSON.
+- No emoji, no exclamation marks, no marketing adjectives in product UI.
+
+## Visual foundations
+
+### Colour
+
+- **Neutral first.** Screens are built from the surface ramp `fb-body` (page) → `fb-surface` (cards, lists, sections) → `fb-surface-2` / `fb-band` (tiles, section headers), with 1px `fb-border` hairlines. Colour is rare and always means something.
+- **One accent** (`fb-primary`, chosen by the user, default Gray) marks the single preferred action and the on/active/selected state of controls. Never use it for decoration or status.
+- **Hint orange** (`fbHint`, `fb-hint`) means *waiting on you*: attention badges ("Needs you", counts on navigation and workspace tiles), the attention frame on items, dots on tabs that need input, "Unsaved changes" dots. Nothing else is orange.
+- **Semantic colours** come in strong/soft pairs: `fbOk` (success, active, done), `fbInfo` (information, in progress), `fbWarn` (warning, pending, at risk), `fbErr` (error, failed, destructive). Status always also has a word or icon.
+- **Destructive** actions are red: `danger-outline` in lists, filled `danger` only as the confirming action of a destructive dialog.
+- **Category hues** (`fb-cat-cyan`, `fb-cat-red`, `fb-cat-violet`) only colour 44px icon tiles that identify top-level areas.
+- **Charts** use the accent for the main series, then accent presets in a fixed order (Blue, Violet, Cyan, Gray); semantic colours only for series that are statuses.
+- **Brand colours** (`brand-*`) belong to the logo, mascot and marketing surfaces, never to product chrome.
+
+### Typography
+
+- **Inter** for interface text and headings (`font-ui`), **Open Sans** for long-form reading content (`font-reading`, 15/1.6: wiki pages, docs, articles, long descriptions), **JetBrains Mono** for code and machine text (`font-mono`).
+- Base size **14px**. Hierarchy by size and weight: `page-title` 28/700, `dialog-title` 20/700, `card-title` 15/700, `body` 14, `small` 13, `hint` 12, `overline` 11/600 +0.08em, `section-label` 11.5/700 +0.06em.
+- Text colours: `fb-text` content, `fb-text-2` labels and secondary, `fb-dimmed` descriptions and meta, `fb-label` overlines. Never dim with opacity.
+
+### Spacing, density, layout
+
+- Mantine spacing: xs 6 · sm 10 · md 14 · lg 20 · xl 36. Page padding 36px horizontal; cards pad 14–20px; grids gap 10–14px; dialog fields gap 14px.
+- Density is a user preference (Relaxed / Standard / Tight) that changes list row padding (14 / 10 / 6px).
+- App frame: 70px workspace rail + optional 216px sub-navigation + fluid content. Reading columns max 760px. Dialogs 378 / 420–684 / ≤935px.
+- Control heights: 26px compact buttons in cards and rows, 30px default buttons, 36px inputs and dialog buttons.
+
+### Shape, borders, elevation
+
+- **Radius 4px** (`sm`) everywhere; 3px for tiny tags and wells; fully round only for badges, pills, chips, segmented controls, switches, avatars and round icon buttons.
+- **Borders, not shadows.** Containers have a 1px `fb-border`; `shadow-lg` is only for floating layers (modals, drawers, menus, popovers, dropdowns, toasts, auth card).
+- Section cards have a **band header** (`fb-band`) with an uppercase label; rows are divided by inset `fb-divider` lines.
+- Dashed `fb-border-strong` means "add something here".
+
+### States
+
+- **Hover:** one surface step (`fb-nav-hover`, `fb-row-hover`, `fb-btn-hover`); filled accent buttons brighten 8%.
+- **Active / current:** navigation items get the accent gradient (`fb-nav-active-from` → `fb-nav-active-to`) with a 1px `fb-nav-active-border`; tabs go semibold `fb-text`; the current workspace tile gets `fb-tile-active` plus a 3px accent bar at the rail edge.
+- **Focus:** 2px `fb-focus` ring with 2px offset; fields get a `fb-focus` border and 1px ring.
+- **Selected option:** `fb-badge` fill, semibold, leading check.
+- **Disabled:** `fb-disabled` / `fb-on-disabled`, no hover. **Read-only:** lock icon + dimmed value.
+- **Loading:** skeletons for regions, `LoadingOverlay` for one region, button `loading` for actions. No full-page spinners.
+
+### Motion and effects
+
+- 120–150ms transitions on colour, border and position; no entrance animations; honour `prefers-reduced-motion`.
+- Optional user preferences applied as classes on the app root: `fb-glow` (accent halo on active and primary elements), `fb-frosted` (translucent blurred overlays), `fb-bold-focus` (3px focus rings).
+
+## Iconography
+
+- **Tabler Icons** (`@tabler/icons-react`), outline, stroke **1.5–1.6**, `currentColor`. 13–15px in buttons, rows and menus; 18px in navigation; 24px in category tiles and empty states; 36px in drop zones.
+- Common choices: overview `IconLayoutDashboard`, inbox `IconInbox`, documents `IconFileText`, people `IconUsers`, settings `IconSettings`, search `IconSearch`, add `IconPlus`, close `IconX`, next `IconChevronRight`, attention `IconBell`, warning/error `IconAlertTriangle`, info `IconInfoCircle`, success `IconCheck`/`IconCircleCheck`, waiting `IconClock`, AI-generated `IconSparkles`, sign out `IconLogout`.
+- No emoji, no filled multi-colour icons in product UI.
+
+## Brand marks
+
+- **Logo** (`assets/Logos/flybyte-logo.svg`), the infinity mark: marketing pages, about dialogs, documentation headers, the company portal sign-in. Minimum 24px tall, clear space ≥ ¼ of its height.
+- **Mascot** (`assets/Logos/flybyte-mascot.svg`): the app icon. 40px at the top of the workspace rail (links home), 46–50px on sign-in cards. Never recolour or outline either mark, never put text on them.
+
+## Accessibility
+
+- Text tokens meet 4.5:1 on the grounds their usage notes name, in both schemes. Focus is always visible. Icon-only buttons have an `aria-label` and a tooltip.
+- Exceptions kept from the source and flagged: container and field borders are decorative (<3:1); hint orange as a border on light surfaces is 1.8:1, so it always appears together with a badge or dot; white text on the Blue, Red, Violet and Pink accents in the dark scheme is 3.4–4.4:1.
+- Colour never carries meaning alone.
