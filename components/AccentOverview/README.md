@@ -1,3 +1,3 @@
-Every accent preset with its number. Top bar = dark-scheme primary (shade 4), bottom bar = light-scheme primary (shade 7). 1–10 are the original presets, 11–20 their deeper variants in the same order (11 = Red deep … 20 = Gray deep), ordered by hue: Red, Coral, Orange, Yellow, Green, Cyan, Blue, Violet, Pink, Gray. Refer to accents by number.
+Every accent preset with its number. Top bar = the fill (base colour, both schemes; the number is drawn in the text colour used on it), bottom bar = the accent as text in the current scheme (the nearest shade with ≥4.5:1 on the page). 1–9 are the presets ordered by hue: Red, Orange, Yellow, Green, Cyan, Blue, Violet, Pink, Gray; 11–19 their deeper variants in the same order (preset + 10). Refer to accents by number.
 
 **Covers:** Accent palette · numbered 1–20. Source: `code/examples.tsx`.

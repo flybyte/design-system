@@ -118,7 +118,7 @@ function HeaderCell<T>({ column, children }: { column: Column<T, unknown>; child
   const label = meta?.label ?? column.id;
   const sortIcon = s === 'asc' ? IconSortAscending : s === 'desc' ? IconSortDescending : IconArrowsSort;
   return (
-    <Group gap={4} wrap="nowrap" className="fb-grid-head" justify={meta?.align === 'right' ? 'flex-end' : 'space-between'}>
+    <Group gap={4} wrap="nowrap" className="fb-grid-head" data-align={meta?.align} justify={meta?.align === 'right' ? 'flex-end' : 'space-between'}>
       {column.getCanSort()
         ? <UnstyledButton className="fb-grid-sort" data-sorted={s || undefined} onClick={column.getToggleSortingHandler()} aria-label={`Sort by ${label}`}>
             <span className="fb-grid-head-label">{children}</span>{React.createElement(sortIcon, { size: 13, stroke: 2 })}

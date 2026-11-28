@@ -19,6 +19,24 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 
 Local build: `npm ci && npm run typecheck && npm run build` writes the site to `dist/`. Every push to `main` redeploys it.
 
+## Tests
+
+Playwright against the built showcase (`tests/`). Every push and pull request runs them in GitHub Actions; the site only deploys when they pass.
+
+| Suite | What it checks |
+|---|---|
+| `smoke.spec.ts` | every component preview renders in light and dark without errors; every navigation link resolves |
+| `components.spec.ts`, `datagrid.spec.ts`, `site.spec.ts` | behaviour: tri-state checkbox, closeable tabs, split button, sidebar, drawer, input groups, DataGrid (paging, sorting, filters, editing, pinning, resizing, columns, tree, infinite loading), theme switch, accent picker |
+| `a11y.spec.ts` | axe-core WCAG 2.1 AA scan of every preview; open items are tracked in `tests/A11Y-BACKLOG.md` |
+| `visual.spec.ts` | screenshot comparison with the master screenshots in `tests/__screenshots__/`: every component in light and dark at desktop size, and the showcase pages at desktop (1440), tablet (834) and mobile (390) |
+
+Master screenshots only match the environment that made them, so they are rendered in the official Playwright Docker image, the same one CI compares in. To create or update them after an intended visual change, run the **Update visual baselines** workflow in GitHub Actions (it commits them), or locally `npm run test:docker:update`. Until they exist, the visual tests skip themselves.
+
+```bash
+npm test                  # functional suite (set PW_CHROMIUM_PATH if Playwright's browsers aren't installed)
+npm run test:docker       # everything, exactly as CI runs it
+```
+
 Flybyte UI is the interface language for every Flybyte product. It is **Mantine 9** (React 19.2+) with a Flybyte theme. Every Mantine component is available and styled; this system says how each one looks and when to use which variant. All apps share one calm, dense, neutral workspace with a single user-chosen accent and orange reserved for "this needs you".
 
 ## How to use this system (agents read this first)

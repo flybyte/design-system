@@ -1,0 +1,32 @@
+name: Update visual baselines
+
+# Run this once to create the master screenshots, and again whenever a visual change is intended.
+# It renders every screenshot in the same Docker image the test workflow compares in, and commits them
+# to tests/__screenshots__/ on the branch it was started from.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci
+      - run: npm run build
+      - name: Render baselines
+        run: npx playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile --update-snapshots=all
+      - name: Commit baselines
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__
+          if git diff --cached --quiet; then echo "Baselines unchanged."; exit 0; fi
+          git commit -m "Update visual baselines"
+          git push

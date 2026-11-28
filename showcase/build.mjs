@@ -27,20 +27,38 @@ await build({
 });
 
 // ---- CSS: Mantine styles, then flybyte.css (fonts @import must come first) ----
-const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');";
+// Fonts are self-hosted (no Google Fonts request): identical text rendering on every machine, which visual tests rely on.
+const FONT_FILES = {
+  'inter-latin.woff2': 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  'inter-latin-ext.woff2': 'node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2',
+  'jetbrains-mono-400.woff2': 'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',
+  'jetbrains-mono-500.woff2': 'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2',
+  'jetbrains-mono-700.woff2': 'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2',
+};
+fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
+for (const [name, src] of Object.entries(FONT_FILES)) fs.copyFileSync(path.join(ROOT, src), path.join(DIST, 'assets/fonts', name));
+const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+const face = (family, file, weight, range) => `@font-face{font-family:'${family}';font-style:normal;font-display:swap;font-weight:${weight};src:url(fonts/${file}) format('woff2');${range ? `unicode-range:${range};` : ''}}`;
+const FONTS = [
+  face('Inter', 'inter-latin.woff2', '100 900', LATIN), face('Inter', 'inter-latin-ext.woff2', '100 900', 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF'),
+  face('JetBrains Mono', 'jetbrains-mono-400.woff2', 400), face('JetBrains Mono', 'jetbrains-mono-500.woff2', 500), face('JetBrains Mono', 'jetbrains-mono-700.woff2', 700),
+].join('\n');
 const MANTINE = ['core', 'dates', 'charts', 'notifications', 'spotlight', 'dropzone', 'carousel', 'code-highlight', 'nprogress'];
 const css = [FONTS, ...MANTINE.map((p) => `/* @mantine/${p} */\n` + read(`node_modules/@mantine/${p}/styles.css`)), read('code/flybyte.css')]
-  .join('\n').replace(/^@import url\([^)]*\);\s*$/gm, (m, off) => (off === 0 ? m : ''));
+  .join('\n').replace(/^@import url\([^)]*\);\s*$/gm, '');
 write('assets/bundle.css', css);
 write('assets/tokens.css', read('tokens.css'));
+write('assets/fonts.css', FONTS.replace(/url\(fonts\//g, 'url(fonts/'));
 for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) if (f.endsWith('.svg')) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(DIST, 'assets', f));
 
 // ---- Accent presets (numbered 1-20), read from the generated theme ----
 const ACCENTS = [...read('code/theme.ts').matchAll(/^\s+(fb\w+): \[([^\]]+)\], \/\/ (\d+)\. (.+)$/gm)]
   .map(([, key, shades, n, label]) => ({ key, n: +n, label, swatch: shades.split(',')[4].trim().replace(/'/g, '') }))
   .sort((a, b) => a.n - b.n);
-if (ACCENTS.length !== 20) throw new Error(`Expected 20 accents in code/theme.ts, found ${ACCENTS.length}`);
+const PRESETS = ACCENTS.filter((a) => a.n < 10), DEEPS = ACCENTS.filter((a) => a.n > 10);
+if (!PRESETS.length || PRESETS.length !== DEEPS.length) throw new Error(`Accent list in code/theme.ts looks wrong (${ACCENTS.length} entries)`);
 const DEFAULT_ACCENT = 'fbGray';
+const DEFAULT_N = ACCENTS.find((a) => a.key === DEFAULT_ACCENT)?.n;
 
 // Cache-busting: GitHub Pages lets browsers cache files for 10 minutes, so asset URLs carry a content hash.
 const hashOf = (p) => crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, p))).digest('hex').slice(0, 10);
@@ -83,10 +101,10 @@ const accentPicker = () => {
   const sw = (a) => `<button type="button" class="accent-sw" data-accent="${a.key}" title="${a.n}. ${esc(a.label)}" aria-label="${a.n}. ${esc(a.label)}" aria-pressed="false"><span style="background:${a.swatch}"></span><small>${a.n}</small></button>`;
   return `<div class="accent-picker"><button class="btn" id="accent-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Accent used by all previews"><span class="sw-dot"></span>Accent <span class="accent-num"></span></button>
 <div class="accent-pop" id="accent-pop" hidden>
-<div class="accent-row" data-set="base">${ACCENTS.slice(0, 10).map(sw).join('')}</div>
-<div class="accent-row" data-set="deep" hidden>${ACCENTS.slice(10).map(sw).join('')}</div>
-<label class="accent-deep"><input type="checkbox" id="accent-deep"> Darker colours <small>(11–20)</small></label>
-<p class="accent-hint">Applies to every preview on every page. 10 (Gray) is the default.</p></div></div>`;
+<div class="accent-row" data-set="base">${PRESETS.map(sw).join('')}</div>
+<div class="accent-row" data-set="deep" hidden>${DEEPS.map(sw).join('')}</div>
+<label class="accent-deep"><input type="checkbox" id="accent-deep"> Darker colours <small>(${DEEPS[0].n}–${DEEPS[DEEPS.length - 1].n})</small></label>
+<p class="accent-hint">Applies to every preview on every page. ${DEFAULT_N} (Gray) is the default.</p></div></div>`;
 };
 
 const SUN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg>';
@@ -98,7 +116,7 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Flybyte UI</title>
 <script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
+<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/fonts.css?v=${V.css}"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
 </head><body>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">
@@ -117,7 +135,7 @@ var btn=document.getElementById('accent-btn'),pop=document.getElementById('accen
 function isDeep(k){return /Deep$/.test(k)}
 function showSet(d){deep.checked=d;pop.querySelector('[data-set=base]').hidden=d;pop.querySelector('[data-set=deep]').hidden=!d}
 deep.onchange=function(){var d=deep.checked,k=d?(isDeep(cur)?cur:cur+'Deep'):cur.replace(/Deep$/,'');showSet(d);apply(k)};
-function show(k){var a=A.find(function(x){return x.key===k})||A[9];btn.querySelector('.sw-dot').style.background=a.swatch;btn.querySelector('.accent-num').textContent=a.n+' · '+a.label;
+function show(k){var a=A.find(function(x){return x.key===k})||A.find(function(x){return x.key==='${DEFAULT_ACCENT}'});btn.querySelector('.sw-dot').style.background=a.swatch;btn.querySelector('.accent-num').textContent=a.n+' · '+a.label;
 pop.querySelectorAll('[data-accent]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.accent===a.key))})}
 function apply(k){cur=k;try{localStorage.setItem('fb-accent',k)}catch(e){}show(k);frames({fbAccent:k})}
 btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;pop.hidden=!o;btn.setAttribute('aria-expanded',String(o))};

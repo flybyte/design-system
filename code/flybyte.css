@@ -21,7 +21,7 @@
   /* accent-driven: follow Mantine's primary color (set by the user's accent choice) */
   --fb-primary: var(--mantine-primary-color-filled);
   --fb-on-primary: var(--mantine-primary-color-contrast);
-  --fb-focus: var(--mantine-primary-color-filled);
+  --fb-focus: var(--fb-primary-text);
   --fb-nav-active-from: color-mix(in srgb, var(--fb-primary) 24%, var(--fb-body));
   --fb-nav-active-to: color-mix(in srgb, var(--fb-primary) 8%, var(--fb-body));
   --fb-nav-active-border: color-mix(in srgb, var(--fb-primary) 55%, var(--fb-body));
@@ -208,8 +208,8 @@
 .mantine-Toggle-root { background: var(--fb-btn); border-color: var(--fb-btn-border); color: var(--fb-text); font-family: var(--mantine-font-family); font-size: var(--mantine-font-size-sm); font-weight: 500; gap: 6px; border-radius: var(--mantine-radius-sm); }
 .mantine-Toggle-root:where([data-auto-width]) { padding: 0 10px; }
 @media (hover: hover) { .mantine-Toggle-root:hover:where(:not([data-disabled])) { background: var(--fb-btn-hover); } }
-.mantine-Toggle-root:where([data-active]) { background: var(--fb-btn-hover); border-color: var(--fb-primary); color: var(--fb-text); box-shadow: inset 0 0 0 1px var(--fb-primary); }
-.mantine-Toggle-root:where([data-active]) svg { color: var(--fb-primary); }
+.mantine-Toggle-root:where([data-active]) { background: var(--fb-btn-hover); border-color: var(--fb-primary-text); color: var(--fb-text); box-shadow: inset 0 0 0 1px var(--fb-primary-text); }
+.mantine-Toggle-root:where([data-active]) svg { color: var(--fb-primary-text); }
 .mantine-Toggle-root:where([data-disabled]) { opacity: .5; cursor: not-allowed; }
 /* Split button: primary action + attached dropdown trigger */
 .fb-split { display: inline-flex; }
@@ -281,6 +281,8 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-grid-sort[data-sorted] { color: var(--fb-text); }
 .fb-grid-pins { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding-left: 6px; background: var(--fb-band); opacity: 0; pointer-events: none; transition: opacity .1s; }
 .fb-grid-thead th:is(:hover, :focus-within) .fb-grid-pins, .fb-grid-pins[data-pinned] { opacity: 1; pointer-events: auto; }
+/* right-aligned columns keep their label on the right, so the pin buttons appear on the left */
+.fb-grid-head[data-align="right"] .fb-grid-pins { right: auto; left: 8px; padding-left: 0; padding-right: 6px; }
 .fb-grid-pins .mantine-ActionIcon-root { color: var(--fb-dimmed); border: 1px solid var(--fb-border); }
 .fb-grid-pins .mantine-ActionIcon-root[data-active] { color: var(--fb-on-primary); background: var(--fb-primary); border-color: var(--fb-primary); }
 .fb-grid-resizer { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 2; touch-action: none; user-select: none; }
@@ -288,9 +290,9 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-grid-resizer:is(:hover, :focus-visible, [data-resizing])::after { top: 0; bottom: 0; width: 2px; left: 2px; background: var(--fb-primary); }
 .fb-grid-resizer:focus-visible { outline: none; }
 .fb-grid-filterinput .mantine-Input-input { height: 28px; min-height: 28px; font-size: 12.5px; }
-.fb-grid-filterinput[data-active] .mantine-Input-input { border-color: var(--fb-primary); }
+.fb-grid-filterinput[data-active] .mantine-Input-input { border-color: var(--fb-primary-text); }
 .fb-grid-filterinput .mantine-ActionIcon-root { color: var(--fb-dimmed); }
-.fb-grid-filterinput .mantine-ActionIcon-root[data-active] { color: var(--fb-primary); }
+.fb-grid-filterinput .mantine-ActionIcon-root[data-active] { color: var(--fb-primary-text); }
 /* pinned columns: opaque background + edge shadow */
 .fb-grid-table td[data-pin] { background: var(--fb-body); }
 .fb-grid-table tbody tr:hover > td[data-pin] { background: linear-gradient(var(--fb-row-hover), var(--fb-row-hover)), var(--fb-body); }
@@ -337,6 +339,12 @@ span.fb-crumb-sep { font-size: 13px; }
 .mantine-Notification-root { background: var(--fb-body); border-color: var(--fb-border); }
 .mantine-Switch-track { background: var(--fb-switch-track); border-color: var(--fb-border-strong); }
 .mantine-Switch-input:checked + .mantine-Switch-track { background: var(--fb-primary); border-color: var(--fb-primary); }
+/* Marks drawn on an accent fill use the accent's text colour (white or ink by contrast) */
+.mantine-Checkbox-icon, .mantine-Radio-icon, .mantine-Chip-checkIcon { color: var(--fb-on-primary); }
+.mantine-Chip-label[data-checked]:not([data-disabled]) { color: var(--fb-on-primary); }
+.mantine-Pagination-control[data-active] { color: var(--fb-on-primary); }
+.mantine-Stepper-stepIcon:where([data-completed], [data-progress]) { color: var(--fb-on-primary); }
+.mantine-Slider-bar { background: var(--fb-primary); }
 .mantine-Checkbox-input, .mantine-Radio-radio { background: var(--fb-input); border-color: var(--fb-check-border); }
 .mantine-SegmentedControl-root { background: var(--fb-input); border: 1px solid var(--fb-border); }
 .mantine-SegmentedControl-indicator { background: var(--fb-primary); box-shadow: none; }

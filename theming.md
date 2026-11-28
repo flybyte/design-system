@@ -12,33 +12,32 @@ Every Flybyte app ships **two colour schemes** (light and dark, plus "auto" foll
 
 The accent drives `fb-primary` (and through it focus rings, active navigation, switches, sliders, radios, segmented controls, progress bars, the rail indicator and links inside previews). Gray is the default and the brand's neutral look.
 
-Accents are numbered: **1–10** are the original presets, **11–20** their deep variants in the same order (swatch mixed 28 % toward black; Gray deep is a hand-tuned mid gray). `FLYBYTE_ACCENT_LIST` in `theme.ts` exports the numbered list for settings pickers.
+Accents are numbered by hue: **1–9** are the presets (Red, Orange, Yellow, Green, Cyan, Blue, Violet, Pink, Gray), **11–19** their deep variants in the same order, so a deep variant is always its preset + 10 (swatch mixed 28 % toward black; Gray deep is a hand-tuned mid gray). `FLYBYTE_ACCENT_LIST` in `theme.ts` exports the numbered list for settings pickers.
 
-| # | Preset | Key | Dark primary | Text on it | Light primary | Text on it |
+| # | Preset | Key | Fill (both schemes) | Text on the fill | Accent as text, light | Accent as text, dark |
 |---|---|---|---|---|---|---|
-| **1** | Red | `fbRed` | `#e53935` | white 4.2:1 | `#932422` | white 8.3:1 |
-| **2** | Coral | `fbCoral` | `#ff6c5a` | ink 6.0:1 | `#a3453a` | white 6.1:1 |
-| **3** | Orange | `fbOrange` | `#ff8a20` | ink 7.1:1 | `#a35814` | white 5.3:1 |
-| **4** | Yellow | `fbYellow` | `#f5c518` | ink 10.2:1 | `#8e720e` | white 4.6:1 |
-| **5** | Green | `fbGreen` | `#2ec56b` | ink 7.4:1 | `#1d7e44` | white 5.1:1 |
-| **6** | Cyan | `fbCyan` | `#19d3e6` | ink 9.1:1 | `#0f818c` | white 4.6:1 |
-| **7** | Blue | `fbBlue` | `#3c7bff` | white 3.8:1 | `#264fa3` | white 7.7:1 |
-| **8** | Violet | `fbViolet` | `#7c5cff` | white 4.3:1 | `#4f3ba3` | white 8.4:1 |
-| **9** | Pink | `fbPink` | `#d14bff` | white 3.4:1 | `#8630a3` | white 7.1:1 |
-| **10** | Gray | `fbGray` | `#a3aab4` | ink 7.1:1 | `#5c636d` | white 6.1:1 |
-| **11** | Red deep | `fbRedDeep` | `#a52926` | white 7.1:1 | `#6a1a18` | white 11.8:1 |
-| **12** | Coral deep | `fbCoralDeep` | `#b84e41` | white 5.0:1 | `#76322a` | white 9.3:1 |
-| **13** | Orange deep | `fbOrangeDeep` | `#b86317` | white 4.3:1 | `#763f0f` | white 8.4:1 |
-| **14** | Yellow deep | `fbYellowDeep` | `#b08e11` | white 3.1:1 | `#715b0b` | white 6.6:1 |
-| **15** | Green deep | `fbGreenDeep` | `#218e4d` | white 4.2:1 | `#155b31` | white 8.2:1 |
-| **16** | Cyan deep | `fbCyanDeep` | `#1298a6` | white 3.5:1 | `#0c616a` | white 7.2:1 |
-| **17** | Blue deep | `fbBlueDeep` | `#2b59b8` | white 6.5:1 | `#1c3976` | white 11.1:1 |
-| **18** | Violet deep | `fbVioletDeep` | `#5942b8` | white 7.3:1 | `#392a76` | white 11.9:1 |
-| **19** | Pink deep | `fbPinkDeep` | `#9636b8` | white 6.0:1 | `#602376` | white 10.5:1 |
-| **20** | Gray deep | `fbGrayDeep` | `#6f767f` | white 4.6:1 | `#40454c` | white 9.7:1 |
+| **1** | Red | `fbRed` | `#e53935` | white 4.2:1 | shade 7 `#932422` 7.9:1 | shade 3 `#ed7472` 5.7:1 |
+| **2** | Orange | `fbOrange` | `#ff8a20` | ink 7.1:1 | shade 7 `#a35814` 5.0:1 | shade 3 `#ffad63` 8.9:1 |
+| **3** | Yellow | `fbYellow` | `#f5c518` | ink 10.2:1 | shade 8 `#715b0b` 6.2:1 | shade 3 `#f8d65d` 11.5:1 |
+| **4** | Green | `fbGreen` | `#2ec56b` | ink 7.4:1 | shade 7 `#1d7e44` 4.8:1 | shade 3 `#6dd697` 9.1:1 |
+| **5** | Cyan | `fbCyan` | `#19d3e6` | ink 9.1:1 | shade 8 `#0c6771` 6.2:1 | shade 3 `#5ee0ee` 10.4:1 |
+| **6** | Blue | `fbBlue` | `#3c7bff` | ink 4.3:1 | shade 7 `#264fa3` 7.2:1 | shade 3 `#76a3ff` 6.6:1 |
+| **7** | Violet | `fbViolet` | `#7c5cff` | white 4.3:1 | shade 7 `#4f3ba3` 7.9:1 | shade 3 `#a38dff` 6.1:1 |
+| **8** | Pink | `fbPink` | `#d14bff` | ink 4.9:1 | shade 7 `#8630a3` 6.7:1 | shade 3 `#df81ff` 6.8:1 |
+| **9** | Gray | `fbGray` | `#a3aab4` | ink 7.1:1 | shade 7 `#5c636d` 5.7:1 | shade 3 `#bcc1c8` 9.0:1 |
+| **11** | Red deep | `fbRedDeep` | `#a52926` | white 7.1:1 | shade 7 `#6a1a18` 11.1:1 | shade 2 `#d69f9d` 7.2:1 |
+| **12** | Orange deep | `fbOrangeDeep` | `#b86317` | white 4.3:1 | shade 7 `#763f0f` 7.9:1 | shade 3 `#cd925d` 6.1:1 |
+| **13** | Yellow deep | `fbYellowDeep` | `#b08e11` | ink 5.3:1 | shade 7 `#715b0b` 6.2:1 | shade 3 `#c8b058` 7.6:1 |
+| **14** | Green deep | `fbGreenDeep` | `#218e4d` | white 4.2:1 | shade 7 `#155b31` 7.7:1 | shade 3 `#64b082` 6.3:1 |
+| **15** | Cyan deep | `fbCyanDeep` | `#1298a6` | ink 4.8:1 | shade 7 `#0c616a` 6.7:1 | shade 3 `#59b7c1` 7.0:1 |
+| **16** | Blue deep | `fbBlueDeep` | `#2b59b8` | white 6.5:1 | shade 7 `#1c3976` 10.4:1 | shade 3 `#6b8bcd` 4.8:1 |
+| **17** | Violet deep | `fbVioletDeep` | `#5942b8` | white 7.3:1 | shade 7 `#392a76` 11.2:1 | shade 3 `#8b7bcd` 4.5:1 |
+| **18** | Pink deep | `fbPinkDeep` | `#9636b8` | white 6.0:1 | shade 7 `#602376` 9.9:1 | shade 3 `#b572cd` 4.9:1 |
+| **19** | Gray deep | `fbGrayDeep` | `#6f767f` | white 4.6:1 | shade 7 `#40454c` 9.1:1 | shade 3 `#8d939b` 5.3:1 |
 
-- Dark scheme uses the swatch itself; light uses shade 7 so white text stays ≥4.5:1.
-- White on Blue, Red, Violet and Pink (and Yellow deep, Cyan deep) in the dark scheme is below 4.5:1. Keep labels on filled accent buttons short and medium weight, or set `luminanceThreshold: 0.2` to switch those to ink text.
+- Both schemes fill with the base colour (shade 4). Text on the fill is white or ink, whichever contrasts more (`luminanceThreshold: 0.21`): ink on Orange, Yellow, Green, Cyan, Blue, Pink, Gray and Yellow/Cyan deep; white on the rest.
+- Where the accent is used **as text or a thin line** (links, outline/subtle/light buttons, focus rings, active toggles) it uses `--fb-primary-text`: the nearest shade that reaches 4.5:1 on the page (usually shade 7 on light, shade 3 on dark; see the table).
+- A few fills stay below 4.5:1 even with the better text colour (Red 4.2, Blue 4.3, Violet 4.3, Green deep 4.2, Orange deep 4.3): keep labels on filled accent buttons short and medium weight.
 - **Orange** sits close to hint orange. Allow it, but apps with many "needs you" items should default to another accent.
 - **Red** as accent still never means destructive. Destructive actions use `fb-danger` and say what they destroy.
 

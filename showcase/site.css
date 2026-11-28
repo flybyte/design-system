@@ -1,15 +1,15 @@
 /* Flybyte UI showcase chrome — built from the design-system tokens (tokens.css). */
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; }
 body {
-  display: flex; background: var(--fb-body); color: var(--fb-text);
+  display: flex; align-items: flex-start; min-height: 100vh; background: var(--fb-body); color: var(--fb-text);
   font: 14px/1.55 Inter, system-ui, sans-serif;
 }
 a { color: var(--fb-text); }
 code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; }
 
 .side {
-  width: 240px; flex: none; height: 100vh; overflow-y: auto; position: sticky; top: 0;
+  width: 240px; flex: none; height: 100vh; overflow-y: auto; overscroll-behavior: contain; position: sticky; top: 0; align-self: flex-start;
   background: var(--fb-sidebar); border-right: 1px solid var(--fb-border); padding: 12px 10px 32px;
 }
 .side a { display: block; padding: 5px 10px; border-radius: 4px; color: var(--fb-text-2); text-decoration: none; font-size: 13px; }
@@ -102,7 +102,8 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
   background: var(--fb-body); border: 1px solid var(--fb-border); border-radius: 16px;
 }
 .hero-tiles { position: absolute; top: 0; right: 0; height: 100%; width: 480px; }
-.hero-name { position: absolute; left: 48px; bottom: 56px; right: 500px; min-width: 300px; }
+.hero-name { position: absolute; left: 48px; bottom: 48px; right: 500px; min-width: 300px; }
+.hero-logo { display: block; height: 64px; width: auto; margin: 0 0 18px -2px; }
 .content .hero-name h1 { margin: 0; font-size: 72px; line-height: .95; font-weight: 700; letter-spacing: -0.02em; color: var(--fb-text); }
 .content .hero-name p { margin: 14px 0 0; font-size: 14px; color: var(--fb-dimmed); }
 [data-theme="dark"] .hero { background: var(--fb-body); }

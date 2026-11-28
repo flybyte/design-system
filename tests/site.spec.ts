@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test';
+import { openSite } from './helpers';
+
+test.describe('showcase chrome', () => {
+  test('defaults to light, sun/moon switch changes page and preview and is remembered', async ({ page }) => {
+    await page.goto('/components/Button.html');
+    const html = page.locator('html');
+    const frameHtml = page.frameLocator('iframe').locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await expect(frameHtml).toHaveAttribute('data-theme', 'light');
+    await page.locator('[data-theme-set="dark"]').click();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(frameHtml).toHaveAttribute('data-theme', 'dark');
+    await page.reload();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('[data-theme-set="dark"]')).toHaveAttribute('aria-checked', 'true');
+  });
+
+  test('accent picker recolours previews, darker checkbox swaps to 11–19, choice persists', async ({ page }) => {
+    await openSite(page, '/components/Button.html');
+    const filled = page.frameLocator('iframe').locator('[data-variant="filled"]').first();
+    const before = await filled.evaluate((e) => getComputedStyle(e).backgroundColor);
+    await page.locator('#accent-btn').click();
+    await expect(page.locator('[data-set="base"] .accent-sw')).toHaveCount(9);
+    await page.locator('[data-accent="fbBlue"]').click();
+    await expect(page.locator('#accent-btn')).toContainText('6 · Blue');
+    await expect.poll(() => filled.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
+    await page.locator('#accent-deep').check();
+    await expect(page.locator('#accent-btn')).toContainText('16 · Blue deep');
+    await expect(page.locator('[data-set="deep"]')).toBeVisible();
+    await page.goto('/components/Switch.html');
+    await expect(page.locator('#accent-btn')).toContainText('16 · Blue deep');
+  });
+
+  test('asset URLs are versioned (no stale browser cache after a deploy)', async ({ page }) => {
+    await page.goto('/preview.html?c=Button');
+    const src = await page.locator('script[src*="bundle.js"]').getAttribute('src');
+    expect(src).toMatch(/bundle\.js\?v=[0-9a-f]{10}$/);
+  });
+
+  test('start page shows the hero and the guide', async ({ page }) => {
+    await page.goto('/index.html');
+    await expect(page.locator('.hero h1')).toHaveText('Flybyte UI');
+    await expect(page.locator('.content')).toContainText('interface language for every Flybyte product.');
+  });
+});

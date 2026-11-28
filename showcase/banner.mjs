@@ -6,6 +6,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const TITLE = 'Flybyte UI';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// The Flybyte logo (assets/flybyte-logo.svg), cropped to the mark. Mask ids get a suffix so several copies can share a page.
+const LOGO_SRC = fs.readFileSync(path.join(ROOT, 'assets/flybyte-logo.svg'), 'utf8');
+const LOGO_INNER = LOGO_SRC.slice(LOGO_SRC.indexOf('>') + 1, LOGO_SRC.lastIndexOf('</svg>'));
+const LOGO_VIEWBOX = '108 52 296 196';
+export const logoSvg = (id, attrs) =>
+  `<svg viewBox="${LOGO_VIEWBOX}" ${attrs} role="img" aria-label="Flybyte">${LOGO_INNER.replaceAll('infinity-mask', `fb-logo-${id}`)}</svg>`;
 export const TAGLINE = 'One calm, dense interface for every Flybyte app.';
 
 // [fill, x, y, w, h] in a 960×300 frame; tiles bleed off the right edge.
@@ -35,7 +42,7 @@ const rects = (fill) => TILES.map(([c, x, y, w, h]) => `<rect x="${x}" y="${y}" 
 export function heroHtml() {
   return `<section class="hero" aria-label="${TITLE}">
 <svg class="hero-tiles" viewBox="480 0 480 300" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${rects((c) => VARS[c])}</svg>
-<div class="hero-name"><h1>${TITLE}</h1><p>${TAGLINE}</p></div>
+<div class="hero-name">${logoSvg('hero', 'class="hero-logo" height="64"')}<h1>${TITLE}</h1><p>${TAGLINE}</p></div>
 </section>`;
 }
 
@@ -46,6 +53,7 @@ export function bannerSvg(theme) {
 <defs><clipPath id="r"><rect width="960" height="300" rx="16"/></clipPath></defs>
 <g clip-path="url(#r)"><rect width="960" height="300" fill="${t.body}"/>${rects((c) => t[c])}</g>
 <rect x="0.5" y="0.5" width="959" height="299" rx="16" fill="none" stroke="${t.border}"/>
+${logoSvg(theme, 'x="46" y="40" height="64" width="97"')}
 <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <text x="46" y="200" font-size="72" font-weight="700" letter-spacing="-1.4" fill="${t.text}">${TITLE}</text>
 <text x="48" y="238" font-size="15" fill="${t.dimmed}">${TAGLINE}</text></g>

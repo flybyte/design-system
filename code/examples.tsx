@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Accordion, ActionBar, ActionIcon, Affix, Alert, AlphaSlider, Anchor, AngleSlider, AppShell, AspectRatio, Autocomplete,
   Avatar, BackgroundImage, Badge, Blockquote, Box, Breadcrumbs, Burger, Button, Card, Cascader, Center, Checkbox, CheckboxCard,
-  Chip, CloseButton, Code, Collapse, ColorInput, ColorPicker, ColorSwatch, Combobox, Container, CopyButton, DataList, Dialog,
+  Chip, CloseButton, Code, luminance, Collapse, ColorInput, ColorPicker, ColorSwatch, Combobox, Container, CopyButton, DataList, Dialog,
   Divider, Drawer, EmptyState, Fieldset, FileButton, FileInput, Flex, FloatingIndicator, Grid, Group, Highlight, HoverCard,
   HueSlider, Image, Indicator, Input, JsonInput, Kbd, List, Loader, LoadingOverlay, Mark, Marquee, MaskInput, Mentions,
   Menu, Menubar, Modal, MultiSelect, NativeSelect, NavLink, Notification, NumberFormatter, NumberInput, OverflowList,
@@ -762,7 +762,7 @@ function PaginationDemo() {
     <Col>
       <div><L>Pagination</L><Pagination total={12} defaultValue={3} /></div>
       <div><L>With range summary (under tables)</L><Group justify="space-between" maw={620}><Text size="sm" c="dimmed">Showing 41–60 of 340</Text><Pagination total={17} defaultValue={3} size="sm" /></Group></div>
-      <div><L>Anchor</L><Row><Anchor href="#">Inline link</Anchor><Anchor href="#" underline="hover">Hover underline</Anchor><Anchor href="#" c="var(--fb-primary)">Accent link</Anchor></Row></div>
+      <div><L>Anchor</L><Row><Anchor href="#">Inline link</Anchor><Anchor href="#" underline="hover">Hover underline</Anchor><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Row></div>
     </Col>
   );
 }
@@ -1373,14 +1373,14 @@ function AccentDemo() {
   return (
     <Stack>
       <Group gap="xl" align="flex-start">
-        <div><L>1–10 · presets</L>{row(1, 10)}</div>
-        <div><L>11–20 · deep variants (same order)</L>{row(11, 20)}</div>
+        <div><L>1–9 · presets</L>{row(1, 9)}</div>
+        <div><L>11–19 · deep variants (preset + 10)</L>{row(11, 19)}</div>
       </Group>
       <Text size="sm">Selected: <Text span fw={700} ff="monospace">{current?.number}</Text> · {current?.label} <Text span c="dimmed" ff="monospace">({accent})</Text></Text>
       <Box p="md" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}>
         <SimpleGrid cols={2} spacing="lg">
           <Stack gap="sm"><Group><Button variant="filled" leftSection={I(IconCheck, 13)}>Save</Button><Button>Cancel</Button></Group><Box w={220}><NavLink label="Active item" leftSection={I(IconFolder, 18)} active rightSection={<Badge size="sm" circle>3</Badge>} /><NavLink label="Other item" leftSection={I(IconWorld, 18)} /></Box><TextInput placeholder="Focused field" className="fb-force-focus" aria-label="Focused field" /></Stack>
-          <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} /><Progress value={58} /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary)">Accent link</Anchor></Group></Stack>
+          <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} /><Progress value={58} /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
         </SimpleGrid>
       </Box>
     </Stack>
@@ -1389,14 +1389,14 @@ function AccentDemo() {
 
 function AccentOverviewDemo() {
   return (
-    <SimpleGrid cols={10} spacing={8}>
+    <SimpleGrid cols={9} spacing={8}>
       {FLYBYTE_ACCENT_LIST.map((a) => {
         const t = (FLYBYTE_ACCENTS as any)[a.key];
         return (
           <Stack key={a.key} gap={4} align="center">
-            <Box w="100%" h={40} style={{ borderRadius: 4, background: t[4] }} />
-            <Box w="100%" h={16} style={{ borderRadius: 3, background: t[7] }} />
-            <Text size="xs" fw={700} ff="monospace">{a.number}</Text>
+            <Box w="100%" h={40} style={{ borderRadius: 4, background: t[4], color: luminance(t[4]) > 0.21 ? '#1b1e26' : '#ffffff', display: 'grid', placeItems: 'center' }}>
+              <Text size="sm" fw={700} ff="monospace" c="inherit">{a.number}</Text></Box>
+            <Box w="100%" h={16} style={{ borderRadius: 3, background: `var(--fb-accent-text-${a.key})` }} title="Accent as text in this scheme" />
             <Text size="xs" c="dimmed" ta="center" lh={1.2}>{a.label}</Text>
           </Stack>
         );
