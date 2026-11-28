@@ -43,13 +43,15 @@ const DEFAULT_ACCENT = 'fbGray';
 
 // ---- Preview host: preview.html?c=Button&theme=dark ----
 write('preview.html', `<!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flybyte UI preview</title>
-<script>var q=new URLSearchParams(location.search);document.documentElement.setAttribute('data-theme',q.get('theme')==='light'?'light':'dark');window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';
+<script>var q=new URLSearchParams(location.search),H=document.documentElement;window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';
+function setTheme(t){H.setAttribute('data-theme',t==='dark'?'dark':'light')}
+var th=q.get('theme');try{th=localStorage.getItem('fb-theme')||th}catch(e){}setTheme(th);
 try{var a=localStorage.getItem('fb-accent');if(a)window.FLYBYTE_ACCENT=a}catch(e){}
 function setAccent(a){if(a)window.dispatchEvent(new CustomEvent('flybyte:accent',{detail:a}))}
-addEventListener('message',function(e){if(e.data&&e.data.fbAccent)setAccent(e.data.fbAccent)});
-addEventListener('storage',function(e){if(e.key==='fb-accent')setAccent(e.newValue)});</script>
+addEventListener('message',function(e){var d=e.data||{};if(d.fbAccent)setAccent(d.fbAccent);if(d.fbTheme)setTheme(d.fbTheme)});
+addEventListener('storage',function(e){if(e.key==='fb-accent')setAccent(e.newValue);if(e.key==='fb-theme')setTheme(e.newValue)});</script>
 <link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/bundle.css">
 <style>html,body{margin:0;background:var(--fb-body)}</style></head>
 <body><div id="root"></div><script src="assets/bundle.js"></script>
@@ -74,13 +76,20 @@ ${groups.map((g) => `<div class="nav-label">${esc(g)}</div>${cards.filter((c) =>
 const accentPicker = () => {
   const sw = (a) => `<button type="button" class="accent-sw" data-accent="${a.key}" title="${a.n}. ${esc(a.label)}" aria-label="${a.n}. ${esc(a.label)}" aria-pressed="false"><span style="background:${a.swatch}"></span><small>${a.n}</small></button>`;
   return `<div class="accent-picker"><button class="btn" id="accent-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Accent used by all previews"><span class="sw-dot"></span>Accent <span class="accent-num"></span></button>
-<div class="accent-pop" id="accent-pop" hidden><div class="accent-pop-label">1–10 · presets</div><div class="accent-row">${ACCENTS.slice(0, 10).map(sw).join('')}</div>
-<div class="accent-pop-label">11–20 · deep variants</div><div class="accent-row">${ACCENTS.slice(10).map(sw).join('')}</div>
+<div class="accent-pop" id="accent-pop" hidden>
+<div class="accent-row" data-set="base">${ACCENTS.slice(0, 10).map(sw).join('')}</div>
+<div class="accent-row" data-set="deep" hidden>${ACCENTS.slice(10).map(sw).join('')}</div>
+<label class="accent-deep"><input type="checkbox" id="accent-deep"> Darker colours <small>(11–20)</small></label>
 <p class="accent-hint">Applies to every preview on every page. 10 (Gray) is the default.</p></div></div>`;
 };
 
+const SUN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></svg>';
+const themeSwitch = () => `<div class="theme-seg" role="radiogroup" aria-label="Colour scheme">
+<button type="button" role="radio" data-theme-set="light" aria-checked="true" title="Light">${SUN}</button><button type="button" role="radio" data-theme-set="dark" aria-checked="false" title="Dark">${MOON}</button></div>`;
+
 const page = (title, active, body, pre = '') => `<!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Flybyte UI</title>
 <script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/tokens.css"><link rel="stylesheet" href="${pre}site.css">
@@ -88,21 +97,28 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">
 <header class="top"><span class="crumb">${esc(title)}</span><span class="spacer"></span>
-${accentPicker()}<a class="btn" href="${REPO_URL}">GitHub</a><button class="btn" id="theme-toggle" type="button">Toggle theme</button></header>
+${accentPicker()}<a class="btn" href="${REPO_URL}">GitHub</a>${themeSwitch()}</header>
 <article class="content">${body}</article></main>
 <script>
-document.getElementById('theme-toggle').onclick=function(){var h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('fb-theme',n)}catch(e){}};
+function frames(msg){document.querySelectorAll('iframe').forEach(function(f){f.contentWindow&&f.contentWindow.postMessage(msg,'*')})}
+(function(){var H=document.documentElement,seg=document.querySelectorAll('[data-theme-set]');
+function mark(t){seg.forEach(function(b){b.setAttribute('aria-checked',String(b.dataset.themeSet===t))})}
+seg.forEach(function(b){b.onclick=function(){var t=b.dataset.themeSet;H.setAttribute('data-theme',t);try{localStorage.setItem('fb-theme',t)}catch(e){}mark(t);frames({fbTheme:t})}});
+mark(H.getAttribute('data-theme')==='dark'?'dark':'light')})();
 (function(){var A=${JSON.stringify(ACCENTS.map(({ key, n, label, swatch }) => ({ key, n, label, swatch })))},cur='${DEFAULT_ACCENT}';
 try{cur=localStorage.getItem('fb-accent')||cur}catch(e){}
-var btn=document.getElementById('accent-btn'),pop=document.getElementById('accent-pop');
+var btn=document.getElementById('accent-btn'),pop=document.getElementById('accent-pop'),deep=document.getElementById('accent-deep');
+function isDeep(k){return /Deep$/.test(k)}
+function showSet(d){deep.checked=d;pop.querySelector('[data-set=base]').hidden=d;pop.querySelector('[data-set=deep]').hidden=!d}
+deep.onchange=function(){var d=deep.checked,k=d?(isDeep(cur)?cur:cur+'Deep'):cur.replace(/Deep$/,'');showSet(d);apply(k)};
 function show(k){var a=A.find(function(x){return x.key===k})||A[9];btn.querySelector('.sw-dot').style.background=a.swatch;btn.querySelector('.accent-num').textContent=a.n+' · '+a.label;
 pop.querySelectorAll('[data-accent]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.accent===a.key))})}
-function apply(k){cur=k;try{localStorage.setItem('fb-accent',k)}catch(e){}show(k);document.querySelectorAll('iframe').forEach(function(f){f.contentWindow&&f.contentWindow.postMessage({fbAccent:k},'*')})}
+function apply(k){cur=k;try{localStorage.setItem('fb-accent',k)}catch(e){}show(k);frames({fbAccent:k})}
 btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;pop.hidden=!o;btn.setAttribute('aria-expanded',String(o))};
 pop.onclick=function(e){var t=e.target.closest('[data-accent]');if(t)apply(t.dataset.accent)};
 document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
-show(cur)})();
+showSet(isDeep(cur));show(cur)})();
 addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(f)f.style.height=Math.max(+f.dataset.min,d.height)+'px'});
 </script></body></html>`;
 
@@ -126,10 +142,10 @@ write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>t
 for (const c of cards) {
   const readmePath = `components/${c.name}/README.md`;
   const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath)) : '';
-  const frame = (theme) => `<figure class="preview${c.wide ? ' wide' : ''}"><figcaption>${theme === 'dark' ? 'Dark' : 'Light'}</figcaption>
-<div class="frame-wrap"><iframe id="p-${theme}" data-min="${c.height}" style="height:${c.height}px" loading="lazy" title="${esc(c.name)} — ${theme}" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;theme=${theme}&amp;id=p-${theme}"></iframe></div></figure>`;
+  const frame = `<figure class="preview${c.wide ? ' wide' : ''}">
+<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main"></iframe></div></figure>`;
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}</h1><p class="covers">${esc(c.covers)}</p>
-${frame('dark')}${frame('light')}
+${frame}
 <section class="readme">${readme}</section>
 <p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
 }
