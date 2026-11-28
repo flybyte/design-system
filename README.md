@@ -1,4 +1,7 @@
-# Flybyte UI
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img src="assets/banner-dark.svg" alt="Flybyte UI — One calm, dense interface for every Flybyte app." width="960">
+</picture>
 
 The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines and live previews of every component in dark and light.
 

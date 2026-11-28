@@ -64,4 +64,16 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .tokens td:nth-child(2), .tokens td:nth-child(3) { white-space: nowrap; }
 .sw { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--fb-border); }
 
+/* Hero banner (start page) */
+.hero {
+  position: relative; height: 300px; margin: 0 0 32px; overflow: hidden;
+  background: var(--fb-body); border: 1px solid var(--fb-border); border-radius: 16px;
+}
+.hero-tiles { position: absolute; top: 0; right: 0; height: 100%; width: 480px; }
+.hero-name { position: absolute; left: 48px; bottom: 56px; right: 500px; min-width: 300px; }
+.content .hero-name h1 { margin: 0; font-size: 72px; line-height: .95; font-weight: 700; letter-spacing: -0.02em; color: var(--fb-text); }
+.content .hero-name p { margin: 14px 0 0; font-size: 14px; color: var(--fb-dimmed); }
+[data-theme="dark"] .hero { background: var(--fb-body); }
+
+@media (max-width: 1100px) { .hero-tiles { opacity: .35; } .hero-name { right: 24px; } }
 @media (max-width: 820px) { .side { display: none; } .content { padding: 20px 16px 60px; } }

@@ -2,6 +2,7 @@
 // Every component page renders its live Mantine preview twice: dark and light.
 import { build } from 'esbuild';
 import { marked } from 'marked';
+import { heroHtml } from './banner.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,7 +76,12 @@ document.getElementById('theme-toggle').onclick=function(){var h=document.docume
 addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(f)f.style.height=Math.max(+f.dataset.min,d.height)+'px'});
 </script></body></html>`;
 
-for (const [k, t, src] of DOCS) if (src) write(`${k}.html`, page(t, k, md(read(src))));
+for (const [k, t, src] of DOCS) {
+  if (!src) continue;
+  // Start page: theme-aware hero replaces the README's static banner.
+  const body = k === 'index' ? heroHtml() + md(read(src).replace(/<picture>[\s\S]*?<\/picture>\s*/, '')) : md(read(src));
+  write(`${k}.html`, page(t, k, body));
+}
 
 // Tokens page
 const tokens = JSON.parse(read('tokens.json'));

@@ -7,7 +7,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "node showcase/build.mjs",
-    "dev": "node showcase/build.mjs && npx --yes serve dist"
+    "dev": "node showcase/build.mjs && npx --yes serve dist",
+    "banner": "node showcase/banner.mjs"
   },
   "dependencies": {
     "@mantine/carousel": "^9.8.0",
