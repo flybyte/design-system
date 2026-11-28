@@ -83,7 +83,7 @@ const dark: MantineColorsTuple = ['#eceef1', '#c9cdd3', '#a3aab4', '#6f767f', '#
 const gray: MantineColorsTuple = ['#f7f8fa', '#f0f1f3', '#e8eaed', '#e1e3e5', '#d4d7db', '#adb5bd', '#868e96', '#5c636d', '#4b525c', '#1b1e26'];
 
 export const UI_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
-export const READING_FONT = "'Open Sans', Inter, system-ui, sans-serif";
+export const READING_FONT = "Inter, system-ui, sans-serif";
 export const MONO_FONT = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
 
 /* --------------------------------------------------------- variant colours */

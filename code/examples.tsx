@@ -668,8 +668,8 @@ function TypographyDemo() {
         <Text className="fb-overline">Overline label</Text><Text ff="monospace" size="xs">mono · RE-42 · ~/projects/site</Text>
       </Stack>
       <Typography className="fb-reading">
-        <h3>Reading content (Open Sans)</h3>
-        <p>Long-form text such as wiki pages uses <strong>Open Sans</strong> at 15/1.6 for comfortable reading. Inline <code>code</code> and <a href="#">links</a> follow the theme.</p>
+        <h3>Reading content</h3>
+        <p>Long-form text such as wiki pages uses <strong>Inter</strong> at 15/1.6 for comfortable reading. Inline <code>code</code> and <a href="#">links</a> follow the theme.</p>
         <blockquote>Write for the reader, not for the system.</blockquote>
       </Typography>
     </SimpleGrid>

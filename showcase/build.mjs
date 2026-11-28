@@ -25,7 +25,7 @@ await build({
 });
 
 // ---- CSS: Mantine styles, then flybyte.css (fonts @import must come first) ----
-const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');";
+const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');";
 const MANTINE = ['core', 'dates', 'charts', 'notifications', 'spotlight', 'dropzone', 'carousel', 'code-highlight', 'nprogress'];
 const css = [FONTS, ...MANTINE.map((p) => `/* @mantine/${p} */\n` + read(`node_modules/@mantine/${p}/styles.css`)), read('code/flybyte.css')]
   .join('\n').replace(/^@import url\([^)]*\);\s*$/gm, (m, off) => (off === 0 ? m : ''));

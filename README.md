@@ -54,7 +54,7 @@ Flybyte UI is the interface language for every Flybyte product: analytics, wiki,
 
 ### Typography
 
-- **Inter** for interface text and headings (`font-ui`), **Open Sans** for long-form reading content (`font-reading`, 15/1.6: wiki pages, docs, articles, long descriptions), **JetBrains Mono** for code and machine text (`font-mono`).
+- **Inter** for interface text, headings and long-form reading content (`font-ui`; reading text via `font-reading` at 15/1.6: wiki pages, docs, articles, long descriptions), **JetBrains Mono** for code and machine text (`font-mono`).
 - Base size **14px**. Hierarchy by size and weight: `page-title` 28/700, `dialog-title` 20/700, `card-title` 15/700, `body` 14, `small` 13, `hint` 12, `overline` 11/600 +0.08em, `section-label` 11.5/700 +0.06em.
 - Text colours: `fb-text` content, `fb-text-2` labels and secondary, `fb-dimmed` descriptions and meta, `fb-label` overlines. Never dim with opacity.
 

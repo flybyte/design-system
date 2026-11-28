@@ -1,10 +1,10 @@
 /* Flybyte UI — tokens + brand patterns for Mantine v9 apps.
-   Import after '@mantine/core/styles.css'. Fonts: load Inter, Open Sans and JetBrains Mono (see README). */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+   Import after '@mantine/core/styles.css'. Fonts: load Inter and JetBrains Mono (see README). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
   --font-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-reading: 'Open Sans', Inter, system-ui, sans-serif;
+  --font-reading: Inter, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --radius-xs: 3px; --radius-sm: 4px; --radius-md: 8px; --radius-full: 999px;
   --brand-blue: #2b6cf6;

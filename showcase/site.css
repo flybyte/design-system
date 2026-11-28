@@ -43,7 +43,7 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .content h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
 .content h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 12px; border-top: 1px solid var(--fb-divider); }
 .content h3 { font-size: 15px; margin: 22px 0 6px; }
-.content p, .content li { font-family: 'Open Sans', system-ui, sans-serif; color: var(--fb-text); max-width: 78ch; }
+.content p, .content li { color: var(--fb-text); max-width: 78ch; }
 .content :not(pre) > code { background: var(--fb-code-bg); border: 1px solid var(--fb-border); padding: 1px 5px; border-radius: 3px; }
 .content pre { background: var(--fb-code-bg); border: 1px solid var(--fb-border); border-radius: 4px; padding: 12px 14px; overflow: auto; }
 .content table { border-collapse: collapse; font-size: 13px; margin: 12px 0; }

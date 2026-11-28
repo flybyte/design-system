@@ -49,7 +49,7 @@ Extra variants: `variant="danger"` (filled destructive) and `variant="danger-out
 |---|---|
 | `primaryColor` / `primaryShade` | user accent (`fbGray` default) / `{ light: 7, dark: 4 }` |
 | `autoContrast` / `luminanceThreshold` | `true` / `0.3` |
-| `fontFamily` / `fontFamilyMonospace` | Inter / JetBrains Mono (Open Sans via `fb-reading` for long-form text) |
+| `fontFamily` / `fontFamilyMonospace` | Inter / JetBrains Mono (long-form text: Inter 15/1.6 via `fb-reading`) |
 | `fontSizes` | xs 12 · sm 13 · md 14 · lg 15 · xl 20 |
 | `spacing` | xs 6 · sm 10 · md 14 · lg 20 · xl 36 |
 | `radius` / `defaultRadius` | xs 3 · sm 4 · md 8 · lg 12 · xl 999 / `sm` |
@@ -234,7 +234,7 @@ const dark: MantineColorsTuple = ['#eceef1', '#c9cdd3', '#a3aab4', '#6f767f', '#
 const gray: MantineColorsTuple = ['#f7f8fa', '#f0f1f3', '#e8eaed', '#e1e3e5', '#d4d7db', '#adb5bd', '#868e96', '#5c636d', '#4b525c', '#1b1e26'];
 
 export const UI_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
-export const READING_FONT = "'Open Sans', Inter, system-ui, sans-serif";
+export const READING_FONT = "Inter, system-ui, sans-serif";
 export const MONO_FONT = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
 
 /* --------------------------------------------------------- variant colours */

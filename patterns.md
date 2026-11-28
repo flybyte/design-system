@@ -43,7 +43,7 @@ Either a page (header with 40px icon tile, title with rename pencil, description
 
 ## Reading pages (wiki, docs, help)
 
-Page tree on the left (`Tree` with search), breadcrumbs and actions in a top bar, a 760px reading column in `fb-reading` (Open Sans), code blocks, alerts for caveats, a feedback footer.
+Page tree on the left (`Tree` with search), breadcrumbs and actions in a top bar, a 760px reading column in `fb-reading` (Inter 15/1.6), code blocks, alerts for caveats, a feedback footer.
 
 ## Editors and tools (API client, code, query builders)
 
