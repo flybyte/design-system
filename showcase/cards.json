@@ -163,8 +163,8 @@
  {
   "name": "Tabs",
   "group": "Navigation",
-  "height": 230,
-  "covers": "Tabs",
+  "height": 340,
+  "covers": "Tabs: icons, disabled, closeable",
   "wide": false
  },
  {

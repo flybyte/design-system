@@ -85,7 +85,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | ColorInput | ColorInput, ColorPicker, ColorSwatch, HueSlider, AlphaSlider | Inputs |
 | FileInput | Fieldset, FileInput, JsonInput | Inputs |
 | NavLink | NavLink | Navigation |
-| Tabs | Tabs | Navigation |
+| Tabs | Tabs: icons, disabled, closeable | Navigation |
 | Breadcrumbs | Breadcrumbs, Pagination, Anchor | Navigation |
 | Stepper | Stepper | Navigation |
 | Tree | Tree, TableOfContents, Menubar | Navigation |

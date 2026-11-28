@@ -33,7 +33,7 @@ import {
   IconStar, IconSun, IconTrash, IconUnderline, IconUpload, IconUser, IconUsers, IconX, IconWorld, IconFilter, IconRefresh,
   IconChartBar, IconTicket, IconApi, IconPlayerPlay, IconHistory, IconLink, IconListDetails, IconAlignLeft, IconAlignCenter,
   IconAlignRight, IconCode, IconTag, IconExternalLink, IconArrowUpRight, IconArrowDownRight,
-  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard,
+  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard, IconGitPullRequest, IconFileCode,
 } from '@tabler/icons-react';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -438,11 +438,46 @@ function NavLinkDemo() {
     </Box>
   );
 }
+const EDITOR_TABS = [{ value: 'app', label: 'app.tsx' }, { value: 'theme', label: 'theme.ts' }, { value: 'readme', label: 'README.md' }, { value: 'css', label: 'flybyte.css' }];
+/** Closeable tabs: the close control is a span (a tab is already a button); Delete/Backspace on a focused tab closes it too. */
+function CloseableTabs() {
+  const [tabs, setTabs] = useState(EDITOR_TABS);
+  const [active, setActive] = useState<string | null>('theme');
+  const [n, setN] = useState(1);
+  const close = (v: string) => setTabs((cur) => {
+    const i = cur.findIndex((t) => t.value === v); const next = cur.filter((t) => t.value !== v);
+    if (v === active) setActive(next[Math.min(i, next.length - 1)]?.value ?? null);
+    return next;
+  });
+  const add = () => { const v = `new-${n}`; setTabs((c) => [...c, { value: v, label: `untitled-${n}.md` }]); setActive(v); setN(n + 1); };
+  return (
+    <Tabs variant="outline" value={active} onChange={setActive} className="fb-tabs-closeable">
+      <Tabs.List>
+        {tabs.map((t) => (
+          <Tabs.Tab key={t.value} value={t.value} leftSection={I(IconFileCode, 14)}
+            onKeyDown={(e) => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); close(t.value); } }}
+            rightSection={<CloseButton component="span" role="button" size="xs" aria-label={`Close ${t.label}`} className="fb-tab-close"
+              onMouseDown={(e: React.MouseEvent) => e.stopPropagation()} onClick={(e: React.MouseEvent) => { e.stopPropagation(); close(t.value); }} />}>
+            {t.label}
+          </Tabs.Tab>
+        ))}
+        <ActionIcon variant="subtle" size="sm" aria-label="New tab" onClick={add} className="fb-tab-add">{I(IconPlus, 14)}</ActionIcon>
+      </Tabs.List>
+    </Tabs>
+  );
+}
 function TabsDemo() {
   return (
     <Col>
       <div><L>Default — page and dialog tabs</L><Tabs defaultValue="overview"><Tabs.List><Tabs.Tab value="overview">Overview</Tabs.Tab><Tabs.Tab value="activity">Activity</Tabs.Tab><Tabs.Tab value="files" rightSection={<Badge size="xs" circle>3</Badge>}>Files</Tabs.Tab><Tabs.Tab value="input" rightSection={<Box w={6} h={6} bg="var(--fb-hint)" style={{ borderRadius: 99 }} aria-label="Needs input" />}>Review</Tabs.Tab></Tabs.List></Tabs></div>
-      <div><L>Pills</L><Tabs variant="pills" defaultValue="week"><Tabs.List><Tabs.Tab value="day">Day</Tabs.Tab><Tabs.Tab value="week">Week</Tabs.Tab><Tabs.Tab value="month">Month</Tabs.Tab></Tabs.List></Tabs></div>
+      <div><L>With icons · disabled tab</L><Tabs defaultValue="issues"><Tabs.List>
+        <Tabs.Tab value="code" leftSection={I(IconCode, 14)}>Code</Tabs.Tab>
+        <Tabs.Tab value="issues" leftSection={I(IconInfoCircle, 14)}>Issues</Tabs.Tab>
+        <Tabs.Tab value="prs" leftSection={I(IconGitPullRequest, 14)}>Pull requests</Tabs.Tab>
+        <Tabs.Tab value="settings" leftSection={I(IconSettings, 14)} disabled>Settings</Tabs.Tab>
+      </Tabs.List></Tabs></div>
+      <div><L>Closeable (editor / document tabs) — × or Delete closes, + opens a new tab</L><CloseableTabs /></div>
+      <div><L>Pills</L><Tabs variant="pills" defaultValue="week"><Tabs.List><Tabs.Tab value="day">Day</Tabs.Tab><Tabs.Tab value="week">Week</Tabs.Tab><Tabs.Tab value="month">Month</Tabs.Tab><Tabs.Tab value="year" disabled>Year</Tabs.Tab></Tabs.List></Tabs></div>
       <div><L>Outline</L><Tabs variant="outline" defaultValue="request"><Tabs.List><Tabs.Tab value="request">Request</Tabs.Tab><Tabs.Tab value="response">Response</Tabs.Tab></Tabs.List></Tabs></div>
     </Col>
   );

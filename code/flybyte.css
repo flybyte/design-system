@@ -222,6 +222,16 @@
 .fb-split > .mantine-Button-root[data-variant="default"]:not(:first-child)[data-expanded] { background: var(--fb-btn-hover); }
 .mantine-Tabs-tab[data-active] { color: var(--fb-text); font-weight: 600; }
 .mantine-Tabs-tab:hover { background: transparent; color: var(--fb-text); }
+.mantine-Tabs-tab:where(:disabled, [data-disabled]) { color: var(--fb-dimmed); opacity: .55; cursor: not-allowed; }
+.mantine-Tabs-tab:where(:disabled, [data-disabled]):hover { color: var(--fb-dimmed); }
+.mantine-Tabs-tabSection { color: inherit; }
+.mantine-Tabs-tab:not([data-active]) .mantine-Tabs-tabSection[data-position="left"] { color: var(--fb-dimmed); }
+/* Closeable tabs: × is dimmed, shows on hover / active tab; + sits after the last tab */
+.fb-tabs-closeable .mantine-Tabs-tab { padding-inline: 12px 6px; }
+.fb-tab-close { color: var(--fb-dimmed); opacity: 0; transition: opacity .1s; }
+.fb-tabs-closeable .mantine-Tabs-tab:is(:hover, :focus-visible, [data-active]) .fb-tab-close { opacity: 1; }
+.fb-tab-close:hover { color: var(--fb-text); background: var(--fb-btn-hover); }
+.fb-tab-add { align-self: center; margin-left: 4px; color: var(--fb-dimmed); }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
 .mantine-Modal-header, .mantine-Drawer-header { background: var(--fb-body); }
 .mantine-Modal-title, .mantine-Drawer-title { font-size: 20px; font-weight: 700; }
