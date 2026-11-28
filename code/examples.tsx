@@ -122,7 +122,7 @@ function SplitBtn({ label, icon, items, filled }: { label: string; icon?: any; i
   return (
     <div className="fb-split">
       <Button variant={v} leftSection={icon ? I(icon, 14) : undefined}>{label}</Button>
-      <Menu position="bottom-end" withinPortal={false}>
+      <Menu position="bottom-end" withinPortal={false} transitionProps={{ transition: 'pop-top-right', duration: 150 }}>
         <Menu.Target><Button variant={v} aria-label="More options">{I(IconChevronDown, 14)}</Button></Menu.Target>
         <Menu.Dropdown>
           {items.map(([t, ic, danger], i) => (
@@ -142,7 +142,8 @@ function SplitButtonDemo() {
       <div><L>Secondary (default)</L><Row>
         <SplitBtn label="Export" icon={IconDownload} items={[['CSV', IconFile], ['JSON', IconCode], ['PDF', IconFile]]} />
         <SplitBtn label="Run" icon={IconPlayerPlay} items={[['Run with debug log', IconCode], ['Run all', IconPlayerPlay]]} /></Row></div>
-      <div><L>Open state</L>
+      <div><L>Open state — at the right end of a toolbar, menu aligned to the right edge</L>
+        <Group justify="flex-end" w={420} pt="xs" style={{ borderTop: '1px solid var(--fb-border)' }}>
         <div className="fb-split">
           <Button variant="filled" leftSection={I(IconSend, 14)}>Send</Button>
           <Menu opened position="bottom-end" withinPortal={false}>
@@ -150,6 +151,7 @@ function SplitButtonDemo() {
             <Menu.Dropdown><Menu.Item leftSection={I(IconClock, 14)}>Schedule send</Menu.Item><Menu.Item leftSection={I(IconDeviceFloppy, 14)}>Save as draft</Menu.Item><Menu.Divider /><Menu.Item leftSection={I(IconTrash, 14)} color="fbErr">Discard</Menu.Item></Menu.Dropdown>
           </Menu>
         </div>
+        </Group>
       </div>
     </Col>
   );

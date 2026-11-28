@@ -196,9 +196,12 @@
 /* Split button: primary action + attached dropdown trigger */
 .fb-split { display: inline-flex; }
 .fb-split > .mantine-Button-root:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.fb-split > .mantine-Button-root:last-child, .fb-split > .mantine-ActionIcon-root:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; padding-inline: 0; min-width: 26px; }
-.fb-split > .mantine-Button-root[data-variant="filled"]:last-child { border-left: 1px solid color-mix(in srgb, var(--fb-on-primary) 28%, transparent); }
-.fb-split > .mantine-Button-root[data-variant="default"]:last-child { border-left-width: 0; }
+.fb-split > .mantine-Button-root:not(:first-child), .fb-split > .mantine-ActionIcon-root { border-top-left-radius: 0; border-bottom-left-radius: 0; padding-inline: 0; min-width: 28px; }
+/* Filled: the chevron part is a slightly lighter shade of the accent, separated by a 1px body-coloured gap; lighter again on hover / while open */
+.fb-split > .mantine-Button-root[data-variant="filled"]:not(:first-child) { border-left: 1px solid var(--fb-body); background: color-mix(in srgb, var(--mantine-primary-color-filled) 86%, #fff); }
+.fb-split > .mantine-Button-root[data-variant="filled"]:not(:first-child):is(:hover, [data-expanded]) { background: color-mix(in srgb, var(--mantine-primary-color-filled) 76%, #fff); }
+.fb-split > .mantine-Button-root[data-variant="default"]:not(:first-child) { border-left-width: 0; }
+.fb-split > .mantine-Button-root[data-variant="default"]:not(:first-child)[data-expanded] { background: var(--fb-btn-hover); }
 .mantine-Tabs-tab[data-active] { color: var(--fb-text); font-weight: 600; }
 .mantine-Tabs-tab:hover { background: transparent; color: var(--fb-text); }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
