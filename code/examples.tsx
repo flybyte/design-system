@@ -33,9 +33,11 @@ import {
   IconStar, IconSun, IconTrash, IconUnderline, IconUpload, IconUser, IconUsers, IconX, IconWorld, IconFilter, IconRefresh,
   IconChartBar, IconTicket, IconApi, IconPlayerPlay, IconHistory, IconLink, IconListDetails, IconAlignLeft, IconAlignCenter,
   IconAlignRight, IconCode, IconTag, IconExternalLink, IconArrowUpRight, IconArrowDownRight,
-  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard, IconGitPullRequest, IconFileCode, IconShoppingCart,
+  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard, IconStarFilled, IconGitPullRequest, IconFileCode, IconShoppingCart,
   IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconSelector,
 } from '@tabler/icons-react';
+import { DataGrid } from './datagrid';
+import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
 /** Mascot image: the design-system host serves it at /_blob/…; other hosts set window.FLYBYTE_MASCOT_URL. */
@@ -473,6 +475,130 @@ function FbCheckbox({ label, allowIndeterminate, defaultValue = 'unchecked', mea
     </Group>
   );
 }
+/* ---------- DataGrid examples ---------- */
+function seeded(seed: number) { let x = seed; return () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; }
+const PEOPLE = ['John Doe', 'Jane Smith', 'Bob Johnson', 'Alice Williams', 'Charlie Brown', 'Diana Prince', 'Evan Davis', 'Fiona Garcia', 'George Miller', 'Hana Keller', 'Luca Rossi', 'Mia Weber'];
+const PROJECTS = ['Website Redesign', 'Mobile App Development', 'Marketing Campaign', 'Database Migration', 'Security Audit', 'Customer Portal', 'Content Management System', 'API Integration', 'Analytics Dashboard', 'Billing Revamp', 'Onboarding Flow', 'Search Upgrade', 'Data Warehouse', 'Design System', 'Support Chatbot'];
+const STATUSES = ['Active', 'Pending', 'Completed', 'Inactive'];
+const PRIORITIES = ['Critical', 'High', 'Medium', 'Low'];
+const CATEGORIES = ['Design', 'Development', 'Marketing', 'Infrastructure', 'Security', 'Analytics'];
+const STATUS_COLOR: Record<string, string> = { Active: 'fbOk', Pending: 'fbWarn', Completed: 'fbInfo', Inactive: 'fbErr' };
+const PRIORITY_COLOR: Record<string, string> = { Critical: 'var(--fb-err)', High: 'var(--fb-warn)', Medium: 'var(--fb-info)', Low: 'var(--fb-ok)' };
+const AVATAR_HUES = [210, 260, 330, 20, 150, 190, 45, 290, 0, 120, 230, 170];
+/** Tiny generated portrait (SVG data URI) so the image cell renders without network access. */
+function portrait(i: number) {
+  const h = AVATAR_HUES[i % AVATAR_HUES.length];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},70%,72%)'/><stop offset='1' stop-color='hsl(${(h + 40) % 360},60%,45%)'/></linearGradient></defs><rect width='40' height='40' fill='url(#g)'/><circle cx='20' cy='16' r='7' fill='hsla(0,0%,100%,.85)'/><path d='M6 40c2-9 8-13 14-13s12 4 14 13z' fill='hsla(0,0%,100%,.85)'/></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+type ProjectRow = { id: string; assignee: number; project: string; status: string; priority: string; progress: number; category: string; due: string; budget: number; hours: number; rating: number };
+function makeProjects(n: number, seed = 7): ProjectRow[] {
+  const r = seeded(seed);
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(2026, 11, 1 + Math.floor(r() * 120));
+    return { id: `P-${1001 + i}`, assignee: i % PEOPLE.length, project: PROJECTS[i % PROJECTS.length] + (i >= PROJECTS.length ? ` ${Math.floor(i / PROJECTS.length) + 1}` : ''),
+      status: STATUSES[Math.floor(r() * 4)], priority: PRIORITIES[Math.floor(r() * 4)], progress: Math.round(r() * 20) * 5, category: CATEGORIES[Math.floor(r() * 6)],
+      due: d.toISOString().slice(0, 10), budget: Math.round(r() * 24 + 2) * 5000, hours: Math.round(r() * 160), rating: 1 + Math.floor(r() * 5) };
+  });
+}
+const fmtDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+const fmtMoney = (v: number) => `CHF ${v.toLocaleString('de-CH', { minimumFractionDigits: 2 })}`;
+const Stars = ({ n }: { n: number }) => <Group gap={1} wrap="nowrap" aria-label={`${n} of 5 stars`}>{Array.from({ length: 5 }, (_, i) => i < n ? <IconStarFilled key={i} size={14} className="fb-star" /> : <IconStar key={i} size={14} className="fb-star-off" />)}</Group>;
+const PROJECT_COLUMNS: ColumnDef<ProjectRow, any>[] = [
+  { accessorKey: 'assignee', size: 190, meta: { label: 'Assignee', filter: { type: 'select', options: PEOPLE } }, sortingFn: (a, b) => PEOPLE[a.original.assignee].localeCompare(PEOPLE[b.original.assignee]),
+    filterFn: (row, _id, f: any) => !f?.values?.length || f.values.includes(PEOPLE[row.original.assignee]), header: 'Assignee',
+    cell: ({ row }) => <Group gap={8} wrap="nowrap"><Avatar src={portrait(row.original.assignee)} size={26} radius="xl" alt="" /><Text size="sm" truncate>{PEOPLE[row.original.assignee]}</Text></Group> },
+  { accessorKey: 'project', size: 230, header: 'Project name', meta: { label: 'Project name', filter: { type: 'text' }, edit: { mode: 'dblclick', type: 'text' }, locked: true }, cell: (c) => <Text size="sm" truncate>{c.getValue()}</Text> },
+  { accessorKey: 'status', size: 130, header: 'Status', meta: { label: 'Status', filter: { type: 'select', options: STATUSES }, edit: { mode: 'dblclick', type: 'select', options: STATUSES } },
+    cell: (c) => <Badge variant="light" color={STATUS_COLOR[c.getValue()]} tt="none">{c.getValue()}</Badge> },
+  { accessorKey: 'priority', size: 120, header: 'Priority', meta: { label: 'Priority', filter: { type: 'select', options: PRIORITIES } }, sortingFn: (a, b) => PRIORITIES.indexOf(a.original.priority) - PRIORITIES.indexOf(b.original.priority),
+    cell: (c) => <Group gap={8} wrap="nowrap"><span className="fb-grid-dot" style={{ background: PRIORITY_COLOR[c.getValue()] }} /><Text size="sm">{c.getValue()}</Text></Group> },
+  { accessorKey: 'progress', size: 160, header: 'Progress', meta: { label: 'Progress', filter: { type: 'number' } },
+    cell: (c) => <Group gap={8} wrap="nowrap" w="100%"><Progress value={c.getValue()} size="sm" style={{ flex: 1 }} aria-label="Progress" /><Text size="xs" c="dimmed" w={34} ta="right" ff="monospace">{c.getValue()}%</Text></Group> },
+  { accessorKey: 'category', size: 160, header: 'Category', meta: { label: 'Category', filter: { type: 'select', options: CATEGORIES } }, cell: (c) => <Badge variant="default" radius="sm" tt="none" fw={500}>{c.getValue()}</Badge> },
+  { accessorKey: 'due', size: 130, header: 'Due', meta: { label: 'Due date', filter: { type: 'text' } }, cell: (c) => <Text size="sm" c={c.getValue() < '2027-01-01' ? 'var(--fb-err)' : undefined}>{fmtDate(c.getValue())}</Text> },
+  { accessorKey: 'budget', size: 160, header: 'Budget', meta: { label: 'Budget', align: 'right', filter: { type: 'number', prefix: 'CHF' }, edit: { mode: 'dblclick', type: 'number', prefix: 'CHF', min: 0 } },
+    cell: (c) => <Text size="sm" ff="monospace" className="fb-num">{fmtMoney(c.getValue())}</Text> },
+  { accessorKey: 'hours', size: 120, header: 'Hours', meta: { label: 'Hours (editable)', align: 'right', filter: { type: 'number' }, edit: { mode: 'always', type: 'number', min: 0, max: 999 } } },
+  { accessorKey: 'rating', size: 120, header: 'Rating', meta: { label: 'Rating', filter: { type: 'number' } }, cell: (c) => <Stars n={c.getValue()} /> },
+];
+const SPARK = (seed: number) => { const r = seeded(seed); return ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => ({ day: d, hours: Math.round(r() * 9) })); };
+function ProjectDetail({ p, onSave }: { p: ProjectRow; onSave: (notes: string) => void }) {
+  const [notes, setNotes] = useState('');
+  return (
+    <SimpleGrid cols={2} spacing="lg">
+      <Stack gap="xs">
+        <Text size="sm" fw={600}>Edit {p.project}</Text>
+        <Group grow><Select label="Owner" data={PEOPLE} defaultValue={PEOPLE[p.assignee]} size="xs" /><DateInput label="Due date" defaultValue={p.due} size="xs" valueFormat="DD MMM YYYY" /></Group>
+        <Textarea label="Notes" placeholder="What changed?" size="xs" autosize minRows={2} value={notes} onChange={(e) => setNotes(e.currentTarget.value)} />
+        <Group justify="flex-end" gap="xs"><Button size="xs">Cancel</Button><Button size="xs" variant="filled" onClick={() => onSave(notes)}>Save</Button></Group>
+      </Stack>
+      <Stack gap="xs">
+        <Text size="sm" fw={600}>Hours logged this week</Text>
+        <AreaChart h={150} data={SPARK(p.hours)} dataKey="day" series={[{ name: 'hours', color: 'var(--fb-primary)' }]} curveType="monotone" withDots={false} gridAxis="y" tickLine="none" />
+      </Stack>
+    </SimpleGrid>
+  );
+}
+function DataGridDemo() {
+  const [rows, setRows] = useState(() => makeProjects(87));
+  const [numbers, setNumbers] = useState(true);
+  const edit = (id: string, col: string, v: unknown) => setRows((rs) => rs.map((r) => (r.id === id ? { ...r, [col]: v } : r)));
+  return (
+    <Stack gap="sm">
+      <Group gap="lg"><Switch size="sm" label="Row numbers" checked={numbers} onChange={(e) => setNumbers(e.currentTarget.checked)} />
+        <Text size="xs" c="dimmed">Double-click Project name, Status or Budget to edit · Hours are always editable · expand a row for its detail view · drag header edges to resize</Text></Group>
+      <DataGrid data={rows} columns={PROJECT_COLUMNS} getRowId={(r) => r.id} rowNumbers={numbers} selectable mode="pagination" pageSize={20} maxHeight={560}
+        onCellEdit={edit} renderDetail={(row) => <ProjectDetail p={row.original} onSave={() => row.toggleExpanded(false)} />}
+        actionsWidth={210}
+        rowActions={() => <><Button size="compact-xs">View</Button><Button size="compact-xs" variant="filled">Edit</Button><Button size="compact-xs" variant="danger">Delete</Button></>}
+        toolbar={(sel) => sel.length ? <Button variant="danger-outline" leftSection={I(IconTrash, 14)} onClick={() => setRows((rs) => rs.filter((r) => !sel.some((x) => x.id === r.id)))}>Delete {sel.length}</Button> : null} />
+    </Stack>
+  );
+}
+
+type TaskRow = { id: string; name: string; owner: number; status: string; progress: number; hours: number; due: string; children?: TaskRow[] };
+function makeTree(start: number, count: number): TaskRow[] {
+  const r = seeded(start + 3);
+  return Array.from({ length: count }, (_, k) => {
+    const i = start + k; const pid = `T-${100 + i}`;
+    const tasks = (prefix: string, n: number, depth: number): TaskRow[] => Array.from({ length: n }, (_, j) => {
+      const id = `${prefix}.${j + 1}`;
+      return { id, name: depth === 1 ? ['Planning', 'Build', 'Review', 'Launch'][j % 4] : ['Draft spec', 'Implement', 'Write tests', 'QA pass'][j % 4], owner: Math.floor(r() * PEOPLE.length),
+        status: STATUSES[Math.floor(r() * 4)], progress: Math.round(r() * 20) * 5, hours: Math.round(r() * 40), due: new Date(2027, 0, 5 + Math.floor(r() * 90)).toISOString().slice(0, 10),
+        children: depth < 2 && r() > 0.35 ? tasks(id, 2 + Math.floor(r() * 2), depth + 1) : undefined };
+    });
+    const children = tasks(pid, 2 + Math.floor(r() * 3), 1);
+    return { id: pid, name: PROJECTS[i % PROJECTS.length], owner: i % PEOPLE.length, status: STATUSES[i % 4], progress: Math.round(children.reduce((a, c) => a + c.progress, 0) / children.length),
+      hours: children.reduce((a, c) => a + c.hours, 0), due: new Date(2027, 2, 1 + (i % 28)).toISOString().slice(0, 10), children };
+  });
+}
+const TREE_COLUMNS: ColumnDef<TaskRow, any>[] = [
+  { accessorKey: 'name', size: 300, header: 'Name', meta: { label: 'Name', filter: { type: 'text' }, locked: true }, cell: ({ row, getValue }) => <Text size="sm" fw={row.depth === 0 ? 600 : 400} truncate>{getValue()}</Text> },
+  { accessorKey: 'id', size: 110, header: 'ID', meta: { label: 'ID' }, cell: (c) => <Text size="xs" ff="monospace" c="dimmed">{c.getValue()}</Text> },
+  { accessorKey: 'owner', size: 180, header: 'Owner', meta: { label: 'Owner' }, cell: (c) => <Group gap={8} wrap="nowrap"><Avatar src={portrait(c.getValue())} size={22} radius="xl" alt="" /><Text size="sm" truncate>{PEOPLE[c.getValue()]}</Text></Group> },
+  { accessorKey: 'status', size: 130, header: 'Status', meta: { label: 'Status', filter: { type: 'select', options: STATUSES } }, cell: (c) => <Badge variant="light" color={STATUS_COLOR[c.getValue()]} tt="none">{c.getValue()}</Badge> },
+  { accessorKey: 'progress', size: 170, header: 'Progress', meta: { label: 'Progress', filter: { type: 'number' } }, cell: (c) => <Group gap={8} wrap="nowrap" w="100%"><Progress value={c.getValue()} size="sm" style={{ flex: 1 }} aria-label="Progress" /><Text size="xs" c="dimmed" w={34} ta="right" ff="monospace">{c.getValue()}%</Text></Group> },
+  { accessorKey: 'hours', size: 100, header: 'Hours', meta: { label: 'Hours', align: 'right', filter: { type: 'number' } }, cell: (c) => <Text size="sm" ff="monospace">{c.getValue()}</Text> },
+  { accessorKey: 'due', size: 130, header: 'Due', meta: { label: 'Due date' }, cell: (c) => <Text size="sm">{fmtDate(c.getValue())}</Text> },
+];
+function DataGridTreeDemo() {
+  const TOTAL = 60, BATCH = 15;
+  const [rows, setRows] = useState<TaskRow[]>(() => makeTree(0, BATCH));
+  const [loading, setLoading] = useState(false);
+  const loadMore = React.useCallback(() => {
+    setLoading(true);
+    setTimeout(() => { setRows((rs) => [...rs, ...makeTree(rs.length, BATCH)]); setLoading(false); }, 900);
+  }, []);
+  return (
+    <DataGrid data={rows} columns={TREE_COLUMNS} getRowId={(r) => r.id} getSubRows={(r) => r.children} rowNumbers mode="infinite" total={TOTAL}
+      hasMore={rows.length < TOTAL} loading={loading} onLoadMore={loadMore} maxHeight={430}
+      actionsWidth={84} rowActions={() => <><Tooltip label="Open"><ActionIcon variant="subtle" aria-label="Open">{I(IconExternalLink, 15)}</ActionIcon></Tooltip>
+        <Menu position="bottom-end"><Menu.Target><ActionIcon variant="subtle" aria-label="More actions">{I(IconDots, 15)}</ActionIcon></Menu.Target>
+          <Menu.Dropdown><Menu.Item leftSection={I(IconEdit, 14)}>Edit</Menu.Item><Menu.Item leftSection={I(IconCopy, 14)}>Duplicate</Menu.Item><Menu.Divider /><Menu.Item leftSection={I(IconTrash, 14)} color="fbErr">Delete</Menu.Item></Menu.Dropdown></Menu></>} />
+  );
+}
+
 function CheckboxDemo() {
   return (
     <Col>
@@ -861,7 +987,7 @@ function BadgeDemo() {
   return (
     <Col>
       <div><L>Status — light + dot (default for states)</L><Row gap={6}>
-        <Badge color="fbOk" leftSection={<span className="fb-dot" />}>Active</Badge><Badge color="fbInfo" leftSection={<span className="fb-dot" />}>In progress</Badge><Badge color="fbWarn" leftSection={<span className="fb-dot" />}>Pending</Badge><Badge color="fbErr" leftSection={<span className="fb-dot" />}>Failed</Badge><Badge color="gray" leftSection={<span className="fb-dot" />}>Draft</Badge></Row></div>
+        <Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Active</Badge><Badge color="fbInfo" leftSection={<span className="fb-dot" />}>In progress</Badge><Badge color="fbWarn" leftSection={<span className="fb-dot" />}>Pending</Badge><Badge color="fbErr" leftSection={<span className="fb-dot" />}>Failed</Badge><Badge color="gray" leftSection={<span className="fb-dot" />}>Draft</Badge></Row></div>
       <div><L>Attention — filled hint, only for things waiting on the user</L><Row gap={6}><Badge color="fbHint" variant="filled">Needs you</Badge><Badge color="fbHint" variant="filled" circle size="sm">4</Badge><Badge color="fbHint">Review requested</Badge></Row></div>
       <div><L>Counts — neutral circle</L><Row gap={6}><Badge circle size="sm">3</Badge><Badge circle>12</Badge><Badge size="sm">99+</Badge></Row></div>
       <div><L>Variants (neutral)</L><Row gap={6}><Badge variant="light">Light</Badge><Badge variant="filled" color="gray">Filled</Badge><Badge variant="outline" color="gray">Outline</Badge><Badge variant="default">Default</Badge><Badge variant="dot" color="fbOk">Dot</Badge><Badge variant="transparent" color="gray">Transparent</Badge></Row></div>
@@ -898,7 +1024,7 @@ function TableDemo() {
         <Table.Thead><Table.Tr><Table.Th>Name</Table.Th><Table.Th>Role</Table.Th><Table.Th>Status</Table.Th><Table.Th style={{ textAlign: 'right' }}>Actions</Table.Th></Table.Tr></Table.Thead>
         <Table.Tbody>{people.map((p) => (
           <Table.Tr key={p.email}><Table.Td><Group gap="sm"><Avatar size="sm">{p.initials}</Avatar><div><Text size="sm" fw={500}>{p.name}</Text><Text size="xs" c="dimmed" ff="monospace">{p.email}</Text></div></Group></Table.Td><Table.Td>{p.role}</Table.Td>
-            <Table.Td><Badge color={p.status === 'Active' ? 'fbOk' : p.status === 'Invited' ? 'fbInfo' : 'fbErr'} leftSection={<span className="fb-dot" />}>{p.status}</Badge></Table.Td><Table.Td style={{ textAlign: 'right' }}><Button size="compact-sm">Edit</Button></Table.Td></Table.Tr>))}
+            <Table.Td><Badge color={p.status === 'Active' ? 'fbOk' : p.status === 'Invited' ? 'fbInfo' : 'fbErr'} leftSection={<span className="fb-grid-dot" />}>{p.status}</Badge></Table.Td><Table.Td style={{ textAlign: 'right' }}><Button size="compact-sm">Edit</Button></Table.Td></Table.Tr>))}
         </Table.Tbody>
       </Table>
     </Table.ScrollContainer>
@@ -1203,7 +1329,7 @@ function KanbanDemo() {
     <a className={`fb-kanban-card${att ? ' fb-attention' : ''}`} href="#" key={id}><Group gap={7}><span className="fb-kanban-id">{id}</span><Text size="xs" c="dimmed" ff="monospace">{meta}</Text></Group><div className="fb-kanban-title">{title}</div><Group justify="space-between" mt={6}><Text size="xs" c="dimmed">{sub}</Text>{att && <Badge color="fbHint" variant="filled" size="sm">Needs you</Badge>}</Group></a>);
   return (
     <Stack gap={10}>
-      <Group justify="space-between"><Group gap={10}><Box style={{ display: "flex", transform: "rotate(90deg)" }}>{I(IconChevronRight, 14)}</Box><Text fw={700}>Sprint 48</Text><Badge color="fbInfo" leftSection={<span className="fb-dot" />}>In progress</Badge><Text size="xs" c="dimmed">3/8 done</Text></Group><Button leftSection={I(IconPlus, 13)}>Card</Button></Group>
+      <Group justify="space-between"><Group gap={10}><Box style={{ display: "flex", transform: "rotate(90deg)" }}>{I(IconChevronRight, 14)}</Box><Text fw={700}>Sprint 48</Text><Badge color="fbInfo" leftSection={<span className="fb-grid-dot" />}>In progress</Badge><Text size="xs" c="dimmed">3/8 done</Text></Group><Button leftSection={I(IconPlus, 13)}>Card</Button></Group>
       <SimpleGrid cols={3} spacing={9}>
         <div className="fb-well">{card('WEB-12', 'Update pricing page', '3 pts', 'Mia K.')}{card('WEB-15', 'Fix footer links', '1 pt', 'Lea F.')}</div>
         <div className="fb-well">{card('WEB-9', 'Approve new hero copy', '2 pts', 'You', true)}</div>
@@ -1290,7 +1416,7 @@ function DashboardScreen() {
         <PageHead title="Overview" sub="Acme Corp · last 30 days" actions={<><SegmentedControl size="xs" data={['7d', '30d', '90d']} defaultValue="30d" /><Button leftSection={I(IconDownload, 13)}>Export</Button></>} />
         <Box mt="lg"><StatCardsDemo /></Box>
         <SimpleGrid cols={3} spacing="md" mt="md">
-          <Paper p="md" style={{ gridColumn: 'span 2' }}><Group justify="space-between" mb="sm"><Title order={3}>Traffic and sign-ups</Title><Badge color="fbOk" leftSection={<span className="fb-dot" />}>Live</Badge></Group><AreaChart h={220} data={months} dataKey="month" series={[{ name: 'visits', color: 'fbGray.4' }, { name: 'signups', color: 'fbBlue.4' }]} curveType="monotone" withLegend /></Paper>
+          <Paper p="md" style={{ gridColumn: 'span 2' }}><Group justify="space-between" mb="sm"><Title order={3}>Traffic and sign-ups</Title><Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Live</Badge></Group><AreaChart h={220} data={months} dataKey="month" series={[{ name: 'visits', color: 'fbGray.4' }, { name: 'signups', color: 'fbBlue.4' }]} curveType="monotone" withLegend /></Paper>
           <Paper p="md"><Title order={3} mb="sm">Storage</Title><Center><DonutChart data={share} size={150} thickness={18} chartLabel="1.2 TB" /></Center><Stack gap={6} mt="sm">{share.map((s) => <Group key={s.name} justify="space-between"><Text size="sm">{s.name}</Text><Text size="sm" ff="monospace" c="dimmed">{s.value} %</Text></Group>)}</Stack></Paper>
         </SimpleGrid>
         <SimpleGrid cols={2} spacing="md" mt="md">
@@ -1318,7 +1444,7 @@ function WikiScreen() {
           <Group gap={8}><Avatar.Group>{people.map((p) => <Avatar key={p.initials} size="sm">{p.initials}</Avatar>)}</Avatar.Group><Button leftSection={I(IconShare, 13)}>Share</Button><Button variant="filled" leftSection={I(IconEdit, 13)}>Edit</Button><ActionIcon radius="xl" size={32} aria-label="Account">{I(IconUser, 15)}</ActionIcon></Group>
         </Group>
         <Container size={760} py="xl">
-          <Group gap={6} mb="xs"><Badge color="fbOk" leftSection={<span className="fb-dot" />}>Verified</Badge><Text size="xs" c="dimmed">Updated by Mia Keller · 3 days ago · 6 min read</Text></Group>
+          <Group gap={6} mb="xs"><Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Verified</Badge><Text size="xs" c="dimmed">Updated by Mia Keller · 3 days ago · 6 min read</Text></Group>
           <Typography className="fb-reading">
             <h1>Deploying to production</h1>
             <p className="fb-lead">Every change reaches production through the release pipeline. This page explains when to deploy, who approves and how to roll back.</p>
@@ -1363,7 +1489,7 @@ function TicketsScreen() {
               <Table.Tr key={id} className={att ? 'fb-attention-row' : undefined}><Table.Td><Checkbox aria-label={`Select ${id}`} /></Table.Td>
                 <Table.Td><Text size="sm" fw={500}>{t}</Text><Group gap={6}><Text size="xs" ff="monospace" c="dimmed">{id}</Text>{att && <Badge color="fbHint" variant="filled" size="xs">Needs you</Badge>}</Group></Table.Td>
                 <Table.Td><Text size="sm">{c}</Text></Table.Td><Table.Td><Badge color={prio[p]} variant={p === 'Urgent' ? 'filled' : 'light'}>{p}</Badge></Table.Td>
-                <Table.Td><Badge color={st[s]} leftSection={<span className="fb-dot" />}>{s}</Badge></Table.Td><Table.Td>{a === '—' ? <Text size="sm" c="dimmed">Unassigned</Text> : <Avatar size="sm">{a}</Avatar>}</Table.Td><Table.Td><Text size="xs" c="dimmed">{u} ago</Text></Table.Td></Table.Tr>))}
+                <Table.Td><Badge color={st[s]} leftSection={<span className="fb-grid-dot" />}>{s}</Badge></Table.Td><Table.Td>{a === '—' ? <Text size="sm" c="dimmed">Unassigned</Text> : <Avatar size="sm">{a}</Avatar>}</Table.Td><Table.Td><Text size="xs" c="dimmed">{u} ago</Text></Table.Td></Table.Tr>))}
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>
@@ -1412,7 +1538,7 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
   Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
-  NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
+  NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, DataGrid: DataGridDemo, DataGridTree: DataGridTreeDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonDemo, EmptyState: EmptyStateDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,
   Badge: BadgeDemo, Avatar: AvatarIndicatorDemo, Card: CardPaperDemo, Table: TableDemo, Timeline: ListTimelineDemo, Accordion: AccordionSpoilerDemo, ThemeIcon: ThemeIconKbdDemo, Image: ImageMediaDemo, OverflowList: MarqueeOverflowScrollerDemo,

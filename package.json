@@ -2,7 +2,7 @@
   "name": "@flybyte/design-system",
   "version": "1.0.0",
   "private": true,
-  "description": "Flybyte UI \u2014 Mantine 9 theme, tokens, docs and live showcase",
+  "description": "Flybyte UI — Mantine 9 theme, tokens, docs and live showcase",
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -24,6 +24,7 @@
     "@mantine/nprogress": "^9.8.0",
     "@mantine/spotlight": "^9.8.0",
     "@tabler/icons-react": "^3.53.0",
+    "@tanstack/react-table": "^8.21.3",
     "chroma-js": "^3.3.0",
     "dayjs": "^1.11.23",
     "embla-carousel": "^8.6.0",
@@ -33,10 +34,10 @@
     "recharts": "^3.11.2"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "typescript": "^7.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "marked": "^18.3.0"
+    "esbuild": "^0.28.2",
+    "marked": "^18.3.0",
+    "typescript": "^7.0.2"
   }
 }

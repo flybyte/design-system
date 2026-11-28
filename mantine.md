@@ -6,6 +6,7 @@ Flybyte UI is the Flybyte theme on **Mantine 9** (previews built with `@mantine/
 - `code/flybyte.css`: Flybyte tokens for both colour schemes, Mantine alignment rules, Flybyte pattern classes.
 - `code/accent.ts`: `useFlybyteTheme(accent, customHex)` for runtime accent switching.
 - `code/examples.tsx`: the source of every preview and example screen. Copy from it.
+- `code/datagrid.tsx`: the `DataGrid` component (Mantine `Table` + TanStack Table v8: numbering, pagination/infinite loading, sorting, pinning, resizing, value filters, column chooser, tree and detail rows, row actions, inline editing). Needs `@tanstack/react-table@^8`.
 
 ## Setup
 
@@ -86,6 +87,8 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | FileInput | Fieldset, FileInput, JsonInput | Inputs |
 | NavLink | NavLink | Navigation |
 | Sidebar | Sidebar · expanded and icons-only | Navigation |
+| DataGrid | DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows | Data |
+| DataGridTree | DataGrid · tree rows aligned to columns, infinite loading | Data |
 | Tabs | Tabs: icons, disabled, closeable | Navigation |
 | Breadcrumbs | Breadcrumbs | Navigation |
 | Pagination | Pagination, Anchor | Navigation |

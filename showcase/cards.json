@@ -168,6 +168,20 @@
   "wide": false
  },
  {
+  "name": "DataGrid",
+  "group": "Data",
+  "height": 760,
+  "covers": "DataGrid \u00b7 numbering, pagination, rich cells, filters, columns, editing, detail rows",
+  "wide": true
+ },
+ {
+  "name": "DataGridTree",
+  "group": "Data",
+  "height": 600,
+  "covers": "DataGrid \u00b7 tree rows aligned to columns, infinite loading",
+  "wide": true
+ },
+ {
   "name": "Tabs",
   "group": "Navigation",
   "height": 340,
