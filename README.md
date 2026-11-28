@@ -19,7 +19,7 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 
 Local build: `npm ci && npm run typecheck && npm run build` writes the site to `dist/`. Every push to `main` redeploys it.
 
-Flybyte UI is the interface language for every Flybyte product: analytics, wiki, project management, service desk, API client, CI/CD, portfolio and whatever comes next. It is **Mantine 9** (React 19.2+) with a Flybyte theme. Every Mantine component is available and styled; this system says how each one looks and when to use which variant. All apps share one calm, dense, neutral workspace with a single user-chosen accent and orange reserved for "this needs you".
+Flybyte UI is the interface language for every Flybyte product. It is **Mantine 9** (React 19.2+) with a Flybyte theme. Every Mantine component is available and styled; this system says how each one looks and when to use which variant. All apps share one calm, dense, neutral workspace with a single user-chosen accent and orange reserved for "this needs you".
 
 ## How to use this system (agents read this first)
 
