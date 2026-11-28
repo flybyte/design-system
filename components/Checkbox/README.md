@@ -2,6 +2,6 @@ Independent options. 14px boxes (`size="xs"`), checked = accent. Groups stack ve
 
 **Third state (indeterminate):** accent box with a dash (`indeterminate`), announced as `aria-checked="mixed"`.
 - **Select all:** a parent checkbox is checked when all children are, indeterminate when only some are, unchecked when none are. Clicking it selects all, or clears all when all are selected. Children indent 22px.
-- **Tri-state value:** when a setting really has three values, each click cycles unchecked → checked → indeterminate. Always show what the current state means next to it (e.g. "Any", "Inherited from team"), because the dash alone doesn't say it. For more than three values, or when the states need names, use a `SegmentedControl` instead.
+- **Opt-in tri-state by clicking:** only checkboxes that represent a three-valued setting get it (`allowIndeterminate` on the Flybyte checkbox, see `FbCheckbox` in `code/examples.tsx`); all others stay two-state. Each click cycles **checked → unchecked → indeterminate → checked**. Always show what the current state means next to it (e.g. "Any", "Inherited from team"), because the dash alone doesn't say it. For more than three values, or when the states need names, use a `SegmentedControl` instead.
 
 **Covers:** Checkbox (incl. indeterminate / tri-state), Checkbox.Group, CheckboxCard. Source: `code/examples.tsx`.

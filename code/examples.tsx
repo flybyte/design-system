@@ -457,14 +457,19 @@ function SelectAllCheckbox() {
   );
 }
 type Tri = 'unchecked' | 'checked' | 'indeterminate';
-const TRI_NEXT: Record<Tri, Tri> = { unchecked: 'checked', checked: 'indeterminate', indeterminate: 'unchecked' };
-/** Tri-state checkbox: each click cycles unchecked → checked → indeterminate. The meaning of the third state is spelled out next to it. */
-function TriStateCheckbox({ label, meaning }: { label: string; meaning: Record<Tri, string> }) {
-  const [v, setV] = useState<Tri>('indeterminate');
+/** Click order for opt-in tri-state checkboxes: checked → unchecked → indeterminate → checked → … */
+const TRI_NEXT: Record<Tri, Tri> = { checked: 'unchecked', unchecked: 'indeterminate', indeterminate: 'checked' };
+/**
+ * Flybyte checkbox with an opt-in third state. Without `allowIndeterminate` it is a normal two-state checkbox.
+ * With it, each click cycles checked → unchecked → indeterminate → checked. `meaning` labels the current state.
+ */
+function FbCheckbox({ label, allowIndeterminate, defaultValue = 'unchecked', meaning }: { label: string; allowIndeterminate?: boolean; defaultValue?: Tri; meaning?: Record<Tri, string> }) {
+  const [v, setV] = useState<Tri>(defaultValue);
+  const next = () => setV(allowIndeterminate ? TRI_NEXT[v] : v === 'checked' ? 'unchecked' : 'checked');
   return (
     <Group gap="xs">
-      <Checkbox label={label} checked={v === 'checked'} indeterminate={v === 'indeterminate'} aria-checked={v === 'indeterminate' ? 'mixed' : v === 'checked'} onChange={() => setV(TRI_NEXT[v])} />
-      <Badge size="sm" variant="default">{meaning[v]}</Badge>
+      <Checkbox label={label} checked={v === 'checked'} indeterminate={v === 'indeterminate'} aria-checked={v === 'indeterminate' ? 'mixed' : v === 'checked'} onChange={next} />
+      {meaning && <Badge size="sm" variant="default">{meaning[v]}</Badge>}
     </Group>
   );
 }
@@ -475,9 +480,10 @@ function CheckboxDemo() {
         <Row gap="lg"><Checkbox label="Unchecked" /><Checkbox label="Checked" defaultChecked /><Checkbox label="Indeterminate" indeterminate /><Checkbox label="Disabled" disabled /><Checkbox label="Disabled checked" disabled defaultChecked /><Checkbox label="Disabled mixed" disabled indeterminate /><Checkbox label="Error" error="Required" /></Row></div>
       <SimpleGrid cols={2} spacing="xl">
         <div><L>Select all — parent shows the mixed state</L><SelectAllCheckbox /></div>
-        <div><L>Tri-state — click to cycle</L><Stack gap="sm">
-          <TriStateCheckbox label="Has attachments" meaning={{ unchecked: 'Without attachments', checked: 'With attachments', indeterminate: 'Any' }} />
-          <TriStateCheckbox label="Can publish" meaning={{ unchecked: 'Denied', checked: 'Allowed', indeterminate: 'Inherited from team' }} />
+        <div><L>Opt-in tri-state — click: checked → unchecked → indeterminate</L><Stack gap="sm">
+          <FbCheckbox label="Has attachments" allowIndeterminate defaultValue="checked" meaning={{ unchecked: 'Without attachments', checked: 'With attachments', indeterminate: 'Any' }} />
+          <FbCheckbox label="Can publish" allowIndeterminate defaultValue="indeterminate" meaning={{ unchecked: 'Denied', checked: 'Allowed', indeterminate: 'Inherited from team' }} />
+          <FbCheckbox label="Send a copy to me (normal, two states)" defaultValue="checked" />
         </Stack></div>
       </SimpleGrid>
       <Checkbox.Group label="Notify me about" defaultValue={['comments']}><Group mt={6}><Checkbox value="comments" label="Comments" /><Checkbox value="mentions" label="Mentions" /><Checkbox value="releases" label="Releases" /></Group></Checkbox.Group>
