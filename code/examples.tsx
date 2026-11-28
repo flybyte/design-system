@@ -33,7 +33,8 @@ import {
   IconStar, IconSun, IconTrash, IconUnderline, IconUpload, IconUser, IconUsers, IconX, IconWorld, IconFilter, IconRefresh,
   IconChartBar, IconTicket, IconApi, IconPlayerPlay, IconHistory, IconLink, IconListDetails, IconAlignLeft, IconAlignCenter,
   IconAlignRight, IconCode, IconTag, IconExternalLink, IconArrowUpRight, IconArrowDownRight,
-  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard, IconGitPullRequest, IconFileCode,
+  IconChevronDown, IconRobot, IconEye, IconPin, IconDeviceFloppy, IconBolt, IconCreditCard, IconGitPullRequest, IconFileCode, IconShoppingCart,
+  IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconSelector,
 } from '@tabler/icons-react';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -365,6 +366,84 @@ function InputSectionsDemo() {
   );
 }
 
+/* ---------- Sidebar (expanded ↔ icons only) ---------- */
+type SideItem = { key: string; label: string; icon: any; count?: number; children?: { key: string; label: string }[] };
+const SIDE_SECTIONS: { label: string; action?: boolean; items: SideItem[] }[] = [
+  { label: 'Navigation', items: [{ key: 'home', label: 'Home', icon: IconHome }, { key: 'inbox', label: 'Inbox', icon: IconInbox, count: 12 }, { key: 'search', label: 'Search', icon: IconSearch }, { key: 'notifications', label: 'Notifications', icon: IconBell, count: 3 }] },
+  { label: 'Projects', action: true, items: [
+    { key: 'analytics', label: 'Analytics', icon: IconChartBar, children: [{ key: 'overview', label: 'Overview' }, { key: 'reports', label: 'Reports' }, { key: 'realtime', label: 'Real-time' }] },
+    { key: 'team', label: 'Team', icon: IconUsers }, { key: 'calendar', label: 'Calendar', icon: IconCalendar },
+    { key: 'documents', label: 'Documents', icon: IconFolder, children: [{ key: 'shared', label: 'Shared with me' }, { key: 'recent', label: 'Recent' }] }] },
+  { label: 'Billing', items: [{ key: 'payments', label: 'Payments', icon: IconCreditCard }, { key: 'orders', label: 'Orders', icon: IconShoppingCart }, { key: 'subs', label: 'Subscriptions', icon: IconStar }] },
+];
+/** App sidebar: workspace switcher, labelled sections, collapsible groups, counts, user footer. Collapses to a 56px icon rail with tooltips; groups then open as flyout menus. */
+function Sidebar({ collapsed }: { collapsed: boolean }) {
+  const [active, setActive] = useState('overview');
+  const [open, setOpen] = useState<Record<string, boolean>>({ analytics: true });
+  const isActive = (it: SideItem) => it.key === active || !!it.children?.some((c) => c.key === active);
+  return (
+    <nav className="fb-sidebar" data-collapsed={collapsed || undefined} aria-label="Main">
+      <UnstyledButton className="fb-side-head">
+        <span className="fb-side-logo">A</span>
+        {!collapsed && <><Text fw={700} size="sm" style={{ flex: 1 }}>Acme Inc</Text>{I(IconSelector, 14)}</>}
+      </UnstyledButton>
+      <ScrollArea className="fb-side-body" scrollbarSize={6} type="hover">
+        {SIDE_SECTIONS.map((sec) => (
+          <div key={sec.label} className="fb-side-section">
+            {collapsed ? <div className="fb-side-rule" /> : (
+              <Group justify="space-between" className="fb-side-label"><span>{sec.label}</span>
+                {sec.action && <ActionIcon variant="subtle" size="xs" aria-label={`New ${sec.label.toLowerCase().replace(/s$/, '')}`}>{I(IconPlus, 13)}</ActionIcon>}</Group>
+            )}
+            {sec.items.map((it) => collapsed ? (
+              it.children ? (
+                <Menu key={it.key} position="right-start" offset={10} trigger="click-hover">
+                  <Menu.Target><UnstyledButton className="fb-side-icon" data-active={isActive(it) || undefined} aria-label={it.label}>{I(it.icon, 18)}</UnstyledButton></Menu.Target>
+                  <Menu.Dropdown><Menu.Label>{it.label}</Menu.Label>{it.children.map((c) => <Menu.Item key={c.key} onClick={() => setActive(c.key)} fw={c.key === active ? 600 : undefined}>{c.label}</Menu.Item>)}</Menu.Dropdown>
+                </Menu>
+              ) : (
+                <Tooltip key={it.key} label={it.count ? `${it.label} · ${it.count}` : it.label} position="right" offset={10}>
+                  <UnstyledButton className="fb-side-icon" data-active={isActive(it) || undefined} aria-label={it.label} onClick={() => setActive(it.key)}>
+                    <Indicator disabled={!it.count} size={7} offset={2} color="fbNeutral">{I(it.icon, 18)}</Indicator>
+                  </UnstyledButton>
+                </Tooltip>
+              )
+            ) : it.children ? (
+              <NavLink key={it.key} label={it.label} leftSection={I(it.icon, 16)} opened={!!open[it.key]} onChange={(o) => setOpen((x) => ({ ...x, [it.key]: o }))}
+                rightSection={I(IconChevronRight, 14)} childrenOffset={22} className="fb-side-link">
+                {it.children.map((c) => <NavLink key={c.key} label={c.label} active={c.key === active} onClick={() => setActive(c.key)} className="fb-side-link" />)}
+              </NavLink>
+            ) : (
+              <NavLink key={it.key} label={it.label} leftSection={I(it.icon, 16)} active={it.key === active} onClick={() => setActive(it.key)} className="fb-side-link"
+                rightSection={it.count ? <Badge size="sm" variant="default">{it.count}</Badge> : undefined} />
+            ))}
+          </div>
+        ))}
+      </ScrollArea>
+      <UnstyledButton className="fb-side-foot" aria-label="John Doe — account">
+        <Avatar size={26} radius="xl">JD</Avatar>{!collapsed && <Text size="sm" fw={500}>John Doe</Text>}
+      </UnstyledButton>
+    </nav>
+  );
+}
+function SidebarDemo() {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <div className="fb-sidebar-demo">
+      <Sidebar collapsed={collapsed} />
+      <div className="fb-sidebar-main">
+        <Group className="fb-sidebar-top" gap="xs">
+          <Tooltip label={collapsed ? 'Expand sidebar' : 'Collapse to icons'} withinPortal={false}>
+            <ActionIcon variant="subtle" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} onClick={() => setCollapsed((c) => !c)}>
+              {I(collapsed ? IconLayoutSidebarLeftExpand : IconLayoutSidebarLeftCollapse, 17)}</ActionIcon>
+          </Tooltip>
+          <Text size="sm" c="dimmed">Analytics › Overview</Text>
+        </Group>
+        <Stack p="md" gap="md" style={{ flex: 1 }}><Box className="fb-skel-block" h={150} /><Box className="fb-skel-block" style={{ flex: 1 }} /></Stack>
+      </div>
+    </div>
+  );
+}
+
 function CheckboxDemo() {
   return (
     <Col>
@@ -585,13 +664,42 @@ function ProgressDemo() {
     </Col>
   );
 }
-function SkeletonEmptyDemo() {
+type SkMotion = 'none' | 'pulse' | 'shimmer';
+/** Flybyte skeleton: Mantine Skeleton with three motions — none (static), pulse (Mantine animate) and shimmer (class fb-sk-shimmer). */
+function Sk({ motion, className, ...p }: { motion: SkMotion } & React.ComponentProps<typeof Skeleton>) {
+  return <Skeleton animate={motion === 'pulse'} className={[motion === 'shimmer' ? 'fb-sk-shimmer' : '', className].filter(Boolean).join(' ') || undefined} {...p} />;
+}
+const SkMedia = ({ m }: { m: SkMotion }) => (
+  <Stack gap="sm"><Sk motion={m} h={120} radius="md" /><Group gap="sm" wrap="nowrap"><Sk motion={m} circle h={32} w={32} /><Stack gap={6} style={{ flex: 1 }}><Sk motion={m} h={10} /><Sk motion={m} h={10} w="55%" /></Stack></Group></Stack>
+);
+const SkPost = ({ m }: { m: SkMotion }) => (
+  <Group align="flex-start" gap="sm" wrap="nowrap"><Sk motion={m} circle h={40} w={40} />
+    <Stack gap={8} style={{ flex: 1 }}><Sk motion={m} h={14} w="35%" /><Sk motion={m} h={8} /><Sk motion={m} h={8} w="85%" /><Sk motion={m} h={96} radius="md" mt={4} /><Group gap="xs"><Sk motion={m} h={22} w={56} /><Sk motion={m} h={22} w={56} /></Group></Stack></Group>
+);
+function SkeletonDemo() {
+  const [m, setM] = useState<SkMotion>('shimmer');
   return (
-    <SimpleGrid cols={2} spacing="lg">
-      <div><L>Skeleton</L><Stack gap="xs"><Group><Skeleton circle h={36} w={36} /><Stack gap={6} style={{ flex: 1 }}><Skeleton h={10} w="60%" /><Skeleton h={8} w="40%" /></Stack></Group><Skeleton h={10} /><Skeleton h={10} w="80%" /></Stack></div>
-      <div><L>EmptyState</L><EmptyState icon={I(IconInbox, 24)} title="No documents yet" description="Documents you create or upload appear here.">
-        <EmptyState.Actions><Button variant="filled" leftSection={I(IconPlus, 14)}>New document</Button></EmptyState.Actions></EmptyState></div>
-    </SimpleGrid>
+    <Stack gap="lg">
+      <Group justify="space-between"><Text size="sm" c="dimmed">Placeholders mirror the final layout while content loads.</Text>
+        <SegmentedControl size="xs" value={m} onChange={(v) => setM(v as SkMotion)} data={[{ value: 'none', label: 'Static' }, { value: 'pulse', label: 'Pulse' }, { value: 'shimmer', label: 'Shimmer' }]} /></Group>
+      <SimpleGrid cols={3} spacing="lg">
+        <div><L>Shapes</L><Stack gap="sm">
+          <Group gap="sm" align="flex-end"><Sk motion={m} circle h={48} w={48} /><Sk motion={m} circle h={36} w={36} /><Sk motion={m} circle h={24} w={24} /><Sk motion={m} h={48} w={48} /><Sk motion={m} h={36} w={36} /><Sk motion={m} h={24} w={24} /></Group>
+          <Sk motion={m} h={8} /><Sk motion={m} h={8} w="60%" /><Sk motion={m} h={8} w="35%" /><Sk motion={m} h={40} radius="md" /><Sk motion={m} h={8} radius="xl" w="70%" /></Stack></div>
+        <div><L>Media card</L><SkMedia m={m} /></div>
+        <div><L>Text lines</L><Stack gap="sm">{[100, 100, 92, 100, 64].map((w, i) => <Sk key={i} motion={m} h={10} w={`${w}%`} />)}</Stack></div>
+      </SimpleGrid>
+      <SimpleGrid cols={2} spacing="lg">
+        <div><L>Post / comment</L><SkPost m={m} /></div>
+        <div><L>Card grid</L><SimpleGrid cols={3} spacing="sm">{Array.from({ length: 3 }).map((_, i) => <Box key={i} p="xs" className="fb-sk-card"><SkMedia m={m} /></Box>)}</SimpleGrid></div>
+      </SimpleGrid>
+    </Stack>
+  );
+}
+function EmptyStateDemo() {
+  return (
+    <EmptyState icon={I(IconInbox, 24)} title="No documents yet" description="Documents you create or upload appear here.">
+      <EmptyState.Actions><Button variant="filled" leftSection={I(IconPlus, 14)}>New document</Button></EmptyState.Actions></EmptyState>
   );
 }
 function LoadingOverlayDemo() {
@@ -621,13 +729,33 @@ function ConfirmDemo() {
     </Box>
   );
 }
+const DRAWER_ROWS = [['FB-412', 'Login fails with SSO', 'Open'], ['FB-409', 'Export to CSV times out', 'In progress'], ['FB-401', 'Dark mode contrast in tables', 'Open'], ['FB-398', 'Invite email has wrong link', 'Closed']];
+/** Drawer inside a mini app page: the Filters button opens it from the right, Details opens one from the left; ×, Escape, the overlay and Apply close it. */
 function DrawerDemo() {
   const [ref, el] = useRootRef();
+  const [side, setSide] = useState<'right' | 'left' | null>('right');
+  const close = () => setSide(null);
   return (
-    <Box ref={ref} pos="relative" h={300} style={{ overflow: 'hidden', transform: 'translateZ(0)' }}>
-      {el && <Drawer opened onClose={() => {}} title="Filters" position="right" size={300} portalProps={{ target: el }} trapFocus={false} lockScroll={false}>
-        <Stack><MultiSelect label="Status" data={['Open', 'In progress', 'Closed']} defaultValue={['Open']} /><DatePickerInput label="Created" placeholder="Any time" /><Group justify="flex-end"><Button>Reset</Button><Button variant="filled">Apply</Button></Group></Stack>
-      </Drawer>}
+    <Box ref={ref} pos="relative" h={340} style={{ overflow: 'hidden', transform: 'translateZ(0)', border: '1px solid var(--fb-border)', borderRadius: 6, background: 'var(--fb-body)' }}>
+      <Group justify="space-between" px="md" py="sm" style={{ borderBottom: '1px solid var(--fb-border)' }}>
+        <Text fw={700}>Tickets</Text>
+        <Group gap="xs">
+          <Button leftSection={I(IconInfoCircle, 14)} onClick={() => setSide('left')}>Details</Button>
+          <Button leftSection={I(IconFilter, 14)} onClick={() => setSide('right')}>Filters</Button>
+        </Group>
+      </Group>
+      <Table verticalSpacing={6} fz="sm"><Table.Tbody>{DRAWER_ROWS.map(([id, t, st]) => <Table.Tr key={id}><Table.Td w={90} ff="monospace" c="dimmed">{id}</Table.Td><Table.Td>{t}</Table.Td><Table.Td w={120}><Badge size="sm" variant="default">{st}</Badge></Table.Td></Table.Tr>)}</Table.Tbody></Table>
+      {el && <>
+        <Drawer opened={side === 'right'} onClose={close} title="Filters" position="right" size={300} portalProps={{ target: el }} trapFocus={false} lockScroll={false}>
+          <Stack><MultiSelect label="Status" data={['Open', 'In progress', 'Closed']} defaultValue={['Open']} comboboxProps={{ withinPortal: false }} /><DatePickerInput label="Created" placeholder="Any time" popoverProps={{ withinPortal: false }} />
+            <Group justify="flex-end"><Button onClick={close}>Reset</Button><Button variant="filled" onClick={close}>Apply</Button></Group></Stack>
+        </Drawer>
+        <Drawer opened={side === 'left'} onClose={close} title="FB-412 · Login fails with SSO" position="left" size={320} portalProps={{ target: el }} trapFocus={false} lockScroll={false}>
+          <Stack gap="xs"><Group gap={6}><Badge size="sm" variant="default">Open</Badge><Badge size="sm" color="fbErr" variant="light">High</Badge></Group>
+            <Text size="sm">Users signing in through Okta are sent back to the login page after the redirect.</Text>
+            <Text size="xs" c="dimmed">Reported by Mia Keller · 2 h ago</Text></Stack>
+        </Drawer>
+      </>}
     </Box>
   );
 }
@@ -1246,8 +1374,8 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
   Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
-  NavLink: NavLinkDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
-  Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonEmptyDemo, LoadingOverlay: LoadingOverlayDemo,
+  NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
+  Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonDemo, EmptyState: EmptyStateDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,
   Badge: BadgeDemo, Avatar: AvatarIndicatorDemo, Card: CardPaperDemo, Table: TableDemo, Timeline: ListTimelineDemo, Accordion: AccordionSpoilerDemo, ThemeIcon: ThemeIconKbdDemo, Image: ImageMediaDemo, OverflowList: MarqueeOverflowScrollerDemo,
   Typography: TypographyDemo, Code: TextBitsDemo,

@@ -161,6 +161,13 @@
   "wide": false
  },
  {
+  "name": "Sidebar",
+  "group": "Navigation",
+  "height": 730,
+  "covers": "Sidebar \u00b7 expanded and icons-only",
+  "wide": false
+ },
+ {
   "name": "Tabs",
   "group": "Navigation",
   "height": 340,
@@ -219,8 +226,15 @@
  {
   "name": "Skeleton",
   "group": "Feedback",
-  "height": 230,
-  "covers": "Skeleton, EmptyState",
+  "height": 510,
+  "covers": "Skeleton \u00b7 static, pulse, shimmer",
+  "wide": false
+ },
+ {
+  "name": "EmptyState",
+  "group": "Feedback",
+  "height": 220,
+  "covers": "EmptyState",
   "wide": false
  },
  {
@@ -247,7 +261,7 @@
  {
   "name": "Drawer",
   "group": "Overlays",
-  "height": 330,
+  "height": 370,
   "covers": "Drawer",
   "wide": false
  },

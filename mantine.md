@@ -85,6 +85,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | ColorInput | ColorInput, ColorPicker, ColorSwatch, HueSlider, AlphaSlider | Inputs |
 | FileInput | Fieldset, FileInput, JsonInput | Inputs |
 | NavLink | NavLink | Navigation |
+| Sidebar | Sidebar · expanded and icons-only | Navigation |
 | Tabs | Tabs: icons, disabled, closeable | Navigation |
 | Breadcrumbs | Breadcrumbs | Navigation |
 | Pagination | Pagination, Anchor | Navigation |
@@ -93,7 +94,8 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | Alert | Alert | Feedback |
 | Notification | Notification, Notifications (toasts) | Feedback |
 | Progress | Progress, RingProgress, SemiCircleProgress, Loader, RollingNumber | Feedback |
-| Skeleton | Skeleton, EmptyState | Feedback |
+| Skeleton | Skeleton · static, pulse, shimmer | Feedback |
+| EmptyState | EmptyState | Feedback |
 | LoadingOverlay | LoadingOverlay | Feedback |
 | Modal | Modal, modals manager | Overlays |
 | ConfirmDialog | modals.openConfirmModal | Overlays |
