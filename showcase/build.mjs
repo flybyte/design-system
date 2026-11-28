@@ -4,6 +4,7 @@ import { build } from 'esbuild';
 import { marked } from 'marked';
 import { heroHtml } from './banner.mjs';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,6 +42,10 @@ const ACCENTS = [...read('code/theme.ts').matchAll(/^\s+(fb\w+): \[([^\]]+)\], \
 if (ACCENTS.length !== 20) throw new Error(`Expected 20 accents in code/theme.ts, found ${ACCENTS.length}`);
 const DEFAULT_ACCENT = 'fbGray';
 
+// Cache-busting: GitHub Pages lets browsers cache files for 10 minutes, so asset URLs carry a content hash.
+const hashOf = (p) => crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, p))).digest('hex').slice(0, 10);
+const V = { js: hashOf('assets/bundle.js'), css: hashOf('assets/bundle.css'), tokens: hashOf('assets/tokens.css') };
+
 // ---- Preview host: preview.html?c=Button&theme=dark ----
 write('preview.html', `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,9 +57,9 @@ try{var a=localStorage.getItem('fb-accent');if(a)window.FLYBYTE_ACCENT=a}catch(e
 function setAccent(a){if(a)window.dispatchEvent(new CustomEvent('flybyte:accent',{detail:a}))}
 addEventListener('message',function(e){var d=e.data||{};if(d.fbAccent)setAccent(d.fbAccent);if(d.fbTheme)setTheme(d.fbTheme)});
 addEventListener('storage',function(e){if(e.key==='fb-accent')setAccent(e.newValue);if(e.key==='fb-theme')setTheme(e.newValue)});</script>
-<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/bundle.css">
+<link rel="stylesheet" href="assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="assets/bundle.css?v=${V.css}">
 <style>html,body{margin:0;background:var(--fb-body)}</style></head>
-<body><div id="root"></div><script src="assets/bundle.js"></script>
+<body><div id="root"></div><script src="assets/bundle.js?v=${V.js}"></script>
 <script>
 FlybyteUI.mount(q.get('c')||'Button',document.getElementById('root'));
 var id=q.get('id');function post(){parent.postMessage({fbPreview:id,height:document.documentElement.scrollHeight},'*')}
@@ -62,6 +67,7 @@ new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(
 </script></body></html>`);
 
 // ---- Docs pages ----
+const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).digest('hex').slice(0, 10);
 const cards = JSON.parse(read('showcase/cards.json'));
 const groups = [...new Set(cards.map((c) => c.group))];
 const DOCS = [['index', 'Overview', 'README.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null]];
@@ -92,7 +98,7 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Flybyte UI</title>
 <script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/tokens.css"><link rel="stylesheet" href="${pre}site.css">
+<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
 </head><body>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">
@@ -143,13 +149,13 @@ for (const c of cards) {
   const readmePath = `components/${c.name}/README.md`;
   const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath)) : '';
   const frame = `<figure class="preview${c.wide ? ' wide' : ''}">
-<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main"></iframe></div></figure>`;
+<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}"></iframe></div></figure>`;
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}</h1><p class="covers">${esc(c.covers)}</p>
 ${frame}
 <section class="readme">${readme}</section>
 <p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
 }
 
-write('site.css', read('showcase/site.css'));
+write('site.css', read('showcase/site.css'));  // SITE_V is computed from the source before pages are written
 write('.nojekyll', '');
 console.log(`Built ${DOCS.length} guide pages and ${cards.length} component pages into dist/`);
