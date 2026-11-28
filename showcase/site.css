@@ -64,6 +64,26 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .tokens td:nth-child(2), .tokens td:nth-child(3) { white-space: nowrap; }
 .sw { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--fb-border); }
 
+/* Accent picker (top bar) */
+.accent-picker { position: relative; }
+#accent-btn { gap: 8px; }
+#accent-btn .sw-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--fb-border-strong); }
+#accent-btn .accent-num { color: var(--fb-dimmed); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+.accent-pop {
+  position: absolute; right: 0; top: 38px; z-index: 5; width: 456px; padding: 12px 14px;
+  background: var(--fb-body); border: 1px solid var(--fb-border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.accent-pop[hidden] { display: none; }
+.accent-pop-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-label); margin: 2px 0 6px; }
+.accent-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.accent-sw { width: 38px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--fb-dimmed); }
+.accent-sw span { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.accent-sw small { font: 500 11px 'JetBrains Mono', monospace; }
+.accent-sw[aria-pressed="true"] span { border-color: var(--fb-text); box-shadow: inset 0 0 0 2px var(--fb-body); }
+.accent-sw[aria-pressed="true"] small { color: var(--fb-text); font-weight: 700; }
+.accent-sw:focus-visible { outline: 2px solid var(--fb-focus, var(--fb-text)); outline-offset: 2px; border-radius: 4px; }
+.accent-hint { margin: 2px 0 0; font-size: 12px; color: var(--fb-dimmed); }
+
 /* Hero banner (start page) */
 .hero {
   position: relative; height: 300px; margin: 0 0 32px; overflow: hidden;

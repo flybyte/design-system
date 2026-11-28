@@ -1133,7 +1133,14 @@ function useHtmlTheme(): 'light' | 'dark' {
 function Root({ name }: { name: string }) {
   const scheme = useHtmlTheme();
   const Demo = DEMOS[name];
-  const [accent, setAccent] = useState<FlybyteAccent>(name === 'Accents' ? 'fbBlue' : 'fbGray');
+  // A host page may preset the accent (window.FLYBYTE_ACCENT) and change it live ('flybyte:accent' event with the accent key).
+  const preset = (window as any).FLYBYTE_ACCENT;
+  const [accent, setAccent] = useState<FlybyteAccent>(preset && preset in FLYBYTE_ACCENTS ? preset : name === 'Accents' ? 'fbBlue' : 'fbGray');
+  useEffect(() => {
+    const onAccent = (e: Event) => { const a = (e as CustomEvent).detail; if (a in FLYBYTE_ACCENTS) setAccent(a); };
+    window.addEventListener('flybyte:accent', onAccent);
+    return () => window.removeEventListener('flybyte:accent', onAccent);
+  }, []);
   const theme = React.useMemo(() => mergeThemeOverrides(flybyteTheme, { primaryColor: accent }), [accent]);
   return (
     <AccentCtx.Provider value={{ accent, setAccent }}>
