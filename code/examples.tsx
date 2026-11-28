@@ -444,10 +444,42 @@ function SidebarDemo() {
   );
 }
 
+const PERMS = ['Read', 'Write', 'Delete'];
+/** "Select all": the parent is checked when all children are, indeterminate when some are, unchecked when none are. */
+function SelectAllCheckbox() {
+  const [on, setOn] = useState<string[]>(['Read']);
+  const all = on.length === PERMS.length, some = on.length > 0 && !all;
+  return (
+    <Stack gap={6}>
+      <Checkbox label="All permissions" checked={all} indeterminate={some} aria-checked={some ? 'mixed' : all} onChange={() => setOn(all ? [] : PERMS)} />
+      <Stack gap={6} pl={22}>{PERMS.map((x) => <Checkbox key={x} label={x} checked={on.includes(x)} onChange={(e) => { const checked = e.currentTarget.checked; setOn((c) => checked ? [...c, x] : c.filter((y) => y !== x)); }} />)}</Stack>
+    </Stack>
+  );
+}
+type Tri = 'unchecked' | 'checked' | 'indeterminate';
+const TRI_NEXT: Record<Tri, Tri> = { unchecked: 'checked', checked: 'indeterminate', indeterminate: 'unchecked' };
+/** Tri-state checkbox: each click cycles unchecked → checked → indeterminate. The meaning of the third state is spelled out next to it. */
+function TriStateCheckbox({ label, meaning }: { label: string; meaning: Record<Tri, string> }) {
+  const [v, setV] = useState<Tri>('indeterminate');
+  return (
+    <Group gap="xs">
+      <Checkbox label={label} checked={v === 'checked'} indeterminate={v === 'indeterminate'} aria-checked={v === 'indeterminate' ? 'mixed' : v === 'checked'} onChange={() => setV(TRI_NEXT[v])} />
+      <Badge size="sm" variant="default">{meaning[v]}</Badge>
+    </Group>
+  );
+}
 function CheckboxDemo() {
   return (
     <Col>
-      <Row gap="lg"><Checkbox label="Remember me" defaultChecked /><Checkbox label="Indeterminate" indeterminate /><Checkbox label="Disabled" disabled /><Checkbox label="Error" error="Required" /></Row>
+      <div><L>States — unchecked, checked, indeterminate (third state), disabled, error</L>
+        <Row gap="lg"><Checkbox label="Unchecked" /><Checkbox label="Checked" defaultChecked /><Checkbox label="Indeterminate" indeterminate /><Checkbox label="Disabled" disabled /><Checkbox label="Disabled checked" disabled defaultChecked /><Checkbox label="Disabled mixed" disabled indeterminate /><Checkbox label="Error" error="Required" /></Row></div>
+      <SimpleGrid cols={2} spacing="xl">
+        <div><L>Select all — parent shows the mixed state</L><SelectAllCheckbox /></div>
+        <div><L>Tri-state — click to cycle</L><Stack gap="sm">
+          <TriStateCheckbox label="Has attachments" meaning={{ unchecked: 'Without attachments', checked: 'With attachments', indeterminate: 'Any' }} />
+          <TriStateCheckbox label="Can publish" meaning={{ unchecked: 'Denied', checked: 'Allowed', indeterminate: 'Inherited from team' }} />
+        </Stack></div>
+      </SimpleGrid>
       <Checkbox.Group label="Notify me about" defaultValue={['comments']}><Group mt={6}><Checkbox value="comments" label="Comments" /><Checkbox value="mentions" label="Mentions" /><Checkbox value="releases" label="Releases" /></Group></Checkbox.Group>
       <SimpleGrid cols={2}><CheckboxCard defaultChecked p="md"><Group><Checkbox.Indicator /><div><Text fw={600} size="sm">Daily digest</Text><Text size="xs" c="dimmed">One email at 8:00</Text></div></Group></CheckboxCard>
         <CheckboxCard p="md"><Group><Checkbox.Indicator /><div><Text fw={600} size="sm">Instant</Text><Text size="xs" c="dimmed">Every event, as it happens</Text></div></Group></CheckboxCard></SimpleGrid>

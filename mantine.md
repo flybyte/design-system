@@ -78,7 +78,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | CascaderTreeSelect | Cascader, TreeSelect, Mentions, PillsInput, Pill | Combobox |
 | Combobox | Combobox | Combobox |
 | ComboboxMulti | Combobox · multiple selection | Combobox |
-| Checkbox | Checkbox, Checkbox.Group, CheckboxCard | Inputs |
+| Checkbox | Checkbox (incl. indeterminate / tri-state), Checkbox.Group, CheckboxCard | Inputs |
 | Radio | Radio, Radio.Group, RadioCard | Inputs |
 | Switch | Switch, SwitchGroup, Chip, SegmentedControl | Inputs |
 | Slider | Slider, RangeSlider, AngleSlider, Rating | Inputs |

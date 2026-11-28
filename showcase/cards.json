@@ -114,8 +114,8 @@
  {
   "name": "Checkbox",
   "group": "Inputs",
-  "height": 240,
-  "covers": "Checkbox, Checkbox.Group, CheckboxCard",
+  "height": 360,
+  "covers": "Checkbox (incl. indeterminate / tri-state), Checkbox.Group, CheckboxCard",
   "wide": false
  },
  {
