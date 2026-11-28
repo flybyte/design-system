@@ -166,7 +166,7 @@ import {
   type MantineColorsTuple,
   type VariantColorsResolver,
   type CSSVariablesResolver,
-  ActionIcon, Alert, Anchor, Badge, Button, Toggle, Card, Checkbox, Chip, Combobox, Drawer, HoverCard, Input,
+  ActionIcon, Alert, Anchor, Badge, Button, Toggle, Card, Checkbox, Chip, Combobox, Drawer, HoverCard, Indicator, Input,
   Kbd, Loader, Menu, Modal, NavLink, Notification, NumberInput, Pagination, Paper, Popover, Progress,
   Radio, RingProgress, ScrollArea, SegmentedControl, Select, Skeleton, Slider, Stepper, Switch, Table,
   Tabs, Textarea, TextInput, ThemeIcon, Timeline, Title, Tooltip,
@@ -303,6 +303,12 @@ const schemeVars = {
   '--mantine-color-default-border': 'var(--fb-btn-border)',
   '--mantine-color-anchor': 'var(--fb-text-2)',
   '--mantine-color-error': 'var(--fb-err)',
+  // Semantic colours: every component that fills with fbOk/fbWarn/fbErr/fbInfo/fbHint (Badge, Indicator, ThemeIcon,
+  // Checkbox, Notification…) uses the exact Flybyte token, not a shade of the generated scale.
+  ...Object.fromEntries((['Ok', 'Warn', 'Err', 'Info', 'Hint'] as const).flatMap((k) => {
+    const token = `var(--fb-${k.toLowerCase()})`;
+    return [[`--mantine-color-fb${k}-filled`, token], [`--mantine-color-fb${k}-filled-hover`, `color-mix(in srgb, ${token} 88%, #000)`]];
+  })),
 };
 
 /** Maps Mantine's semantic variables onto Flybyte tokens (declared in flybyte.css). */
@@ -350,6 +356,14 @@ export const flybyteTheme = createTheme({
     Card: Card.extend({ defaultProps: { withBorder: true, radius: 'sm', shadow: 'none', padding: 'md' } }),
     Checkbox: Checkbox.extend({ defaultProps: { size: 'xs', radius: 'xs' } }),
     Chip: Chip.extend({ defaultProps: { size: 'xs', radius: 'xl' } }),
+    // Indicator dots/counts in semantic colours use the same fill and text colour as a filled Badge.
+    Indicator: Indicator.extend({
+      vars: (_theme, props) => {
+        const sem = props.color ? SEMANTIC_TOKEN[props.color as string] : undefined;
+        if (!sem) return { root: {} };
+        return { root: { '--indicator-color': `var(--fb-${sem})`, '--indicator-text-color': sem === 'hint' ? 'var(--fb-on-hint)' : 'var(--fb-on-status)' } };
+      },
+    }),
     Toggle: Toggle.extend({ defaultProps: { autoWidth: true, size: 'md' } }),
     Combobox: Combobox.extend({ defaultProps: { shadow: 'lg' } }),
     Drawer: Drawer.extend({ defaultProps: { overlayProps: { color: 'var(--fb-overlay)', backgroundOpacity: 1, blur: 1.5 } } }),
