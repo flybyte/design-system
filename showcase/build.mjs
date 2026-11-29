@@ -88,7 +88,7 @@ new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(
 const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).digest('hex').slice(0, 10);
 const cards = JSON.parse(read('showcase/cards.json'));
 const groups = [...new Set(cards.map((c) => c.group))];
-const DOCS = [['index', 'Overview', 'README.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null]];
+const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 const md = (s) => marked.parse(s).replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`);
 
 const nav = (active, pre) => `
@@ -173,6 +173,24 @@ ${frame}
 <section class="readme">${readme}</section>
 <p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
 }
+
+// Machine-readable index for agents and tools: every component with group, summary, guide text and URLs.
+const SITE_URL = 'https://flybyte.github.io/design-system/';
+const EXTRAS = new Set([...(read('code/extras.tsx').split('export const DEMOS2')[1] || '').matchAll(/\b([A-Z]\w+)\b/g)].map((m) => m[1]));
+const sourceOf = (name) => (EXTRAS.has(name) ? 'code/extras.tsx' : 'code/examples.tsx');
+const index = cards.map((c) => {
+  const guidePath = `components/${c.name}/README.md`;
+  const guide = fs.existsSync(path.join(ROOT, guidePath)) ? read(guidePath) : '';
+  return { name: c.name, group: c.group, summary: c.covers, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
+    guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${sourceOf(c.name)}`,
+    hasDoDont: /\*\*Do\*\*|\*\*Don't\*\*/.test(guide), hasAccessibility: /\*\*Accessibility\*\*/.test(guide), guideText: guide };
+});
+write('components.json', JSON.stringify({ name: 'Flybyte UI', version: JSON.parse(read('package.json')).version, generated: new Date().toISOString().slice(0, 10), components: index }, null, 1));
+write('llms.txt', [
+  '# Flybyte UI', '', '> Design system for Flybyte products: Mantine 9 theme, tokens, guidelines, live previews. Start with AGENTS.md.', '',
+  '## Guides', ...DOCS.filter(([, , src]) => src).map(([k, t, src]) => `- [${t}](${SITE_URL}${k}.html): ${src}`), `- [Tokens](${SITE_URL}tokens.html)`, `- [Component index (JSON)](${SITE_URL}components.json)`, '',
+  '## Components', ...groups.map((g) => `### ${g}\n` + cards.filter((c) => c.group === g).map((c) => `- [${c.name}](${SITE_URL}components/${c.name}.html): ${c.covers}`).join('\n')),
+].join('\n') + '\n');
 
 write('site.css', read('showcase/site.css'));  // SITE_V is computed from the source before pages are written
 write('.nojekyll', '');

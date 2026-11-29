@@ -1,4 +1,4 @@
-// Flybyte UI — source of every live preview and example screen (Mantine 9.8). Use as copy-paste reference.
+// Flybyte UI — source of every live preview in this design system (Mantine 9.8). Use as copy-paste reference.
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Accordion, ActionBar, ActionIcon, Affix, Alert, AlphaSlider, Anchor, AngleSlider, AppShell, AspectRatio, Autocomplete,
@@ -37,6 +37,7 @@ import {
   IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconSelector,
 } from '@tabler/icons-react';
 import { DataGrid } from './datagrid';
+import { DEMOS2 } from './extras';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -1549,6 +1550,7 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   Dropzone: DropzoneDemo, Carousel: CarouselDemo,
   SectionCard: SectionCardDemo, ListRow: ListRowDemo, Attention: AttentionDemo, Kanban: KanbanDemo, StatCard: StatCardsDemo, AuthCard: AuthCardDemo, Accents: AccentDemo, AccentOverview: AccentOverviewDemo,
   DashboardScreen, WikiScreen, TicketsScreen, ApiClientScreen,
+  ...Object.fromEntries(Object.entries(DEMOS2).map(([k, C]) => [k, () => <C />])),
 };
 
 function useHtmlTheme(): 'light' | 'dark' {

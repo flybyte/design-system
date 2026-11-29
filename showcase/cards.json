@@ -572,5 +572,82 @@
   "height": 780,
   "covers": "API client",
   "wide": true
+ },
+ {
+  "name": "Chat",
+  "group": "AI & messaging",
+  "height": 640,
+  "covers": "Chat: messages, reasoning, tool calls with approval, citations, composer",
+  "wide": false
+ },
+ {
+  "name": "ContextMenu",
+  "group": "Overlays",
+  "height": 330,
+  "covers": "Context menu (right-click)",
+  "wide": false
+ },
+ {
+  "name": "Banner",
+  "group": "Feedback",
+  "height": 300,
+  "covers": "Banner (page-wide notice)",
+  "wide": false
+ },
+ {
+  "name": "StatusTime",
+  "group": "Data display",
+  "height": 300,
+  "covers": "StatusDot, Timestamp, Timer",
+  "wide": false
+ },
+ {
+  "name": "MetadataList",
+  "group": "Data display",
+  "height": 320,
+  "covers": "MetadataList (key/value details)",
+  "wide": false
+ },
+ {
+  "name": "TagsInput",
+  "group": "Inputs",
+  "height": 300,
+  "covers": "TagsInput (tokens)",
+  "wide": false
+ },
+ {
+  "name": "DateRange",
+  "group": "Dates",
+  "height": 360,
+  "covers": "Date range, date and time, time inputs",
+  "wide": false
+ },
+ {
+  "name": "LogStream",
+  "group": "Data display",
+  "height": 420,
+  "covers": "LogStream (live logs)",
+  "wide": false
+ },
+ {
+  "name": "DiffViewer",
+  "group": "Data display",
+  "height": 380,
+  "covers": "DiffViewer (unified and side by side)",
+  "wide": false
+ },
+ {
+  "name": "ChatScreen",
+  "group": "Example screens",
+  "height": 760,
+  "covers": "Template: AI chat",
+  "wide": true
+ },
+ {
+  "name": "SettingsScreen",
+  "group": "Example screens",
+  "height": 760,
+  "covers": "Template: settings with sidebar",
+  "wide": true
  }
 ]

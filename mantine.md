@@ -145,6 +145,17 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | WikiScreen | Wiki page | Example screens |
 | TicketsScreen | Service desk | Example screens |
 | ApiClientScreen | API client | Example screens |
+| Chat | Chat: messages, reasoning, tool calls with approval, citations, composer | AI & messaging |
+| ContextMenu | Context menu (right-click) | Overlays |
+| Banner | Banner (page-wide notice) | Feedback |
+| StatusTime | StatusDot, Timestamp, Timer | Data display |
+| MetadataList | MetadataList (key/value details) | Data display |
+| TagsInput | TagsInput (tokens) | Inputs |
+| DateRange | Date range, date and time, time inputs | Dates |
+| LogStream | LogStream (live logs) | Data display |
+| DiffViewer | DiffViewer (unified and side by side) | Data display |
+| ChatScreen | Template: AI chat | Example screens |
+| SettingsScreen | Template: settings with sidebar | Example screens |
 
 Utilities without visuals follow Mantine defaults: `Box`, `Space`, `Portal`, `FocusTrap`, `VisuallyHidden`, `RemoveScroll`, `Transition`, `Collapse`, `Affix`, `FloatingIndicator`, `FloatingWindow` (draggable panels; give them `shadow="lg"` and `fb-body`), `@mantine/nprogress` (accent bar on navigation), `@mantine/code-highlight` (use `fb-syn-*` colours), `@mantine/tiptap` (toolbar = `Toolbar` rules, content = `fb-reading`).
 
