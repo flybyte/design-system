@@ -197,9 +197,16 @@ function ContextMenuDemo() {
   const box = useRef<HTMLDivElement>(null);
   const rows = useRef<Record<string, HTMLDivElement | null>>({});
   const dropdown = useRef<HTMLDivElement>(null);
-  const openAt = (file: string, x: number, y: number) => { const r = box.current!.getBoundingClientRect(); setMenu({ file, x: x - r.left, y: y - r.top }); };
-  // focus goes back to the row the menu was opened on (not to the menu's invisible anchor)
-  const close = () => { const f = menu?.file; setMenu(null); if (f) requestAnimationFrame(() => rows.current[f]?.focus()); };
+  const returnTo = useRef<string | null>(null);
+  const openAt = (file: string, x: number, y: number) => { returnTo.current = null; const r = box.current!.getBoundingClientRect(); setMenu({ file, x: x - r.left, y: y - r.top }); };
+  // focus goes back to the row the menu was opened on (not to the menu's invisible anchor), again once the
+  // closing transition has ended: until then the dropdown's focus trap is active and can pull focus back
+  // only when focus is still in the menu or was lost: never take it from where the user has moved it since
+  const refocus = () => {
+    const f = returnTo.current, a = document.activeElement;
+    if (f && (!a || a === document.body || dropdown.current?.contains(a))) rows.current[f]?.focus();
+  };
+  const close = () => { returnTo.current = menu?.file ?? null; setMenu(null); requestAnimationFrame(refocus); };
   const act = (a: string) => { setLast(`${a} · ${menu?.file}`); close(); };
   // Escape and clicks outside are handled here (Mantine's own close handling is off), so a closing menu can't close the next one
   useEffect(() => {
@@ -224,7 +231,7 @@ function ContextMenuDemo() {
             </Group>
           ))}
         </Paper>
-        <Menu opened={!!menu} position="bottom-start" offset={2} withinPortal={false} trapFocus returnFocus={false} closeOnEscape={false} closeOnClickOutside={false} closeOnItemClick={false}>
+        <Menu opened={!!menu} position="bottom-start" offset={2} withinPortal={false} trapFocus returnFocus={false} closeOnEscape={false} closeOnClickOutside={false} closeOnItemClick={false} transitionProps={{ onExited: () => { refocus(); returnTo.current = null; } }}>
           <Menu.Target><div aria-hidden="true" style={{ position: 'absolute', left: menu?.x ?? 0, top: menu?.y ?? 0, width: 1, height: 1 }} /></Menu.Target>
           <Menu.Dropdown ref={dropdown} aria-label={`Actions for ${menu?.file ?? ''}`}>
             <Menu.Label>{menu?.file}</Menu.Label>

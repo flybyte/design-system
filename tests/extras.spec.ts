@@ -45,6 +45,8 @@ test('ContextMenu opens on right-click and from the keyboard', async ({ page }) 
   await page.getByLabel('release-notes.md, 6 KB').focus();
   await page.keyboard.press('Shift+F10');
   await expect(page.getByRole('menu')).toContainText('release-notes.md');
+  // wait until the menu has taken focus, or Escape races the opening and focus has nowhere to return from
+  await expect(page.getByRole('menuitem').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(page.getByLabel('release-notes.md, 6 KB')).toBeFocused();

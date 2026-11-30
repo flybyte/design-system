@@ -47,7 +47,22 @@ export async function openSite(page: Page, url: string, theme: 'light' | 'dark' 
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
   const frame = page.frameLocator('iframe').first();
-  if (await page.locator('iframe').count()) await expect(frame.locator('#root > :not(style)').first()).toBeVisible();
+  if (await page.locator('iframe').count()) {
+    await expect(frame.locator('#root > :not(style)').first()).toBeVisible();
+    // Preview frames resize to their content by message; under load the first (unstyled, taller) height can arrive
+    // late. Wait until every frame has the height of its current content, twice in a row.
+    let last = '';
+    await expect.poll(async () => {
+      const now = await page.locator('iframe').evaluateAll((fs) => fs.map((f) => {
+        const d = (f as HTMLIFrameElement).contentDocument;
+        const want = Math.max(+((f as HTMLElement).dataset.min || 0), d ? d.documentElement.scrollHeight : 0);
+        return Math.abs(parseFloat((f as HTMLElement).style.height) - want) < 2 ? want : -1;
+      }).join(','));
+      const stable = !now.includes('-1') && now === last;
+      last = now;
+      return stable;
+    }, { intervals: [100, 150, 250, 250, 500] }).toBe(true);
+  }
 }
 
 /** Scrolls an element to the middle of its scroll container (so pinned/sticky columns don't cover it). */
