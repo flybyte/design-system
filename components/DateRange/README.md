@@ -10,4 +10,8 @@ Picking periods and moments: `DatePickerInput type="range"` with presets, `DateT
 **Accessibility**
 - Every input has a visible label; the calendar is keyboard-navigable (arrows, Page Up/Down, Enter).
 
-**Covers:** Date range, date and time, time inputs. Source: `code/examples.tsx`.
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
+
+**On mobile:** Presets as Chips first; the range calendar opens as a modal.
+
+**Covers:** Date range, date and time, time inputs. Source: `code/extras.tsx`.

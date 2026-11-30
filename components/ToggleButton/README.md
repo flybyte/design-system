@@ -4,4 +4,6 @@ A toggle button switches a mode on/off and stays pressed (`aria-pressed`). Use M
 - Icon-only toggles need `aria-label` and a `Tooltip`.
 - Several related toggles: wrap in `Group gap={6}`; exclusive or formatting toggles go in a `Toolbar.ToggleGroup`.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
 **Covers:** Toggle button, toggle group. Source: `code/examples.tsx`.

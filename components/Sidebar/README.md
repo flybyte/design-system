@@ -6,4 +6,8 @@ The app's main navigation (class `fb-sidebar`), 260px wide, `fb-sidebar` backgro
 - **Collapsed** (`data-collapsed`): icons only, 40×36 buttons; section labels become thin dividers; every icon has a `Tooltip` on the right (with count); counts become a small dot; groups open their children as a flyout `Menu` to the right. The toggle sits at the left of the content header (`IconLayoutSidebarLeftCollapse` / `…Expand`) with `aria-expanded`. Width animates 150ms.
 - Remember the user's choice (expanded/collapsed) per device.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: no.
+
+**On mobile:** don't use. No sidebar on phones. Top-level sections go in the MobileTabBar; deeper navigation is a MobileList page with a back button. Use instead: **MobileTabBar**, **MobileList**.
+
 **Covers:** Sidebar · expanded and icons-only. Source: `code/examples.tsx`.

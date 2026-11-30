@@ -156,3 +156,22 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 @media (max-width: 760px) { .mock-shell { grid-template-columns: 56px 1fr; } .mock-tile.is-active::after { left: -11px; } .mock-subnav { display: none; } .mock-header { padding: 12px 16px; } .mock-content { padding: 12px 16px; grid-template-columns: 1fr 1fr; } .mock-card.is-wide { grid-column: span 2; } .mock-actions .mock-btn:not(.is-filled) { display: none; } }
 blockquote { margin: 16px 0; padding: 10px 14px; border-left: 3px solid var(--fb-warn); background: var(--fb-warn-soft); border-radius: 0 6px 6px 0; }
 blockquote p { margin: 0; }
+
+/* Platform badges and preview size switch (component pages) */
+.plat-wrap { margin: 4px 0 18px; }
+.plat { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 8px; padding: 0; }
+.plat-b { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--fb-border); background: var(--fb-surface); font-size: 12px; color: var(--fb-dimmed); }
+.plat-b b { font-weight: 700; color: var(--fb-text); }
+.plat-b[data-s="yes"] b { color: var(--fb-ok); }
+.plat-b[data-s="adapt"] { border-color: var(--fb-warn-border); }
+.plat-b[data-s="no"] { border-color: color-mix(in srgb, var(--fb-err) 45%, transparent); }
+.plat-b[data-s="no"] b { color: var(--fb-err); }
+.plat-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 6px; font-size: 14px; background: var(--fb-surface); border: 1px solid var(--fb-border); border-left-width: 3px; }
+.plat-note[data-s="no"] { border-left-color: var(--fb-err); }
+.plat-note[data-s="adapt"] { border-left-color: var(--fb-warn); }
+.plat-note[data-s="yes"] { border-left-color: var(--fb-ok); }
+.view-switch { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: 8px; border-radius: 6px; background: var(--fb-chip); }
+.view-switch button { border: 0; background: transparent; color: var(--fb-dimmed); font: 500 12px/1 Inter, sans-serif; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.view-switch button[aria-pressed="true"] { background: var(--fb-surface); color: var(--fb-text); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.preview.is-mobile .frame-wrap { max-width: 392px; margin-inline: auto; border-radius: 20px; }
+.preview.is-mobile .frame-wrap iframe { width: 390px; }

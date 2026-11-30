@@ -2,4 +2,8 @@
 - `Chip` for filters above lists (multiple selection).
 - `SegmentedControl` (pill, accent indicator) for 2–4 mutually exclusive views or filters; `size="xs"` for compact toggles like Code/Preview and the sun/moon theme toggle.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
+**On mobile:** SegmentedControl for up to 3 short options; Chips scroll horizontally.
+
 **Covers:** Switch, SwitchGroup, Chip, SegmentedControl. Source: `code/examples.tsx`.

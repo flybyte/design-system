@@ -38,6 +38,8 @@ import {
 } from '@tabler/icons-react';
 import { DataGrid } from './datagrid';
 import { DEMOS2 } from './extras';
+import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem } from './mobile';
+import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, type SchemeChoice } from './appearance';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -1416,23 +1418,49 @@ function AccentSwatch({ n, k, label, active, onPick }: { n: number; k: FlybyteAc
     </Stack>
   );
 }
-function AccentDemo() {
+/** Appearance (colour scheme + accent) in its three placements. Changing the theme here flips this preview. */
+function AppearanceDemo() {
   const { accent, setAccent } = React.useContext(AccentCtx);
-  const current = FLYBYTE_ACCENT_LIST.find((a) => a.key === accent);
-  const row = (from: number, to: number) => <Group gap={6} align="flex-start">{FLYBYTE_ACCENT_LIST.filter((a) => a.number >= from && a.number <= to).map((a) => <AccentSwatch key={a.key} n={a.number} k={a.key as FlybyteAccent} label={a.label} active={a.key === accent} onPick={() => setAccent(a.key as FlybyteAccent)} />)}</Group>;
+  const [scheme, setSchemeState] = useState<SchemeChoice>(() => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'));
+  const setScheme = (s: SchemeChoice) => {
+    setSchemeState(s);
+    const dark = s === 'dark' || (s === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  };
+  const p = { scheme, onSchemeChange: setScheme, accent, onAccentChange: setAccent };
   return (
-    <Stack>
-      <Group gap="xl" align="flex-start">
-        <div><L>1–9 · presets</L>{row(1, 9)}</div>
-        <div><L>11–19 · deep variants (preset + 10)</L>{row(11, 19)}</div>
+    <Stack gap="xl">
+      <Group gap={40} align="flex-start" wrap="nowrap">
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <L>1 · Page header, top right: button with a popover</L>
+          <Paper p="sm" px="md"><Group justify="space-between" wrap="nowrap"><div><Title order={3}>Overview</Title><Text size="xs" c="dimmed">Mission Control</Text></div><Group gap="xs" wrap="nowrap"><AppearanceButton {...p} /><AccountMenu {...p} name="Frida Muster" email="frida@flybyte.io" /></Group></Group></Paper>
+          <Text size="xs" c="dimmed" mt={6}>Popover content:</Text>
+          <Paper p="md" mt={4} maw={380}><AppearancePanel {...p} /></Paper>
+        </div>
+        <div style={{ width: 560, flex: 'none' }}>
+          <L>2 · Account menu: Appearance submenu</L>
+          <Box h={370} pos="relative" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-start' }}><AccountMenu {...p} name="Frida Muster" email="frida@flybyte.io" demoOpen /></Box>
+        </div>
       </Group>
-      <Text size="sm">Selected: <Text span fw={700} ff="monospace">{current?.number}</Text> · {current?.label} <Text span c="dimmed" ff="monospace">({accent})</Text></Text>
-      <Box p="md" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}>
+      <Group gap={40} align="flex-start" wrap="nowrap">
+        <div>
+          <L>3 · Mobile app: Settings → Appearance (sheet)</L>
+          <PhoneFrame height={560} label="Appearance on mobile">
+            <MobileLayout header={<MobileHeader large title="Settings" />}>
+              <MobileList><MobileListSection title="General"><AppearanceSheet {...p} demoOpen /></MobileListSection></MobileList>
+            </MobileLayout>
+          </PhoneFrame>
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <L>What follows the accent (surfaces, text, status and hint colours never change)</L>
+          <Box p="md" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}>
         <SimpleGrid cols={2} spacing="lg">
           <Stack gap="sm"><Group><Button variant="filled" leftSection={I(IconCheck, 13)}>Save</Button><Button>Cancel</Button></Group><Box w={220}><NavLink label="Active item" leftSection={I(IconFolder, 18)} active rightSection={<Badge size="sm" circle>3</Badge>} /><NavLink label="Other item" leftSection={I(IconWorld, 18)} /></Box><TextInput placeholder="Focused field" className="fb-force-focus" aria-label="Focused field" /></Stack>
           <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} /><Progress value={58} /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
         </SimpleGrid>
       </Box>
+        </div>
+      </Group>
     </Stack>
   );
 }
@@ -1597,9 +1625,10 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   DatePickerInput: DatesInputsDemo, Calendar: CalendarDemo,
   AreaChart: AreaLineDemo, BarChart: BarCompositeDemo, DonutChart: DonutPieDemo, RadarChart: RadarScatterDemo, FunnelChart: FunnelHeatmapDemo, Treemap: HierarchyChartsDemo, CandlestickChart: FinanceChartsDemo,
   Dropzone: DropzoneDemo, Carousel: CarouselDemo,
-  SectionCard: SectionCardDemo, ListRow: ListRowDemo, Attention: AttentionDemo, Kanban: KanbanDemo, StatCard: StatCardsDemo, AuthCard: AuthCardDemo, Accents: AccentDemo, AccentOverview: AccentOverviewDemo,
+  SectionCard: SectionCardDemo, ListRow: ListRowDemo, Attention: AttentionDemo, Kanban: KanbanDemo, StatCard: StatCardsDemo, AuthCard: AuthCardDemo, Appearance: AppearanceDemo, AccentOverview: AccentOverviewDemo,
   DashboardScreen, WikiScreen, TicketsScreen, ApiClientScreen,
   ...Object.fromEntries(Object.entries(DEMOS2).map(([k, C]) => [k, () => <C />])),
+  ...Object.fromEntries(Object.entries(DEMOS3).map(([k, C]) => [k, () => <C />])),
 };
 
 function useHtmlTheme(): 'light' | 'dark' {
@@ -1613,7 +1642,7 @@ function Root({ name }: { name: string }) {
   const Demo = DEMOS[name];
   // A host page may preset the accent (window.FLYBYTE_ACCENT) and change it live ('flybyte:accent' event with the accent key).
   const preset = (window as any).FLYBYTE_ACCENT;
-  const [accent, setAccent] = useState<FlybyteAccent>(preset && preset in FLYBYTE_ACCENTS ? preset : name === 'Accents' ? 'fbBlue' : 'fbGray');
+  const [accent, setAccent] = useState<FlybyteAccent>(preset && preset in FLYBYTE_ACCENTS ? preset : name === 'Appearance' ? 'fbBlue' : 'fbGray');
   useEffect(() => {
     const onAccent = (e: Event) => { const a = (e as CustomEvent).detail; if (a in FLYBYTE_ACCENTS) setAccent(a); };
     window.addEventListener('flybyte:accent', onAccent);

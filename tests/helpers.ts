@@ -2,7 +2,12 @@ import { expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type Card = { name: string; group: string; height: number; covers: string; wide: boolean };
+export type Status = 'yes' | 'adapt' | 'no';
+export type Card = {
+  name: string; group: string; height: number; covers: string; wide: boolean;
+  platforms: { web: Status; desktop: Status; mobile: Status };
+  mobileAlternatives: string[]; desktopAlternatives: string[]; mobileNote: string; desktopNote: string;
+};
 export const CARDS: Card[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'showcase/cards.json'), 'utf8'));
 
 /** Collects uncaught errors and console errors (ignoring network noise such as a missing favicon). */
@@ -19,14 +24,14 @@ export function trackErrors(page: Page) {
 }
 
 /** Opens a component preview in the given scheme and waits until it has rendered and fonts are ready. */
-export async function openPreview(page: Page, name: string, theme: 'light' | 'dark' = 'light', accent?: string) {
+export async function openPreview(page: Page, name: string, theme: 'light' | 'dark' = 'light', accent?: string, platform?: 'mobile' | 'desktop' | 'web') {
   await page.addInitScript(([t, a]) => {
     if (sessionStorage.getItem('fb-test-init')) return; // only on the first load, so tests can change it afterwards
     sessionStorage.setItem('fb-test-init', '1');
     localStorage.setItem('fb-theme', t);
     if (a) localStorage.setItem('fb-accent', a); else localStorage.removeItem('fb-accent');
   }, [theme, accent ?? ''] as const);
-  await page.goto(`/preview.html?c=${encodeURIComponent(name)}`);
+  await page.goto(`/preview.html?c=${encodeURIComponent(name)}${platform ? `&platform=${platform}` : ''}`);
   await expect(page.locator('#root > :not(style)').first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }

@@ -70,6 +70,7 @@ write('preview.html', `<!doctype html>
 <title>Flybyte UI preview</title>
 <script>var q=new URLSearchParams(location.search),H=document.documentElement;window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';
 function setTheme(t){H.setAttribute('data-theme',t==='dark'?'dark':'light')}
+if(q.get('platform'))H.setAttribute('data-platform',q.get('platform'));
 var th=q.get('theme');try{th=localStorage.getItem('fb-theme')||th}catch(e){}setTheme(th);
 try{var a=localStorage.getItem('fb-accent');if(a)window.FLYBYTE_ACCENT=a}catch(e){}
 function setAccent(a){if(a)window.dispatchEvent(new CustomEvent('flybyte:accent',{detail:a}))}
@@ -88,7 +89,7 @@ new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(
 const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).digest('hex').slice(0, 10);
 const cards = JSON.parse(read('showcase/cards.json'));
 const groups = [...new Set(cards.map((c) => c.group))];
-const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 // Wireframe of the Mission Control app shell (themed with the site tokens).
 const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
 <div class="mock-shell">
@@ -177,6 +178,9 @@ pop.onclick=function(e){var t=e.target.closest('[data-accent]');if(t)apply(t.dat
 document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
 showSet(isDeep(cur));show(cur)})();
+document.querySelectorAll('.view-switch').forEach(function(g){var fig=g.closest('figure'),f=fig.querySelector('iframe'),base=f.getAttribute('src');
+g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;var m=b.dataset.view==='mobile';
+g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.classList.toggle('is-mobile',m);f.src=base+(m?'&platform=mobile':'')}});
 addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(f)f.style.height=Math.max(+f.dataset.min,d.height)+'px'});
 </script></body></html>`;
 
@@ -198,12 +202,30 @@ write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>t
 <h2>Colour</h2><div class="table-wrap"><table class="tokens"><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Usage</th></tr></thead><tbody>${rows}</tbody></table></div>${other}`));
 
 // Component pages
+const PLAT = { web: 'Web', desktop: 'Desktop app', mobile: 'Mobile app' };
+const cardNames = new Set(cards.map((c) => c.name));
+const clink = (n) => (cardNames.has(n) ? `<a href="${n}.html">${esc(n)}</a>` : esc(n));
+const platformBlock = (c) => {
+  const badges = `<ul class="plat" aria-label="Platforms">${Object.keys(PLAT).map((k) => `<li class="plat-b" data-s="${c.platforms[k]}">${PLAT[k]} <b>${c.platforms[k] === 'yes' ? '✓' : c.platforms[k] === 'no' ? 'not used' : 'adapt'}</b></li>`).join('')}</ul>`;
+  const alts = (list) => (list.length ? ` Use instead: ${list.map(clink).join(', ')}.` : '');
+  let note = '';
+  if (c.platforms.mobile === 'no') note = `<p class="plat-note" data-s="no"><strong>Mobile app:</strong> don't use. ${esc(c.mobileNote)}${alts(c.mobileAlternatives)}</p>`;
+  else if (c.platforms.mobile === 'adapt') note = `<p class="plat-note" data-s="adapt"><strong>Mobile app:</strong> ${esc(c.mobileNote)}${c.mobileAlternatives.length ? ` See ${c.mobileAlternatives.map(clink).join(', ')}.` : ''}</p>`;
+  else if (c.mobileNote) note = `<p class="plat-note" data-s="yes"><strong>Mobile app:</strong> ${esc(c.mobileNote)}</p>`;
+  if (c.platforms.desktop === 'no') note += `<p class="plat-note" data-s="no"><strong>Desktop:</strong> don't use. ${esc(c.desktopNote)}${alts(c.desktopAlternatives)}</p>`;
+  return `<div class="plat-wrap">${badges}${note}</div>`;
+};
 for (const c of cards) {
   const readmePath = `components/${c.name}/README.md`;
-  const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath)) : '';
-  const frame = `<figure class="preview${c.wide ? ' wide' : ''}">
-<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}"></iframe></div></figure>`;
+  // The platform paragraphs of the guide are shown as badges and a note at the top instead.
+  const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath).replace(/^\*\*(Platforms|On mobile|On desktop):\*\*.*\n+/gm, '')) : '';
+  const mobileOnly = c.platforms.desktop === 'no';
+  const src = `../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}`;
+  const views = mobileOnly ? '' : `<div class="view-switch" role="group" aria-label="Preview size"><button type="button" data-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-view="mobile" aria-pressed="false">Mobile · 390px</button></div>`;
+  const frame = `<figure class="preview${c.wide ? ' wide' : ''}">${views}
+<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="${src}"></iframe></div></figure>`;
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}</h1><p class="covers">${esc(c.covers)}</p>
+${platformBlock(c)}
 ${frame}
 <section class="readme">${readme}</section>
 <p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
@@ -218,15 +240,18 @@ const index = cards.map((c) => {
   const guide = fs.existsSync(path.join(ROOT, guidePath)) ? read(guidePath) : '';
   return { name: c.name, group: c.group, summary: c.covers, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
     guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${sourceOf(c.name)}`,
+    platforms: c.platforms, mobileAlternatives: c.mobileAlternatives, mobileNote: c.mobileNote, desktopAlternatives: c.desktopAlternatives, desktopNote: c.desktopNote,
     hasDoDont: /\*\*Do\*\*|\*\*Don't\*\*/.test(guide), hasAccessibility: /\*\*Accessibility\*\*/.test(guide), guideText: guide };
 });
-write('components.json', JSON.stringify({ name: 'Flybyte UI', version: JSON.parse(read('package.json')).version, generated: new Date().toISOString().slice(0, 10), components: index }, null, 1));
+write('components.json', JSON.stringify({ name: 'Flybyte UI', version: JSON.parse(read('package.json')).version, generated: new Date().toISOString().slice(0, 10),
+  platforms: { web: 'browser', desktop: 'Electron app', mobile: 'Capacitor app (iOS, Android)' }, statuses: { yes: 'use as is', adapt: 'use with the change in mobileNote', no: "don't use there; use the alternatives" }, components: index }, null, 1));
 write('llms.txt', [
   '# Flybyte UI', '', '> Design system for Flybyte products: Mantine 9 theme, tokens, guidelines, live previews. Start with AGENTS.md.', '',
-  '## Guides', ...DOCS.filter(([, , src]) => src).map(([k, t, src]) => `- [${t}](${SITE_URL}${k}.html): ${src}`), `- [Tokens](${SITE_URL}tokens.html)`, `- [Component index (JSON)](${SITE_URL}components.json)`, '',
-  '## Components', ...groups.map((g) => `### ${g}\n` + cards.filter((c) => c.group === g).map((c) => `- [${c.name}](${SITE_URL}components/${c.name}.html): ${c.covers}`).join('\n')),
+  '## Guides', ...DOCS.filter(([, , src]) => src).map(([k, t, src]) => `- [${t}](${SITE_URL}${k}.html): ${src}`), `- [Tokens](${SITE_URL}tokens.html)`, `- [Component index (JSON)](${SITE_URL}components.json): every component with platforms (web, desktop, mobile) and mobile alternatives`, `- [Platforms (JSON)](${SITE_URL}platforms.json)`, '',
+  '## Components', ...groups.map((g) => `### ${g}\n` + cards.filter((c) => c.group === g).map((c) => `- [${c.name}](${SITE_URL}components/${c.name}.html): ${c.covers}${c.platforms.mobile === 'no' ? ` (not on mobile: use ${c.mobileAlternatives.join(', ') || 'none'})` : ''}${c.platforms.desktop === 'no' ? ' (mobile only)' : ''}`).join('\n')),
 ].join('\n') + '\n');
 
+write('platforms.json', read('platforms.json'));
 write('site.css', read('showcase/site.css'));  // SITE_V is computed from the source before pages are written
 write('.nojekyll', '');
 console.log(`Built ${DOCS.length} guide pages and ${cards.length} component pages into dist/`);

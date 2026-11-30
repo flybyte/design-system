@@ -21,4 +21,6 @@ Flybyte has two marks with different jobs. The **logo mark** (the infinity) is t
 **Accessibility**
 - A mark that links home is labelled ("Flybyte home"). In a lockup, the mark is hidden (`label=""`) because the text names it. Decorative mascots use `alt=""`.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
 **Covers:** Logo mark, app icon, lockup, mascot. Source: `code/examples.tsx`.

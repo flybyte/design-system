@@ -4,4 +4,8 @@ A panel that slides in over the current page for filters, quick edits and previe
 - Same header and footer rules as Modal: title in the header with the close ×, primary action bottom-right.
 - Use a Drawer when the user needs the page as context; use a Modal when the task should block the page.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: no.
+
+**On mobile:** don't use. Side drawers become a BottomSheet (`position="bottom"`). Use instead: **BottomSheet**.
+
 **Covers:** Drawer. Source: `code/examples.tsx`.

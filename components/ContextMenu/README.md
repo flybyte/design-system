@@ -13,4 +13,8 @@ A menu at the pointer for actions on one item (files, rows, canvas objects). Bui
 **Accessibility**
 - Rows are focusable (`tabIndex=0`) and open the menu from the keyboard; the dropdown is labelled with the item it acts on.
 
-**Covers:** Context menu (right-click). Source: `code/examples.tsx`.
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: no.
+
+**On mobile:** don't use. Long-press (or a "More" button) opens an ActionSheet with the same actions. Use instead: **ActionSheet**.
+
+**Covers:** Context menu (right-click). Source: `code/extras.tsx`.

@@ -439,6 +439,106 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-brand-ground { width: 120px; height: 72px; border-radius: var(--mantine-radius-md); border: 1px solid var(--fb-border); }
 .fb-brand-ground--light { background: #f7f8fa; }
 .fb-brand-ground--dark { background: #1c2027; }
+/* ===================================================================== Platform layer
+   data-platform on <html> (code/platform.ts): web | desktop (Electron) | mobile (Capacitor).
+   Touch sizing applies in the mobile app and on touch-first devices (data-pointer="coarse"); PhoneFrame sets it for previews. */
+html[data-platform="mobile"], [data-platform="mobile"] { --mantine-font-size-sm: calc(0.9375rem * var(--mantine-scale)); -webkit-tap-highlight-color: transparent; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) .mantine-Button-root { --button-height: 44px !important; --button-padding-x: 16px !important; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-Input-wrapper, .mantine-Input-input) { --input-height: 44px !important; --input-fz: 16px !important; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) .mantine-PillsInput-input { min-height: 44px; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-Checkbox-body, .mantine-Radio-body, .mantine-Switch-body) { min-height: 44px; align-items: center; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-Checkbox-labelWrapper, .mantine-Radio-labelWrapper, .mantine-Switch-labelWrapper) { --checkbox-fz: 16px; --radio-fz: 16px; --switch-fz: 16px; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) .mantine-SegmentedControl-label { min-height: 36px; display: flex; align-items: center; justify-content: center; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-Tabs-tab, .mantine-NavLink-root, .mantine-Menu-item, .mantine-Combobox-option) { min-height: 44px; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) .mantine-Chip-label { --chip-size: 36px !important; }
+/* Small icon buttons keep their look; their touch area grows to 44px. */
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root, .mantine-Pill-remove) { position: relative; }
+:where([data-platform="mobile"], [data-pointer="coarse"]) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root, .mantine-Pill-remove)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+/* No hover on phones: tooltips never show, keyboard hints are hidden. */
+html[data-platform="mobile"] .mantine-Tooltip-tooltip, [data-platform="mobile"] .fb-kbd-hint { display: none !important; }
+/* Safe areas (notch, home indicator). PhoneFrame sets the variables; on devices env() fills them. */
+.fb-safe-top { padding-top: var(--fb-safe-top, env(safe-area-inset-top, 0px)); }
+.fb-safe-bottom { padding-bottom: var(--fb-safe-bottom, env(safe-area-inset-bottom, 0px)); }
+/* Electron: draggable title-bar area (with titleBarStyle "hidden" / "hiddenInset"). */
+.fb-drag-region { -webkit-app-region: drag; user-select: none; }
+.fb-drag-region :is(button, a, input, select, textarea, [role="button"]) { -webkit-app-region: no-drag; }
+
+/* ===================================================================== Mobile components */
+.fb-phone { --fb-safe-top: 44px; --fb-safe-bottom: 22px; position: relative; display: flex; flex-direction: column; width: 360px; overflow: hidden; border: 1px solid var(--fb-border-strong); border-radius: 34px; background: var(--fb-body); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .25); transform: translateZ(0); isolation: isolate; color: var(--fb-text); }
+.fb-phone:not([data-statusbar]) { --fb-safe-top: 0px; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+.fb-phone-status { position: absolute; z-index: 5; inset: 0 0 auto 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font: 600 14px/1 Inter, sans-serif; pointer-events: none; }
+.fb-phone-dots { display: flex; gap: 3px; } .fb-phone-dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.fb-phone-home { position: absolute; z-index: 400; left: 50%; bottom: 7px; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--fb-text); opacity: .55; pointer-events: none; }
+.fb-phone-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fb-mlayout { flex: 1; min-height: 0; height: 100%; display: flex; flex-direction: column; background: var(--fb-body); }
+.fb-mlayout-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.fb-mheader { flex: none; position: sticky; top: 0; z-index: 3; padding-top: var(--fb-safe-top, env(safe-area-inset-top, 0px)); background: var(--fb-sidebar); border-bottom: 1px solid var(--fb-border); }
+.fb-mheader-bar { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 0 8px; }
+.fb-mheader-back { display: inline-flex; align-items: center; gap: 0; min-height: 44px; min-width: 44px; padding: 0 8px 0 2px; border-radius: 8px; color: var(--fb-primary-text); font-size: 16px; max-width: 40%; }
+.fb-mheader-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-mheader-spacer { width: 8px; }
+.fb-mheader-title { flex: 1; min-width: 0; margin: 0; font-size: 17px; font-weight: 700; }
+.fb-mheader-actions { margin-left: auto; }
+.fb-mheader-actions .mantine-ActionIcon-root { --ai-size: 40px; color: var(--fb-primary-text); }
+.fb-mheader-large { padding: 0 16px 10px; font-size: 28px !important; line-height: 1.15 !important; }
+.fb-mheader-extra { padding: 0 16px 12px; }
+.fb-mheader-filter[data-count]::before { content: attr(data-count); position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--fb-hint); color: var(--fb-on-hint); font: 700 10px/16px Inter, sans-serif; }
+.fb-mchips { margin: 0 -16px; padding: 0 16px; }
+.fb-tabbar { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px 4px var(--fb-safe-bottom, env(safe-area-inset-bottom, 0px)); background: var(--fb-sidebar); border-top: 1px solid var(--fb-border); }
+.fb-tabbar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 10px; color: var(--fb-dimmed); }
+.fb-tabbar-icon { position: relative; display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; transition: background var(--fb-motion-fast, 120ms); }
+.fb-tabbar-item[data-active] { color: var(--fb-text); }
+.fb-tabbar-item[data-active] .fb-tabbar-icon { background: color-mix(in srgb, var(--fb-primary) 18%, transparent); color: var(--fb-primary-text); }
+.fb-tabbar-label { font-size: 11px; font-weight: 600; line-height: 1.2; }
+.fb-tabbar-badge { position: absolute; top: -2px; left: 32px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--fb-hint); color: var(--fb-on-hint); font: 700 11px/18px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--fb-sidebar); }
+/* Drawer.Content's className lands on the positioning layer (.mantine-Drawer-inner); the panel is its child. */
+.fb-sheet .mantine-Drawer-content { border-radius: 16px 16px 0 0; height: auto; max-height: 88%; display: flex; flex-direction: column; background: var(--fb-surface); }
+.fb-sheet-grab { display: flex; justify-content: center; padding: 8px 0 2px; cursor: grab; touch-action: none; }
+.fb-sheet-grab span { width: 36px; height: 5px; border-radius: 3px; background: var(--fb-border-strong); }
+.fb-sheet-head { position: static !important; background: transparent !important; padding: 4px 12px 8px 16px !important; touch-action: none; }
+.fb-sheet-title { font-size: 17px !important; font-weight: 700 !important; }
+.fb-sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 12px !important; }
+.fb-sheet-footer { padding: 12px 16px calc(12px + var(--fb-safe-bottom, env(safe-area-inset-bottom, 0px))); border-top: 1px solid var(--fb-border); }
+.fb-sheet-check .mantine-Checkbox-body { min-height: 48px; }
+.fb-asheet { display: flex; flex-direction: column; border: 1px solid var(--fb-border); border-radius: 12px; overflow: hidden; }
+.fb-asheet-item { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; font-size: 16px; color: var(--fb-text); }
+.fb-asheet-item + .fb-asheet-item { border-top: 1px solid var(--fb-border); }
+.fb-asheet-item:active { background: var(--fb-row-hover); }
+.fb-asheet-item[data-danger] { color: var(--fb-err); }
+.fb-asheet-item:disabled { color: var(--fb-disabled); }
+.fb-mlist { display: flex; flex-direction: column; gap: 20px; padding: 16px; }
+.fb-mlist[data-flush] { padding: 0; }
+.fb-mlist-title { margin: 0 4px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-dimmed); }
+.fb-mlist-group { border: 1px solid var(--fb-border); border-radius: 12px; background: var(--fb-card); overflow: hidden; }
+.fb-mrow-wrap + .fb-mrow-wrap { border-top: 1px solid var(--fb-border); }
+.fb-mrow { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px 8px 14px; text-align: left; color: var(--fb-text); -webkit-touch-callout: none; user-select: none; }
+button.fb-mrow:active { background: var(--fb-row-hover); }
+.fb-mrow[data-attention]::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 2px 2px 0; background: var(--fb-hint); }
+.fb-mrow[data-danger] { color: var(--fb-err); }
+.fb-mrow[data-center] { justify-content: center; }
+.fb-mrow[data-center] .fb-mrow-text { flex: none; }
+.fb-mrow-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fb-mrow-title { font-size: 16px; font-weight: 500; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-mrow-desc { font-size: 13px; color: var(--fb-dimmed); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-mrow-trail { flex: none; display: flex; align-items: center; gap: 6px; }
+.fb-mrow-chev { flex: none; display: flex; color: var(--fb-dimmed); margin-right: -4px; }
+.fb-mrow-icon-danger { display: flex; color: var(--fb-err); }
+.fb-mtile { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--fb-chip); color: var(--fb-icon); }
+.fb-mtile[data-tone="hint"] { background: var(--fb-hint-soft); color: var(--fb-hint-text); }
+.fb-mtile[data-tone="info"] { background: var(--fb-info-soft); color: var(--fb-info); }
+.fb-mtile[data-tone="ok"] { background: var(--fb-ok-soft); color: var(--fb-ok); }
+.fb-mtile[data-tone="err"] { background: var(--fb-err-soft); color: var(--fb-err); }
+.fb-mfooter { flex: none; padding: 12px 16px; border-top: 1px solid var(--fb-border); background: var(--fb-sidebar); }
+/* Appearance controls (code/appearance.tsx) */
+.fb-appear-swatches { display: flex; flex-wrap: wrap; gap: 6px 2px; }
+.fb-appear-swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: calc(var(--sw-size) + 6px); border-radius: 8px; padding: 2px 0; }
+.fb-appear-dot { width: var(--sw-size); height: var(--sw-size); border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+.fb-appear-swatch[aria-pressed="true"] .fb-appear-dot { box-shadow: 0 0 0 2px var(--fb-surface), 0 0 0 4px var(--fb-text); }
+.fb-appear-n { font: 500 11px/1 'JetBrains Mono', monospace; color: var(--fb-dimmed); }
+.fb-appear-swatch[aria-pressed="true"] .fb-appear-n { color: var(--fb-text); font-weight: 700; }
+.fb-appear-chip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
+.fb-appear-menu-swatches { padding: 4px 10px 10px; }
+.fb-appear-avatar { border-radius: 50%; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
 .mantine-Modal-header, .mantine-Drawer-header { background: var(--fb-body); }

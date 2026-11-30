@@ -11,8 +11,10 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 |---|---|
 | `code/theme.ts`, `code/accent.ts`, `code/flybyte.css` | Theme, accent switching and brand CSS: copy these into an app |
 | `code/examples.tsx`, `code/extras.tsx`, `code/datagrid.tsx` | Source of every preview and template; DataGrid, Chat, ContextMenu, Banner, StatusDot, Timestamp, Timer, MetadataList, LogStream, DiffViewer |
+| `code/platform.ts`, `code/mobile.tsx`, `code/appearance.tsx` | Platform detection (web, Electron, Capacitor); mobile components (MobileHeader, MobileTabBar, MobileList, BottomSheet, ActionSheet); theme and accent switcher |
 | `tokens.json`, `tokens.css` | Colour, type, spacing, radius and shadow tokens |
-| `foundations.md`, `theming.md`, `patterns.md`, `mantine.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, app patterns, Mantine component inventory |
+| `foundations.md`, `theming.md`, `patterns.md`, `mobile.md`, `mantine.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, app patterns, mobile and platforms, Mantine component inventory |
+| `platforms.json` | Per component: web, desktop app, mobile app (`yes`, `adapt`, `no`) and what to use instead |
 | `AGENTS.md` | Guide for AI agents using or changing the system; the site also publishes `components.json` and `llms.txt` |
 | `components/<Name>/README.md` | Usage guideline per component |
 | `assets/` | Logo and mascot |
@@ -27,7 +29,7 @@ Playwright against the built showcase (`tests/`). Every push and pull request ru
 | Suite | What it checks |
 |---|---|
 | `smoke.spec.ts` | every component preview renders in light and dark without errors; every navigation link resolves |
-| `components.spec.ts`, `datagrid.spec.ts`, `site.spec.ts` | behaviour: tri-state checkbox, closeable tabs, split button, sidebar, drawer, input groups, DataGrid (paging, sorting, filters, editing, pinning, resizing, columns, tree, infinite loading), theme switch, accent picker |
+| `components.spec.ts`, `datagrid.spec.ts`, `extras.spec.ts`, `mobile.spec.ts`, `site.spec.ts` | behaviour: tri-state checkbox, closeable tabs, split button, sidebar, drawer, input groups, DataGrid (paging, sorting, filters, editing, pinning, resizing, columns, tree, infinite loading), theme switch, accent picker, mobile components and touch sizes, appearance switcher, platform metadata |
 | `a11y.spec.ts` | axe-core WCAG 2.1 AA scan of every preview; open items are tracked in `tests/A11Y-BACKLOG.md` |
 | `visual.spec.ts` | screenshot comparison with the master screenshots in `tests/__screenshots__/`: every component in light and dark at desktop size, and the showcase pages at desktop (1440), tablet (834) and mobile (390) |
 
@@ -45,10 +47,12 @@ Flybyte UI is the interface language for every Flybyte product. It is **Mantine 
 1. Install `@mantine/core@9` and `@mantine/hooks@9` (plus any extension you need: `@mantine/dates` + `dayjs`, `@mantine/charts` + `recharts`, `@mantine/notifications`, `@mantine/modals`, `@mantine/spotlight`, `@mantine/dropzone`, `@mantine/carousel` + `embla-carousel-react`, `@mantine/colors-generator` + `chroma-js` for custom accents) and `@tabler/icons-react`.
 2. Copy `code/theme.ts`, `code/flybyte.css` and `code/accent.ts` from this system into the app. Import Mantine's CSS (core and each extension's `styles.css`), then `flybyte.css`.
 3. Wrap the app: `<MantineProvider theme={useFlybyteTheme(accent, customHex)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`.
-4. Build every screen from Mantine components (plus `code/datagrid.tsx` and `code/extras.tsx`: DataGrid, Chat, ContextMenu, Banner, StatusDot, Timestamp, Timer, MetadataList, LogStream, DiffViewer) with the props the component cards here prescribe. The previews are real Mantine 9 components rendered with this theme: if your result looks different, a prop or the CSS is missing. Use the `fb-*` classes only for the Flybyte patterns Mantine has no component for (app rail, section band, status tiles, attention frame, kanban).
+4. Build every screen from Mantine components (plus `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx` and `code/appearance.tsx`: DataGrid, Chat, ContextMenu, Banner, StatusDot, Timestamp, Timer, MetadataList, LogStream, DiffViewer) with the props the component cards here prescribe. The previews are real Mantine 9 components rendered with this theme: if your result looks different, a prop or the CSS is missing. Use the `fb-*` classes only for the Flybyte patterns Mantine has no component for (app rail, section band, status tiles, attention frame, kanban).
 5. Never hard-code colours. Use semantic colours (`fbOk`, `fbWarn`, `fbErr`, `fbInfo`, `fbHint`, `gray`) on Mantine components and `var(--fb-*)` tokens in CSS. Test in both colour schemes and with at least two accent presets.
 6. Start from the **Example screens** (dashboard, wiki, service desk, API client, AI chat, settings) and the **App patterns** section for layouts.
 7. Follow **Foundations** (`foundations.md`) for states (system, user and AI-agent states), motion and reduced motion, elevation, icon sizes, focus and hit areas, right-to-left layouts and wording. Every component guide ends with **Do / Don't / Accessibility** where it has rules beyond the defaults.
+8. **Platforms:** every component guide says whether it fits the web, the desktop app (Electron) and the mobile app (Capacitor), and what to use instead where it doesn't (`platforms.json`). For phones call `applyPlatform()` from `code/platform.ts` and build screens from `code/mobile.tsx` (MobileHeader, MobileTabBar, MobileList, BottomSheet, ActionSheet); see **Mobile and platforms** (`mobile.md`).
+9. Let users choose theme and accent with `code/appearance.tsx` (header popover, account submenu or mobile sheet); see the **Appearance** component.
 
 ## Content fundamentals
 

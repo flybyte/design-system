@@ -5,4 +5,6 @@ Placeholders that mirror the final layout while content loads, so the page doesn
 - **Motion:** *Static* (`animate={false}`) for dense tables and many placeholders at once; *Pulse* (`animate`, Mantine's opacity pulse); *Shimmer* (class `fb-sk-shimmer`, a soft highlight sweeping left to right every 1.6s) for a few prominent blocks. Use one motion per screen. Both animations stop under `prefers-reduced-motion`.
 - Keep the real layout's sizes and gaps; show as many placeholders as the expected content (e.g. 3 cards, 5 rows), not more.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
 **Covers:** Skeleton · static, pulse, shimmer. Source: `code/examples.tsx`.

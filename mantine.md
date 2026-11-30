@@ -6,6 +6,9 @@ Flybyte UI is the Flybyte theme on **Mantine 9** (previews built with `@mantine/
 - `code/flybyte.css`: Flybyte tokens for both colour schemes, Mantine alignment rules, Flybyte pattern classes.
 - `code/accent.ts`: `useFlybyteTheme(accent, customHex)` for runtime accent switching.
 - `code/examples.tsx`: the source of every preview and example screen. Copy from it.
+- `code/platform.ts`: `applyPlatform()`, `usePlatform()`, `useMobileLayout()`: sets `data-platform` (web, desktop, mobile) for the platform layer in `flybyte.css`.
+- `code/mobile.tsx`: mobile components (MobileLayout, MobileHeader, MobileTabBar, BottomSheet, ActionSheet, MobileList, useLongPress, PhoneFrame).
+- `code/appearance.tsx`: theme and accent switcher (AppearanceButton, AccountMenu with Appearance submenu, AppearanceSheet, AppearancePanel).
 - `code/datagrid.tsx`: the `DataGrid` component (Mantine `Table` + TanStack Table v8: numbering, pagination/infinite loading, sorting, pinning, resizing, value filters, column chooser, tree and detail rows, row actions, inline editing). Needs `@tanstack/react-table@^8`.
 
 ## Setup
@@ -142,7 +145,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | StatCard | Paper stat cards | Flybyte patterns |
 | AuthCard | Sign-in card | Flybyte patterns |
 | AccentOverview | Accent palette · numbered 1–20 | Theming |
-| Accents | Accent presets (live) | Theming |
+| Appearance | Theme and accent switcher: header popover, account submenu, mobile sheet | Theming |
 | DashboardScreen | Analytics dashboard | Example screens |
 | WikiScreen | Wiki page | Example screens |
 | TicketsScreen | Service desk | Example screens |
@@ -158,6 +161,12 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | DiffViewer | DiffViewer (unified and side by side) | Data display |
 | ChatScreen | Template: AI chat | Example screens |
 | SettingsScreen | Template: settings with sidebar | Example screens |
+| MobileHeader | Mobile top bar: back, title, actions, large title, search | Mobile |
+| MobileTabBar | Bottom navigation (3–5 sections) | Mobile |
+| BottomSheet | Bottom sheet (Drawer from the bottom) | Mobile |
+| ActionSheet | Action sheet (actions for an item) | Mobile |
+| MobileList | Mobile list: sections, rows, drill-down | Mobile |
+| MobileScreen | Template: Mission Control on a phone | Example screens |
 
 Utilities without visuals follow Mantine defaults: `Box`, `Space`, `Portal`, `FocusTrap`, `VisuallyHidden`, `RemoveScroll`, `Transition`, `Collapse`, `Affix`, `FloatingIndicator`, `FloatingWindow` (draggable panels; give them `shadow="lg"` and `fb-body`), `@mantine/nprogress` (accent bar on navigation), `@mantine/code-highlight` (use `fb-syn-*` colours), `@mantine/tiptap` (toolbar = `Toolbar` rules, content = `fb-reading`).
 

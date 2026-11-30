@@ -13,4 +13,8 @@ Star rating for reviews and feedback, 5 stars by default. Filled stars use Manti
 **Accessibility**
 - Give every rating an `aria-label` ("Your rating", "Rated 4.5 out of 5"); arrow keys change an interactive rating.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
+**On mobile:** Interactive ratings use `size="lg"`.
+
 **Covers:** Rating (stars). Source: `code/examples.tsx`.

@@ -1,0 +1,1022 @@
+{
+ "statuses": {
+  "yes": "use as is",
+  "adapt": "use with the change in the note",
+  "no": "don't use; use the alternatives"
+ },
+ "platforms": {
+  "web": "browser",
+  "desktop": "Electron app",
+  "mobile": "Capacitor app (iOS, Android)"
+ },
+ "components": {
+  "Brand": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Button": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "44px tall automatically. Put the one primary action full width at the bottom of a form or sheet.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ActionIcon": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Visual size can stay; the touch area grows to 44px automatically. Prefer a labelled button when space allows: there is no hover tooltip on touch.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "UtilityButtons": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "CopyButton must show visible feedback (\"Copied\"); FileButton opens the native file and camera picker.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ToggleButton": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SplitButton": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Keep the main action; the arrow opens an ActionSheet instead of a dropdown.",
+   "mobileAlternatives": [
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ToggleToolbar": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Long toolbars scroll horizontally; move rare actions into an ActionSheet. The Burger is not needed: navigation is the MobileTabBar.",
+   "mobileAlternatives": [
+    "MobileHeader",
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ActionBar": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Sits above the MobileTabBar and the home indicator (safe area); at most 3 actions, the rest in an ActionSheet.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "TextInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Font size is 16px on mobile so iOS does not zoom. Set `inputMode`, `autoComplete` and `enterKeyHint`.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "InputGroup": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Use NativeSelect for the currency or country addon; long groups stack vertically.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "InputSections": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Hide keyboard hints (`Kbd`): there is no keyboard shortcut on phones.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "NumberInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "No stepper controls; `inputMode=\"decimal\"` opens the number keypad. PinInput uses `type=\"number\"` and one-time-code autofill.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Select": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Up to ~10 options: NativeSelect (native picker). Long or searchable lists: a BottomSheet with a search field and a MobileList.",
+   "mobileAlternatives": [
+    "BottomSheet",
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SelectDropdown": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Dropdowns are hard to hit on phones: use NativeSelect or a BottomSheet list.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "CascaderTreeSelect": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Nested pop-overs do not fit a phone. Drill down level by level in a BottomSheet or a list page.",
+   "mobileAlternatives": [
+    "BottomSheet",
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Combobox": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Open the options in a BottomSheet with the search field at the top.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ComboboxMulti": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Show the options as a checkbox MobileList in a BottomSheet with a full-width \"Apply\".",
+   "mobileAlternatives": [
+    "BottomSheet",
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Checkbox": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "The whole row (label included) is the touch target; prefer CheckboxCard in lists.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Radio": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Prefer RadioCard: the full card is tappable.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Switch": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "SegmentedControl for up to 3 short options; Chips scroll horizontally.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Slider": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Larger thumb and track (`size=\"lg\"`); always show the value as text. AngleSlider is desktop only.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Rating": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Interactive ratings use `size=\"lg\"`.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ColorInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Offer swatches first; the full picker opens in a BottomSheet.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "FileInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Use FileButton / FileInput (native picker with camera). JsonInput is desktop only.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "NavLink": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "NavLinks become rows of a MobileList on their own page.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Sidebar": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "No sidebar on phones. Top-level sections go in the MobileTabBar; deeper navigation is a MobileList page with a back button.",
+   "mobileAlternatives": [
+    "MobileTabBar",
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DataGrid": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Wide grids do not fit. Show each record as a MobileList row (title, 1\u20132 key values, status); filters and sorting in a BottomSheet; tap opens the record.",
+   "mobileAlternatives": [
+    "MobileList",
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DataGridTree": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Show one level at a time as a MobileList; tapping a parent opens its children with a back button.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Tabs": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "At most 4 tabs, full width, or a horizontally scrolling tab list. No closeable tabs.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Breadcrumbs": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Replace with the back button in the MobileHeader, labelled with the parent page.",
+   "mobileAlternatives": [
+    "MobileHeader"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Pagination": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use infinite scrolling or a full-width \"Load more\" button at the end of the list.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Stepper": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Show \"Step 2 of 4\" with a Progress bar instead of all step labels.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Tree": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Drill down through a MobileList; TableOfContents opens in a BottomSheet; no Menubar.",
+   "mobileAlternatives": [
+    "MobileList",
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Alert": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Notification": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Toasts appear at the top below the safe area, one at a time, short text, with an action at most.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Progress": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Skeleton": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "EmptyState": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "LoadingOverlay": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Modal": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Short tasks: BottomSheet. Long forms: `fullScreen` with a MobileHeader (Close left, Save right).",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ConfirmDialog": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Keep the centred dialog with full-width stacked buttons; for a choice between several actions use an ActionSheet.",
+   "mobileAlternatives": [
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Drawer": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Side drawers become a BottomSheet (`position=\"bottom\"`).",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Menu": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use an ActionSheet: large rows, a Cancel button, destructive action in red.",
+   "mobileAlternatives": [
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Tooltip": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "There is no hover on touch. Show the text as a visible label, or put details in a BottomSheet opened by an info button.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Dialog": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Anchor at the bottom, full width, above the safe area.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Tour": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "At most 3 steps; each step must fit next to its target on a 360px screen.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Spotlight": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Open as a full-screen search page (`fullScreen`), the search field focused.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Badge": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Avatar": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Card": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Table": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Only for up to 3 short columns. Anything wider becomes a MobileList.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Timeline": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Accordion": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ThemeIcon": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Kbd is desktop only: there are no keyboard shortcuts on phones.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Image": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "OverflowList": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Scroller and Marquee scroll with the finger.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Typography": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Body text stays at least 15px; long lines wrap, never scroll sideways.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Code": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Code blocks scroll horizontally inside the block; the page itself never scrolls sideways.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Layout": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Use responsive props (`cols={{ base: 1, sm: 2 }}`) and 16px page padding.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ScrollArea": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Use native scrolling on phones; Splitter panels become tabs or separate pages.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AppShell": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use the mobile screen pattern: MobileHeader at the top, content, MobileTabBar at the bottom.",
+   "mobileAlternatives": [
+    "MobileScreen",
+    "MobileHeader",
+    "MobileTabBar"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DatePickerInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Set `dropdownType=\"modal\"` (or use the native date input) so the calendar is large enough.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Calendar": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Full width; one month at a time.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AreaChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Full width, at most 3 series, values shown on tap (no hover tooltips), labels instead of legends where possible.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "BarChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Horizontal bars read better on narrow screens; values shown on tap.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DonutChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Prefer BarsList or Sparkline in lists and cards.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "RadarChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Too dense for a phone. Show the same values as a BarChart or BarsList.",
+   "mobileAlternatives": [
+    "BarChart"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "FunnelChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Funnel and Gauge work full width; the Heatmap scrolls horizontally.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Treemap": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use a ranked BarsList (DonutChart card) instead.",
+   "mobileAlternatives": [
+    "DonutChart"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "CandlestickChart": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use an AreaChart with a time range control; Sankey and Bubble charts are desktop only.",
+   "mobileAlternatives": [
+    "AreaChart"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Dropzone": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "There is no drag and drop on phones. Use FileButton or FileInput, which open the file and camera picker.",
+   "mobileAlternatives": [
+    "UtilityButtons",
+    "FileInput"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Carousel": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Swipe works; keep the controls for accessibility.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SectionCard": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Setting rows stack: label and help on top, control below or at the right edge.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ListRow": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Rows are at least 56px tall; for navigation lists use MobileList.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Attention": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Kanban": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Show one MobileList per status (Tabs or a status filter); move a card with \"Move to\u2026\" in an ActionSheet.",
+   "mobileAlternatives": [
+    "MobileList",
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "StatCard": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Two per row.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AuthCard": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Full screen without the card frame; one column; the primary button full width.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AccentOverview": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Appearance": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet).",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DashboardScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "One column: stat cards two per row, charts full width, lists last.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "WikiScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Reading column full width; the page tree opens in a BottomSheet.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "TicketsScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Use the mobile screen pattern: a MobileList of tickets, tap opens the ticket, filters in a BottomSheet.",
+   "mobileAlternatives": [
+    "MobileScreen"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ApiClientScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "A developer tool for large screens; not offered on phones.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Chat": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ContextMenu": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Long-press (or a \"More\" button) opens an ActionSheet with the same actions.",
+   "mobileAlternatives": [
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Banner": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "StatusTime": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Tap a Timestamp to see the exact time (no hover).",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "MetadataList": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Use the stacked layout.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "TagsInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DateRange": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Presets as Chips first; the range calendar opens as a modal.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "LogStream": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Lines wrap; filters move into a BottomSheet.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "DiffViewer": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Unified view only; side by side is desktop only.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ChatScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "The conversation list is its own page; the chat opens full screen with a back button.",
+   "mobileAlternatives": [
+    "MobileHeader"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SettingsScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "The settings navigation is a MobileList page; each section opens full screen; the save bar sits above the keyboard.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "MobileHeader": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "Top bar of a mobile screen: back button, title, up to 2 actions.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use the page header of the AppShell and Breadcrumbs.",
+   "desktopAlternatives": [
+    "AppShell",
+    "Breadcrumbs"
+   ]
+  },
+  "MobileTabBar": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "Bottom navigation with 3\u20135 top-level sections.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use the Sidebar or the workspace rail.",
+   "desktopAlternatives": [
+    "Sidebar",
+    "AppShell"
+   ]
+  },
+  "BottomSheet": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "Panel that slides up from the bottom for short tasks, filters, details and pickers.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use a Drawer, a Modal or a Popover (see Menu).",
+   "desktopAlternatives": [
+    "Drawer",
+    "Modal",
+    "Menu"
+   ]
+  },
+  "ActionSheet": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "List of actions for an item, opened by a tap or long-press.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use a Menu or ContextMenu.",
+   "desktopAlternatives": [
+    "Menu",
+    "ContextMenu"
+   ]
+  },
+  "MobileList": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "Touch list: 56px+ rows, drill-down, grouped sections.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use ListRow, a DataGrid or NavLinks.",
+   "desktopAlternatives": [
+    "ListRow",
+    "DataGrid",
+    "NavLink"
+   ]
+  },
+  "MobileScreen": {
+   "web": "yes",
+   "desktop": "no",
+   "mobile": "yes",
+   "mobileNote": "Template: header, content, tab bar, with list \u2192 detail, filter sheet and action sheet.",
+   "mobileAlternatives": [],
+   "desktopNote": "On desktop use the AppShell layout.",
+   "desktopAlternatives": [
+    "AppShell",
+    "TicketsScreen"
+   ]
+  }
+ }
+}

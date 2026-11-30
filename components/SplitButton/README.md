@@ -4,4 +4,8 @@ Primary action plus a dropdown of related alternatives, joined into one control 
 - Menu items are alternatives of the same action, never unrelated actions. Destructive alternatives go last, after a divider, in danger colour.
 - Chevron button: `aria-label="More options"`. Place split buttons where the menu has room to open leftwards (usually the right end of a toolbar or footer).
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
+
+**On mobile:** Keep the main action; the arrow opens an ActionSheet instead of a dropdown. See **ActionSheet**.
+
 **Covers:** Split button. Source: `code/examples.tsx`.

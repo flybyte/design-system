@@ -4,4 +4,8 @@ Tabs under a page, panel or dialog header. Default variant: no indicator bar; ac
 - **Disabled:** `disabled` on `Tabs.Tab`: dimmed at 55% opacity, not focusable or clickable. Explain why in a `Tooltip` if it isn't obvious.
 - **Closeable:** for editor/document tabs (usually `outline`, class `fb-tabs-closeable`). The × is a `CloseButton component="span" size="xs"` in `rightSection` (a tab is already a button), shown on hover, focus and on the active tab. Delete/Backspace on a focused tab closes it; closing the active tab activates its right neighbour (or the left one at the end). An optional subtle `+` ActionIcon after the last tab opens a new one.
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
+
+**On mobile:** At most 4 tabs, full width, or a horizontally scrolling tab list. No closeable tabs.
+
 **Covers:** Tabs: icons, disabled, closeable. Source: `code/examples.tsx`.

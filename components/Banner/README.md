@@ -13,4 +13,6 @@ A notice about the whole page, account or system: maintenance, trial ending, an 
 **Accessibility**
 - Error banners use `role="alert"`, the rest `role="status"`; the dismiss button is labelled "Dismiss".
 
-**Covers:** Banner (page-wide notice). Source: `code/examples.tsx`.
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
+**Covers:** Banner (page-wide notice). Source: `code/extras.tsx`.

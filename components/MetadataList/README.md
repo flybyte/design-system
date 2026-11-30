@@ -10,4 +10,8 @@ Key/value details for a record: side panels, detail pages, drawers (`MetadataLis
 **Accessibility**
 - Semantic `<dl>`/`<dt>`/`<dd>`; copy buttons are labelled "Copy {label}".
 
-**Covers:** MetadataList (key/value details). Source: `code/examples.tsx`.
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
+
+**On mobile:** Use the stacked layout.
+
+**Covers:** MetadataList (key/value details). Source: `code/extras.tsx`.

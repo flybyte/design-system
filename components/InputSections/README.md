@@ -7,4 +7,8 @@ Things *inside* a single input via `leftSection` / `rightSection` (no extra bord
 - Units inside the field: add class `fb-sections-divided` to separate `$` / `.00` sections with a 1px divider.
 - A trailing `ActionIcon size="sm" variant="subtle"` for an inline action (send, copy).
 
+**Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
+
+**On mobile:** Hide keyboard hints (`Kbd`): there is no keyboard shortcut on phones.
+
 **Covers:** Input sections: icons, Kbd, loader, clear, units. Source: `code/examples.tsx`.
