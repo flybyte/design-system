@@ -26,8 +26,12 @@ test('menus: Escape always leaves an open menu, even after Tab (no keyboard trap
   const trigger = page.getByRole('button', { name: 'More options' }).first();
   await trigger.focus();
   await page.keyboard.press('Enter');
+  // wait until the menu has opened and taken focus, or Tab races the opening transition
+  const menu = page.getByRole('menu').first();
+  await expect(menu.getByRole('menuitem').first()).toBeFocused();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Escape');
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(trigger).toBeFocused();
 });
 
