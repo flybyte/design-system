@@ -108,7 +108,7 @@
   "name": "ComboboxMulti",
   "group": "Combobox",
   "height": 380,
-  "covers": "Combobox \u00b7 multiple selection",
+  "covers": "Combobox · multiple selection",
   "wide": false
  },
  {
@@ -136,7 +136,14 @@
   "name": "Slider",
   "group": "Inputs",
   "height": 290,
-  "covers": "Slider, RangeSlider, AngleSlider, Rating",
+  "covers": "Slider, RangeSlider, AngleSlider",
+  "wide": false
+ },
+ {
+  "name": "Rating",
+  "group": "Inputs",
+  "height": 300,
+  "covers": "Rating (stars)",
   "wide": false
  },
  {
@@ -164,21 +171,21 @@
   "name": "Sidebar",
   "group": "Navigation",
   "height": 730,
-  "covers": "Sidebar \u00b7 expanded and icons-only",
+  "covers": "Sidebar · expanded and icons-only",
   "wide": false
  },
  {
   "name": "DataGrid",
   "group": "Data",
   "height": 760,
-  "covers": "DataGrid \u00b7 numbering, pagination, rich cells, filters, columns, editing, detail rows",
+  "covers": "DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows",
   "wide": true
  },
  {
   "name": "DataGridTree",
   "group": "Data",
   "height": 600,
-  "covers": "DataGrid \u00b7 tree rows aligned to columns, infinite loading",
+  "covers": "DataGrid · tree rows aligned to columns, infinite loading",
   "wide": true
  },
  {
@@ -241,7 +248,7 @@
   "name": "Skeleton",
   "group": "Feedback",
   "height": 510,
-  "covers": "Skeleton \u00b7 static, pulse, shimmer",
+  "covers": "Skeleton · static, pulse, shimmer",
   "wide": false
  },
  {
@@ -535,7 +542,7 @@
   "name": "AccentOverview",
   "group": "Theming",
   "height": 190,
-  "covers": "Accent palette \u00b7 numbered 1\u201320",
+  "covers": "Accent palette · numbered 1–20",
   "wide": false
  },
  {

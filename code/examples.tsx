@@ -644,9 +644,21 @@ function SliderDemo() {
   return (
     <Col gap="lg">
       <div><L>Slider</L><Slider defaultValue={60} /></div>
-      <div><L>With marks (steps)</L><Slider defaultValue={50} step={50} marks={[{ value: 0, label: 'Relaxed' }, { value: 50, label: 'Standard' }, { value: 100, label: 'Tight' }]} mb="md" /></div>
+      <div><L>With marks (steps)</L><Slider defaultValue={50} step={50} marks={[{ value: 0, label: 'Relaxed' }, { value: 50, label: 'Standard' }, { value: 100, label: 'Tight' }]} mb="md" mx="lg" /></div>
       <div><L>RangeSlider</L><RangeSlider defaultValue={[20, 70]} /></div>
-      <Row gap="xl"><div><L>AngleSlider</L><AngleSlider aria-label="Angle" size={64} defaultValue={120} /></div><div><L>Rating</L><Rating defaultValue={4} /></div></Row>
+      <div><L>AngleSlider</L><AngleSlider aria-label="Angle" size={64} defaultValue={120} /></div>
+    </Col>
+  );
+}
+function RatingDemo() {
+  const [v, setV] = useState(4);
+  const words = ['Not rated', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  return (
+    <Col gap="lg">
+      <div><L>Interactive, with value label</L><Row gap="sm"><Rating value={v} onChange={setV} aria-label="Your rating" /><Text size="sm" c="dimmed">{words[v]}</Text></Row></div>
+      <div><L>Read-only, half stars, with count</L><Row gap="sm"><Rating value={4.5} fractions={2} readOnly aria-label="Rated 4.5 out of 5" /><Text size="sm" ff="monospace">4.5</Text><Text size="sm" c="dimmed">· 128 reviews</Text></Row></div>
+      <div><L>Sizes (sm · md · lg)</L><Row gap="lg"><Rating defaultValue={3} size="sm" aria-label="Small rating" /><Rating defaultValue={3} size="md" aria-label="Medium rating" /><Rating defaultValue={3} size="lg" aria-label="Large rating" /></Row></div>
+      <div><L>Compact, in table rows</L><Row gap={6}><Rating value={3} readOnly size="xs" aria-label="Rated 3 out of 5" /><Text size="xs" c="dimmed">3.0</Text></Row></div>
     </Col>
   );
 }
@@ -1538,7 +1550,7 @@ function ApiClientScreen() {
 export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
-  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
+  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, Rating: RatingDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
   NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, DataGrid: DataGridDemo, DataGridTree: DataGridTreeDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonDemo, EmptyState: EmptyStateDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,
