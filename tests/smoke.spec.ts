@@ -16,11 +16,14 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
-// Every page of the showcase exists, and every link in the navigation resolves.
+// Every page of the showcase exists, and every link in the navigation resolves (each section has its own sidebar).
 test('all navigation links resolve', async ({ page, request }) => {
-  await page.goto('/index.html');
-  const hrefs = await page.locator('aside.side a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-  expect(hrefs.length).toBeGreaterThan(CARDS.length);
+  const hrefs: string[] = [];
+  for (const url of ['/index.html', '/components.html', '/templates.html']) {
+    await page.goto(url);
+    hrefs.push(...await page.locator('aside.side a, header .sections a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href)));
+  }
+  expect(new Set(hrefs.filter((h) => h.includes('/components/'))).size).toBe(CARDS.length);
   for (const href of new Set(hrefs)) {
     const res = await request.get(href);
     expect(res.status(), href).toBe(200);

@@ -19,6 +19,8 @@ const PAGES: { name: string; url: string }[] = [
   { name: 'page-sidebar', url: '/components/Sidebar.html' },
   { name: 'foundations', url: '/foundations.html' },
   { name: 'page-chat-template', url: '/components/ChatScreen.html' },
+  { name: 'components-overview', url: '/components.html' },
+  { name: 'templates-overview', url: '/templates.html' },
 ];
 
 test.beforeEach(async ({ page }, info) => {

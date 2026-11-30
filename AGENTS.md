@@ -67,7 +67,7 @@ The platform layer in `flybyte.css` makes buttons and inputs 44px tall, gives ic
 
 ## Working on this repository
 
-- **Sources of truth (edit these):** `components/registry.json` (component list, groups, preview sizes, platforms), `tokens.json` (colours, type, spacing), `code/` (theme, CSS, components, demos), `components/*/README.md` (guides, except the generated block), the root `*.md` guides, `eslint/`, `showcase/`, `tests/`.
+- **Sources of truth (edit these):** `components/registry.json` (component list, groups, preview sizes, platforms; `templateGroups` decides what the showcase lists under Templates), `tokens.json` (colours, type, spacing), `code/` (theme, CSS, components, demos), `components/*/README.md` (guides, except the generated block), the root `*.md` guides, `eslint/`, `showcase/`, `tests/`.
 - **Generated (never edit by hand):** `platforms.json`, the `<!-- generated:platforms -->` block of every guide, the tables in `mobile.md`, `tokens.css`, and the token blocks in `code/flybyte.css`. Run `npm run generate` after changing the registry or `tokens.json`. CI fails when they are out of date.
 - **Build and check before you push:** `npm ci && npm run typecheck && npm run generate && npm run lint && npm run build && npm test` (set `PW_CHROMIUM_PATH` to a Chrome binary if Playwright's browsers aren't installed).
 - **A new component needs:**

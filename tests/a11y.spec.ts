@@ -25,7 +25,7 @@ for (const theme of ['light', 'dark'] as const) {
   });
 
   test.describe(`accessibility of the showcase (${theme})`, () => {
-    for (const url of ['/index.html', '/foundations.html', '/theming.html', '/patterns.html', '/mobile.html', '/mantine.html', '/tokens.html', '/agents.html', '/accessibility.html', '/components/Button.html', '/components/Menu.html', '/components/MobileScreen.html']) {
+    for (const url of ['/index.html', '/foundations.html', '/theming.html', '/patterns.html', '/mobile.html', '/mantine.html', '/tokens.html', '/agents.html', '/accessibility.html', '/components.html', '/templates.html', '/components/DashboardScreen.html', '/components/Button.html', '/components/Menu.html', '/components/MobileScreen.html']) {
       test(url, async ({ page }) => {
         await openSite(page, url, theme);
         await expectNoViolations(page, (b) => b.exclude('iframe'));

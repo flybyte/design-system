@@ -38,6 +38,25 @@ test.describe('showcase chrome', () => {
     expect(src).toMatch(/bundle\.js\?v=[0-9a-f]{10}$/);
   });
 
+  test('header sections: Docs, Components, Templates; the sidebar lists only the current section', async ({ page }) => {
+    const sections = page.getByRole('navigation', { name: 'Sections' });
+    await page.goto('/index.html');
+    await expect(sections.getByRole('link')).toHaveText(['Docs', 'Components', 'Templates']);
+    await expect(sections.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('aside.side').getByRole('link', { name: 'Foundations' })).toBeVisible();
+    await expect(page.locator('aside.side').getByRole('link', { name: 'Button', exact: true })).toHaveCount(0);
+
+    await sections.getByRole('link', { name: 'Components' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components');
+    await expect(page.locator('aside.side').getByRole('link', { name: 'Button', exact: true })).toBeVisible();
+    await expect(page.locator('aside.side').getByRole('link', { name: 'DashboardScreen' })).toHaveCount(0);
+
+    await page.goto('/components/DashboardScreen.html');
+    await expect(sections.getByRole('link', { name: 'Templates' })).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('aside.side').getByRole('link', { name: 'DashboardScreen' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('aside.side').getByRole('link', { name: 'MasterDetail' })).toBeVisible();
+  });
+
   test('start page shows the hero and the guide', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('.hero h1')).toHaveText('Flybyte UI');

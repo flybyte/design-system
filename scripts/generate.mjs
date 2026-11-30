@@ -10,7 +10,8 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CHECK = process.argv.includes('--check');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const { components } = JSON.parse(read('components/registry.json'));
+const registry = JSON.parse(read('components/registry.json'));
+const { components } = registry;
 const names = new Set(components.map((c) => c.name));
 
 // ---- validate the registry first: a broken registry must never be written out
@@ -26,6 +27,8 @@ for (const c of components) {
   if (!fs.existsSync(path.join(ROOT, 'components', c.name, 'README.md'))) errors.push(`${c.name}: components/${c.name}/README.md is missing`);
 }
 if (names.size !== components.length) errors.push('registry has duplicate names');
+const usedGroups = new Set(components.map((c) => c.group));
+for (const g of registry.templateGroups ?? []) if (!usedGroups.has(g)) errors.push(`templateGroups: no component is in group "${g}"`);
 if (errors.length) { console.error(`components/registry.json is invalid:\n- ${errors.join('\n- ')}`); process.exit(1); }
 
 const LABEL = { web: 'Web', desktop: 'Desktop app', mobile: 'Mobile app' };

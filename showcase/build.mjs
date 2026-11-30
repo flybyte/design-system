@@ -88,8 +88,12 @@ new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(
 // ---- Docs pages ----
 const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).digest('hex').slice(0, 10);
 // Component list: components/registry.json is the single source (see scripts/generate.mjs).
-const cards = JSON.parse(read('components/registry.json')).components.map((c) => ({ ...c, covers: c.summary, height: c.preview.height, wide: c.preview.wide }));
+const REGISTRY = JSON.parse(read('components/registry.json'));
+const TEMPLATE_GROUPS = new Set(REGISTRY.templateGroups ?? []);
+const cards = REGISTRY.components.map((c) => ({ ...c, covers: c.summary, height: c.preview.height, wide: c.preview.wide,
+  section: TEMPLATE_GROUPS.has(c.group) ? 'templates' : 'components' }));
 const groups = [...new Set(cards.map((c) => c.group))];
+const groupsOf = (section) => groups.filter((g) => cards.some((c) => c.group === g && c.section === section));
 const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 // Wireframe of the Mission Control app shell (themed with the site tokens).
 const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
@@ -129,11 +133,28 @@ const md = (s) => marked.parse(s)
   // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
   .replace(/<code>(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))<\/code>/g, '<code class="hex"><span class="sw-hex" style="background:$1" aria-hidden="true"></span>$1</code>');
 
-const nav = (active, pre) => `
-<a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-icon.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>
-<div class="nav-label">Guide</div>
-${DOCS.map(([k, t]) => `<a href="${pre}${k}.html"${active === k ? ' class="active"' : ''}>${t}</a>`).join('')}
-${groups.map((g) => `<div class="nav-label">${esc(g)}</div>${cards.filter((c) => c.group === g).map((c) => `<a href="${pre}components/${c.name}.html"${active === c.name ? ' class="active"' : ''}>${esc(c.name)}</a>`).join('')}`).join('')}`;
+// Top-level sections (header tabs). The sidebar lists the pages of the current section only.
+const SECTIONS = [
+  { key: 'docs', label: 'Docs', href: 'index.html', intro: '' },
+  { key: 'components', label: 'Components', href: 'components.html',
+    intro: 'Building blocks: one Mantine component or a small Flybyte composition, with its props, states, platforms and usage guide.' },
+  { key: 'templates', label: 'Templates', href: 'templates.html',
+    intro: 'Compositions of components: application patterns (how a feature behaves) and example screens (whole pages). Start a new screen from the closest one.' },
+];
+const sectionOf = (active) => (DOCS.some(([k]) => k === active) ? 'docs' : SECTIONS.some((x) => x.key === active) ? active : cards.find((c) => c.name === active)?.section ?? 'docs');
+const link = (href, label, isActive) => `<a href="${href}"${isActive ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
+const nav = (active, pre) => {
+  const section = sectionOf(active);
+  const brand = `<a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-icon.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>`;
+  if (section === 'docs') return `${brand}<nav aria-label="Docs">${DOCS.map(([k, t]) => link(`${pre}${k}.html`, t, active === k)).join('')}</nav>`;
+  const sec = SECTIONS.find((x) => x.key === section);
+  return `${brand}<nav aria-label="${sec.label}">${link(`${pre}${sec.href}`, 'Overview', active === section)}
+${groupsOf(section).map((g) => `<div class="nav-label">${esc(g)}</div>${cards.filter((c) => c.group === g).map((c) => link(`${pre}components/${c.name}.html`, esc(c.name), active === c.name)).join('')}`).join('')}</nav>`;
+};
+const sectionTabs = (active, pre) => {
+  const cur = sectionOf(active);
+  return `<nav class="sections" aria-label="Sections">${SECTIONS.map((x) => `<a href="${pre}${x.href}"${x.key === cur ? ' class="active" aria-current="true"' : ''}>${x.label}</a>`).join('')}</nav>`;
+};
 
 const accentPicker = () => {
   const sw = (a) => `<button type="button" class="accent-sw" data-accent="${a.key}" title="${a.n}. ${esc(a.label)}" aria-label="${a.n}. ${esc(a.label)}" aria-pressed="false"><span style="background:${a.swatch}"></span><small>${a.n}</small></button>`;
@@ -158,7 +179,7 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 </head><body>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">
-<header class="top"><span class="crumb">${esc(title)}</span><span class="spacer"></span>
+<header class="top">${sectionTabs(active, pre)}<span class="spacer"></span>
 ${accentPicker()}<a class="btn" href="${REPO_URL}">GitHub</a>${themeSwitch()}</header>
 <article class="content">${body}</article></main>
 <script>
@@ -204,6 +225,15 @@ const other = Object.entries(tokens).filter(([k]) => !['name', 'version', 'color
 write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>tokens.json</code> and <code>tokens.css</code>. Colours per scheme; use them as <code>var(--fb-*)</code>.</p>
 <h2>Colour</h2><div class="table-wrap"><table class="tokens"><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Usage</th></tr></thead><tbody>${rows}</tbody></table></div>${other}`));
 
+// Section overviews: components.html and templates.html
+const PLAT_SHORT = (c) => (c.platforms.desktop === 'no' ? 'Mobile only' : c.platforms.mobile === 'no' ? 'Not on mobile' : c.platforms.mobile === 'adapt' ? 'Adapts on mobile' : '');
+for (const sec of SECTIONS.filter((x) => x.key !== 'docs')) {
+  const list = cards.filter((c) => c.section === sec.key);
+  const body = `<h1>${sec.label}</h1><p class="covers">${esc(sec.intro)} ${list.length} in total.</p>
+${groupsOf(sec.key).map((g) => `<h2>${esc(g)}</h2><ul class="index-grid">${cards.filter((c) => c.group === g).map((c) => `<li><a class="index-card" href="components/${c.name}.html"><b>${esc(c.name)}</b><span>${esc(c.covers)}</span>${PLAT_SHORT(c) ? `<small>${PLAT_SHORT(c)}</small>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
+  write(`${sec.href}`, page(sec.label, sec.key, body));
+}
+
 // Component pages
 const PLAT = { web: 'Web', desktop: 'Desktop app', mobile: 'Mobile app' };
 const cardNames = new Set(cards.map((c) => c.name));
@@ -239,7 +269,7 @@ const SITE_URL = 'https://flybyte.github.io/design-system/';
 const index = cards.map((c) => {
   const guidePath = `components/${c.name}/README.md`;
   const guide = fs.existsSync(path.join(ROOT, guidePath)) ? read(guidePath) : '';
-  return { name: c.name, group: c.group, summary: c.covers, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
+  return { name: c.name, section: c.section, group: c.group, summary: c.covers, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
     guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${c.source}`,
     platforms: c.platforms, mobileAlternatives: c.mobileAlternatives, mobileNote: c.mobileNote, desktopAlternatives: c.desktopAlternatives, desktopNote: c.desktopNote,
     hasDoDont: /\*\*Do\*\*|\*\*Don't\*\*/.test(guide), hasAccessibility: /\*\*Accessibility\*\*/.test(guide), guideText: guide };
@@ -249,10 +279,10 @@ write('components.json', JSON.stringify({ name: 'Flybyte UI', version: JSON.pars
 write('llms.txt', [
   '# Flybyte UI', '', '> Design system for Flybyte products: Mantine 9 theme, tokens, guidelines, live previews. Start with AGENTS.md.', '',
   '## Guides', ...DOCS.filter(([, , src]) => src).map(([k, t, src]) => `- [${t}](${SITE_URL}${k}.html): ${src}`), `- [Tokens](${SITE_URL}tokens.html)`, `- [Component index (JSON)](${SITE_URL}components.json): every component with platforms (web, desktop, mobile) and mobile alternatives`, `- [Platforms (JSON)](${SITE_URL}platforms.json)`, '',
-  '## Components', ...groups.map((g) => `### ${g}\n` + cards.filter((c) => c.group === g).map((c) => `- [${c.name}](${SITE_URL}components/${c.name}.html): ${c.covers}${c.platforms.mobile === 'no' ? ` (not on mobile: use ${c.mobileAlternatives.join(', ') || 'none'})` : ''}${c.platforms.desktop === 'no' ? ' (mobile only)' : ''}`).join('\n')),
+  ...['components', 'templates'].flatMap((sec) => [`## ${sec === 'components' ? 'Components' : 'Templates (compositions of components)'}`, ...groupsOf(sec).map((g) => `### ${g}\n` + cards.filter((c) => c.group === g).map((c) => `- [${c.name}](${SITE_URL}components/${c.name}.html): ${c.covers}${c.platforms.mobile === 'no' ? ` (not on mobile: use ${c.mobileAlternatives.join(', ') || 'none'})` : ''}${c.platforms.desktop === 'no' ? ' (mobile only)' : ''}`).join('\n')), '']),
 ].join('\n') + '\n');
 
 write('platforms.json', read('platforms.json'));
 write('site.css', read('showcase/site.css'));  // SITE_V is computed from the source before pages are written
 write('.nojekyll', '');
-console.log(`Built ${DOCS.length} guide pages and ${cards.length} component pages into dist/`);
+console.log(`Built ${DOCS.length} guide pages, 2 section overviews and ${cards.length} component and template pages into dist/`);

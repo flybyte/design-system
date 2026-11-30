@@ -1,5 +1,6 @@
 {
-  "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`.",
+  "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`. `templateGroups` puts those groups under Templates on the showcase (composites: screens and application patterns); every other group is under Components.",
+  "templateGroups": ["Application patterns", "Example screens"],
   "components": [
     {
       "name": "Brand",
