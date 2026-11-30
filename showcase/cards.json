@@ -1,5 +1,12 @@
 [
  {
+  "name": "Brand",
+  "group": "Brand",
+  "height": 470,
+  "covers": "Logo mark, app icon, lockup, mascot",
+  "wide": false
+ },
+ {
   "name": "Button",
   "group": "Buttons",
   "height": 330,
@@ -108,7 +115,7 @@
   "name": "ComboboxMulti",
   "group": "Combobox",
   "height": 380,
-  "covers": "Combobox · multiple selection",
+  "covers": "Combobox \u00b7 multiple selection",
   "wide": false
  },
  {
@@ -171,21 +178,21 @@
   "name": "Sidebar",
   "group": "Navigation",
   "height": 730,
-  "covers": "Sidebar · expanded and icons-only",
+  "covers": "Sidebar \u00b7 expanded and icons-only",
   "wide": false
  },
  {
   "name": "DataGrid",
   "group": "Data",
   "height": 760,
-  "covers": "DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows",
+  "covers": "DataGrid \u00b7 numbering, pagination, rich cells, filters, columns, editing, detail rows",
   "wide": true
  },
  {
   "name": "DataGridTree",
   "group": "Data",
   "height": 600,
-  "covers": "DataGrid · tree rows aligned to columns, infinite loading",
+  "covers": "DataGrid \u00b7 tree rows aligned to columns, infinite loading",
   "wide": true
  },
  {
@@ -248,7 +255,7 @@
   "name": "Skeleton",
   "group": "Feedback",
   "height": 510,
-  "covers": "Skeleton · static, pulse, shimmer",
+  "covers": "Skeleton \u00b7 static, pulse, shimmer",
   "wide": false
  },
  {
@@ -542,7 +549,7 @@
   "name": "AccentOverview",
   "group": "Theming",
   "height": 190,
-  "covers": "Accent palette · numbered 1–20",
+  "covers": "Accent palette \u00b7 numbered 1\u201320",
   "wide": false
  },
  {

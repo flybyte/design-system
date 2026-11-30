@@ -46,6 +46,33 @@ const MASCOT_URL: string = (typeof window !== 'undefined' && (window as any).FLY
 
 const S = { stroke: 1.6 };
 const I = (C: React.ComponentType<any>, size = 16) => <C size={size} stroke={1.6} />;
+/** The Flybyte infinity mark, inlined so it works on every host. `square` gives the app-icon box (size × size); otherwise `size` is the height. Pass `label=""` when a text name sits next to it. */
+const LOGO_INNER = `<defs>
+    <mask id="infinity-mask">
+      <rect width="512" height="300" fill="#000000" />
+      <path d="M 206 100 L 306 200 A 70.7107 70.7107 0 1 0 306 100 L 206 200 A 70.7107 70.7107 0 1 1 206 100 Z" fill="none" stroke="#FFFFFF" stroke-width="48" />
+    </mask>
+  </defs>
+  <g mask="url(#infinity-mask)">
+    <rect x="0" y="0" width="157" height="300" fill="#2B6CF6" />
+    <polygon points="156,150 6,300 156,300" fill="#2155C9" />
+    <rect x="156" y="0" width="100" height="150" fill="#5B21B6" />
+    <rect x="156" y="150" width="100" height="150" fill="#F85A56" />
+    <rect x="256" y="0" width="100" height="150" fill="#F59E0B" />
+    <rect x="256" y="150" width="100" height="150" fill="#2155C9" />
+    <rect x="356" y="0" width="156" height="300" fill="#7C3AED" />
+    <polygon points="356,150 356,0 506,0" fill="#EA7A0C" />
+    <polygon points="256,116.06 289.94,150 256,183.94 222.06,150" fill="#7C3AED" />
+  </g>`;
+let logoSeq = 0;
+export function FlybyteMark({ size = 40, square = false, label = 'Flybyte' }: { size?: number; square?: boolean; label?: string }) {
+  const id = React.useMemo(() => `fb-mark-${++logoSeq}`, []);
+  return (
+    <svg viewBox={square ? '58 -48 396 396' : '58 52 396 196'} width={square ? size : Math.round((size * 396) / 196)} height={size}
+      role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} focusable="false"
+      dangerouslySetInnerHTML={{ __html: LOGO_INNER.split('infinity-mask').join(id) }} />
+  );
+}
 const L = ({ children }: { children: React.ReactNode }) => (
   <Text className="fb-demo-label" size="xs" fw={500} c="var(--fb-dimmed)" mb={6}>{children}</Text>
 );
@@ -637,6 +664,16 @@ function SwitchChipDemo() {
       <SwitchGroup label="Channels" defaultValue={['email']}><Group mt={6}><Switch value="email" label="Email" /><Switch value="push" label="Push" /></Group></SwitchGroup>
       <div><L>Chip — filters</L><Chip.Group multiple defaultValue={['open']}><Group gap={6}><Chip value="open">Open</Chip><Chip value="mine">Assigned to me</Chip><Chip value="overdue">Overdue</Chip></Group></Chip.Group></div>
       <div><L>SegmentedControl — views & filters</L><Row><SegmentedControl data={['All', 'Unread', 'Archived']} /><SegmentedControl size="xs" data={['Code', 'Preview']} /><SegmentedControl data={[{ value: 'l', label: <Center>{I(IconSun, 14)}</Center> }, { value: 'd', label: <Center>{I(IconMoon, 14)}</Center> }]} defaultValue="d" size="xs" aria-label="Color scheme" /></Row></div>
+    </Col>
+  );
+}
+function BrandDemo() {
+  return (
+    <Col gap="lg">
+      <div><L>Logo mark on light and dark grounds</L><Row gap="md"><Center className="fb-brand-ground fb-brand-ground--light"><FlybyteMark size={44} /></Center><Center className="fb-brand-ground fb-brand-ground--dark"><FlybyteMark size={44} /></Center></Row></div>
+      <div><L>Lockup: mark + wordmark, product name optional</L><Row gap="xl"><Group gap={10} wrap="nowrap"><FlybyteMark size={26} label="" /><Text fw={700} fz={22} lh={1}>Flybyte</Text></Group><Group gap={10} wrap="nowrap"><FlybyteMark size={26} label="" /><Text fw={700} fz={22} lh={1}>Flybyte <Text span inherit c="dimmed" fw={500}>Wiki</Text></Text></Group></Row></div>
+      <div><L>App icon (square): 16 · 24 · 32 · 40 · 48 px</L><Group gap="lg" align="flex-end">{[16, 24, 32, 40, 48].map((s) => <Stack key={s} gap={4} align="center"><FlybyteMark square size={s} label={`App icon, ${s} pixels`} /><Text size="xs" ff="monospace" c="dimmed">{s}</Text></Stack>)}</Group></div>
+      <div><L>Mascot: personality moments, never the app icon</L><Group gap="lg" wrap="nowrap"><img src={MASCOT_URL} alt="" width={88} height={88} /><Stack gap={2}><Text fw={600}>Welcome to Flybyte Wiki</Text><Text size="sm" c="dimmed">Create your first page to get started.</Text><Button variant="filled" size="xs" mt={6} w="fit-content" leftSection={I(IconPlus, 14)}>New page</Button></Stack></Group></div>
     </Col>
   );
 }
@@ -1272,7 +1309,7 @@ function RailMini({ active = 1 }: { active?: number }) {
   return (
     <nav className="fb-rail" aria-label="Workspaces" style={{ flex: '0 0 70px' }}>
       <span className="fb-rail-indicator" style={{ top: 87 + active * 50 + 11 }} />
-      <img src={MASCOT_URL} alt="Flybyte home" width={40} height={40} />
+      <FlybyteMark square size={40} label="Flybyte home" />
       <hr className="fb-rail-sep" />
       {ws.map(([m, n], i) => <Tooltip key={m} label={['Marketing', 'Acme Corp', 'Finance'][i]} position="right"><Indicator disabled={!n} label={n} size={16} color="fbHint" offset={2}><a className="fb-tile" href="#" aria-current={i === active ? 'page' : undefined}>{m}</a></Indicator></Tooltip>)}
       <button className="fb-tile fb-tile--add" aria-label="Add workspace">{I(IconPlus)}</button>
@@ -1363,7 +1400,7 @@ function AuthCardDemo() {
   return (
     <Center bg="var(--fb-backdrop)" p="xl">
       <Paper w={360} p={32} shadow="lg" bg="var(--fb-body)">
-        <Group justify="space-between"><img src={MASCOT_URL} alt="Flybyte" width={46} height={46} /><SegmentedControl size="xs" data={[{ value: 'l', label: <Center>{I(IconSun, 13)}</Center> }, { value: 'd', label: <Center>{I(IconMoon, 13)}</Center> }]} defaultValue="d" aria-label="Color scheme" /></Group>
+        <Group justify="space-between"><FlybyteMark square size={46} /><SegmentedControl size="xs" data={[{ value: 'l', label: <Center>{I(IconSun, 13)}</Center> }, { value: 'd', label: <Center>{I(IconMoon, 13)}</Center> }]} defaultValue="d" aria-label="Color scheme" /></Group>
         <Title order={1} fz={26} mt="lg">Sign in</Title><Text c="dimmed" size="sm">Enter your credentials to continue.</Text>
         <Stack mt="lg"><TextInput label="Email" /><PasswordInput label="Password" /><Button variant="filled" size="sm" fullWidth mt="md" rightSection={I(IconArrowRight, 14)}>Sign in</Button></Stack>
       </Paper>
@@ -1550,7 +1587,7 @@ function ApiClientScreen() {
 export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
-  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, Rating: RatingDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
+  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, Rating: RatingDemo, Brand: BrandDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
   NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, DataGrid: DataGridDemo, DataGridTree: DataGridTreeDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonDemo, EmptyState: EmptyStateDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,

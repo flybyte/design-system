@@ -435,6 +435,10 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-setting-row { padding: 10px 0; border-bottom: 1px solid var(--fb-divider); }
 .fb-danger-zone { padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--fb-err) 45%, var(--fb-border)); border-radius: 6px; }
 .fb-savebar { padding: 10px 24px; border-top: 1px solid var(--fb-border); background: var(--fb-band); flex: none; }
+/* Brand page: fixed grounds to show the logo on both schemes */
+.fb-brand-ground { width: 120px; height: 72px; border-radius: var(--mantine-radius-md); border: 1px solid var(--fb-border); }
+.fb-brand-ground--light { background: #f7f8fa; }
+.fb-brand-ground--dark { background: #1c2027; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
 .mantine-Modal-header, .mantine-Drawer-header { background: var(--fb-body); }

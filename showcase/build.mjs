@@ -92,7 +92,7 @@ const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations',
 const md = (s) => marked.parse(s).replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`);
 
 const nav = (active, pre) => `
-<a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-mascot.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>
+<a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-icon.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>
 <div class="nav-label">Guide</div>
 ${DOCS.map(([k, t]) => `<a href="${pre}${k}.html"${active === k ? ' class="active"' : ''}>${t}</a>`).join('')}
 ${groups.map((g) => `<div class="nav-label">${esc(g)}</div>${cards.filter((c) => c.group === g).map((c) => `<a href="${pre}components/${c.name}.html"${active === c.name ? ' class="active"' : ''}>${esc(c.name)}</a>`).join('')}`).join('')}`;
@@ -116,7 +116,7 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Flybyte UI</title>
 <script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="icon" href="${pre}assets/flybyte-mascot.svg"><link rel="stylesheet" href="${pre}assets/fonts.css?v=${V.css}"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
+<link rel="icon" href="${pre}assets/flybyte-icon.svg"><link rel="stylesheet" href="${pre}assets/fonts.css?v=${V.css}"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
 </head><body>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">

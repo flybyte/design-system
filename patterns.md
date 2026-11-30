@@ -16,7 +16,7 @@ Layouts every Flybyte app reuses. The **Example screens** components show them a
 └──────┴────────────┴──────────────────────────────────────────────┘
 ```
 
-- **Workspace rail** (`fb-rail`, `fb-sidebar`): mascot (home), divider, one 40px tile per workspace/project/organisation (two-letter monogram, tooltip with the full name, `fbHint` count when something waits on the user), dashed add tile. Current tile: `fb-tile-active` + 3px accent bar.
+- **Workspace rail** (`fb-rail`, `fb-sidebar`): logo mark (home), divider, one 40px tile per workspace/project/organisation (two-letter monogram, tooltip with the full name, `fbHint` count when something waits on the user), dashed add tile. Current tile: `fb-tile-active` + 3px accent bar.
 - **Sub-navigation** (`fb-subnav`): overline naming the area, `NavLink`s with icons and counts. Optional; apps with one level of navigation skip it.
 - **Page header**: `Title order={1}` + one-line dimmed subtitle; right side: page actions (one filled at most), theme toggle (`SegmentedControl` sun/moon), account `Menu` on a round `ActionIcon`.
 - Mantine: `AppShell` with `navbar={{ width: 286, breakpoint: 'sm' }}` holding rail + sub-nav; `Burger` on narrow screens.

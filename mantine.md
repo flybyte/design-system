@@ -63,6 +63,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 
 | Card | Mantine components covered | Group |
 |---|---|---|
+| Brand | Logo mark, app icon, lockup, mascot | Brand |
 | Button | Button, Button.Group | Buttons |
 | ActionIcon | ActionIcon, ActionIcon.Group | Buttons |
 | UtilityButtons | CloseButton, CopyButton, FileButton, UnstyledButton | Buttons |
@@ -82,7 +83,8 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 | Checkbox | Checkbox (incl. indeterminate / tri-state), Checkbox.Group, CheckboxCard | Inputs |
 | Radio | Radio, Radio.Group, RadioCard | Inputs |
 | Switch | Switch, SwitchGroup, Chip, SegmentedControl | Inputs |
-| Slider | Slider, RangeSlider, AngleSlider, Rating | Inputs |
+| Slider | Slider, RangeSlider, AngleSlider | Inputs |
+| Rating | Rating (stars) | Inputs |
 | ColorInput | ColorInput, ColorPicker, ColorSwatch, HueSlider, AlphaSlider | Inputs |
 | FileInput | Fieldset, FileInput, JsonInput | Inputs |
 | NavLink | NavLink | Navigation |

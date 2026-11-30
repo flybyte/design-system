@@ -117,8 +117,9 @@ Flybyte UI is the interface language for every Flybyte product. It is **Mantine 
 
 ## Brand marks
 
-- **Logo** (`assets/Logos/flybyte-logo.svg`), the infinity mark: marketing pages, about dialogs, documentation headers, the company portal sign-in. Minimum 24px tall, clear space ≥ ¼ of its height.
-- **Mascot** (`assets/Logos/flybyte-mascot.svg`): the app icon. 40px at the top of the workspace rail (links home), 46–50px on sign-in cards. Never recolour or outline either mark, never put text on them.
+- **Logo mark** (`assets/Logos/flybyte-logo.svg`, square app icon `flybyte-icon.svg`): the identity. App icon in the workspace rail (40px, links home), sign-in cards (46px), favicons, page headers, documentation. Minimum 16px; clear space ≥ ¼ of its height.
+- **Mascot** (`assets/Logos/flybyte-mascot.svg`): personality, not identity. First-run and empty states, welcome and success moments, 404 and error pages, marketing. Never as an app icon, favicon or in navigation; never below 64px.
+- Never recolour, outline, rotate or put text on either. See the Brand page for the full rules.
 
 ## Accessibility
 
