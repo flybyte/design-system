@@ -4,11 +4,12 @@ import path from 'node:path';
 
 export type Status = 'yes' | 'adapt' | 'no';
 export type Card = {
-  name: string; group: string; height: number; covers: string; wide: boolean;
+  name: string; group: string; summary: string; source: string; preview: { height: number; wide: boolean };
   platforms: { web: Status; desktop: Status; mobile: Status };
   mobileAlternatives: string[]; desktopAlternatives: string[]; mobileNote: string; desktopNote: string;
 };
-export const CARDS: Card[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'showcase/cards.json'), 'utf8'));
+/** components/registry.json — the single source for the component list. */
+export const CARDS: Card[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'components/registry.json'), 'utf8')).components;
 
 /** Collects uncaught errors and console errors (ignoring network noise such as a missing favicon). */
 export function trackErrors(page: Page) {

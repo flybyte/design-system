@@ -73,9 +73,9 @@ export function MobileTabBar({ items, value, onChange, label = 'Main' }: { items
       {items.map((it) => {
         const active = it.value === value;
         return (
-          <UnstyledButton key={it.value} className="fb-tabbar-item" data-active={active || undefined} aria-current={active ? 'page' : undefined} aria-label={it.badge ? `${it.label}, ${it.badge} new` : undefined} onClick={() => onChange(it.value)}>
+          <UnstyledButton key={it.value} className="fb-tabbar-item" data-active={active || undefined} aria-current={active ? 'page' : undefined} onClick={() => onChange(it.value)}>
             <span className="fb-tabbar-icon">{I(it.icon, 22)}{!!it.badge && <span className="fb-tabbar-badge" aria-hidden="true">{it.badge}</span>}</span>
-            <span className="fb-tabbar-label">{it.label}</span>
+            <span className="fb-tabbar-label">{it.label}</span>{!!it.badge && <span className="sr-only">{`, ${it.badge} new`}</span>}
           </UnstyledButton>
         );
       })}

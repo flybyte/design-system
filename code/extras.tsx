@@ -225,7 +225,7 @@ function ContextMenuDemo() {
           ))}
         </Paper>
         <Menu opened={!!menu} position="bottom-start" offset={2} withinPortal={false} trapFocus returnFocus={false} closeOnEscape={false} closeOnClickOutside={false} closeOnItemClick={false}>
-          <Menu.Target><div style={{ position: 'absolute', left: menu?.x ?? 0, top: menu?.y ?? 0, width: 1, height: 1 }} /></Menu.Target>
+          <Menu.Target><div aria-hidden="true" style={{ position: 'absolute', left: menu?.x ?? 0, top: menu?.y ?? 0, width: 1, height: 1 }} /></Menu.Target>
           <Menu.Dropdown ref={dropdown} aria-label={`Actions for ${menu?.file ?? ''}`}>
             <Menu.Label>{menu?.file}</Menu.Label>
             <Menu.Item leftSection={I(IconExternalLink, 14)} rightSection={<Text size="xs" c="dimmed">Enter</Text>} onClick={() => act('Open')}>Open</Menu.Item>

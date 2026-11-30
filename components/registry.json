@@ -1,0 +1,2023 @@
+{
+  "$comment": "Single source for the component list: group, summary, preview size and platforms. Edit here, then run `npm run generate`.",
+  "components": [
+    {
+      "name": "Brand",
+      "group": "Brand",
+      "summary": "Logo mark, app icon, lockup, mascot",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 470,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Button",
+      "group": "Buttons",
+      "summary": "Button, Button.Group",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "44px tall automatically. Put the one primary action full width at the bottom of a form or sheet.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ActionIcon",
+      "group": "Buttons",
+      "summary": "ActionIcon, ActionIcon.Group",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 160,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Visual size can stay; the touch area grows to 44px automatically. Prefer a labelled button when space allows: there is no hover tooltip on touch.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "UtilityButtons",
+      "group": "Buttons",
+      "summary": "CloseButton, CopyButton, FileButton, UnstyledButton",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "CopyButton must show visible feedback (\"Copied\"); FileButton opens the native file and camera picker.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ToggleButton",
+      "group": "Buttons",
+      "summary": "Toggle button, toggle group",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "SplitButton",
+      "group": "Buttons",
+      "summary": "Split button",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 400,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Keep the main action; the arrow opens an ActionSheet instead of a dropdown.",
+      "mobileAlternatives": [
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ToggleToolbar",
+      "group": "Buttons",
+      "summary": "Toolbar, Burger",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 230,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Long toolbars scroll horizontally; move rare actions into an ActionSheet. The Burger is not needed: navigation is the MobileTabBar.",
+      "mobileAlternatives": [
+        "MobileHeader",
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ActionBar",
+      "group": "Buttons",
+      "summary": "ActionBar",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 170,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Sits above the MobileTabBar and the home indicator (safe area); at most 3 actions, the rest in an ActionSheet.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "TextInput",
+      "group": "Inputs",
+      "summary": "TextInput, Textarea, PasswordInput, Input",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Font size is 16px on mobile so iOS does not zoom. Set `inputMode`, `autoComplete` and `enterKeyHint`.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "InputGroup",
+      "group": "Inputs",
+      "summary": "Input groups: addons, currency, email, URL, phone",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 440,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Use NativeSelect for the currency or country addon; long groups stack vertically.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "InputSections",
+      "group": "Inputs",
+      "summary": "Input sections: icons, Kbd, loader, clear, units",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Hide keyboard hints (`Kbd`): there is no keyboard shortcut on phones.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "NumberInput",
+      "group": "Inputs",
+      "summary": "NumberInput, MaskInput, PhoneInput, PinInput",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 250,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "No stepper controls; `inputMode=\"decimal\"` opens the number keypad. PinInput uses `type=\"number\"` and one-time-code autofill.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Select",
+      "group": "Combobox",
+      "summary": "Select, MultiSelect, Autocomplete, TagsInput, NativeSelect",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Up to ~10 options: NativeSelect (native picker). Long or searchable lists: a BottomSheet with a search field and a MobileList.",
+      "mobileAlternatives": [
+        "BottomSheet",
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "SelectDropdown",
+      "group": "Combobox",
+      "summary": "Select (open)",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Dropdowns are hard to hit on phones: use NativeSelect or a BottomSheet list.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "CascaderTreeSelect",
+      "group": "Combobox",
+      "summary": "Cascader, TreeSelect, Mentions, PillsInput, Pill",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 250,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Nested pop-overs do not fit a phone. Drill down level by level in a BottomSheet or a list page.",
+      "mobileAlternatives": [
+        "BottomSheet",
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Combobox",
+      "group": "Combobox",
+      "summary": "Combobox",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Open the options in a BottomSheet with the search field at the top.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ComboboxMulti",
+      "group": "Combobox",
+      "summary": "Combobox · multiple selection",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 380,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Show the options as a checkbox MobileList in a BottomSheet with a full-width \"Apply\".",
+      "mobileAlternatives": [
+        "BottomSheet",
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Checkbox",
+      "group": "Inputs",
+      "summary": "Checkbox (incl. indeterminate / tri-state), Checkbox.Group, CheckboxCard",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 360,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "The whole row (label included) is the touch target; prefer CheckboxCard in lists.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Radio",
+      "group": "Inputs",
+      "summary": "Radio, Radio.Group, RadioCard",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Prefer RadioCard: the full card is tappable.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Switch",
+      "group": "Inputs",
+      "summary": "Switch, SwitchGroup, Chip, SegmentedControl",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "SegmentedControl for up to 3 short options; Chips scroll horizontally.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Slider",
+      "group": "Inputs",
+      "summary": "Slider, RangeSlider, AngleSlider",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 290,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Larger thumb and track (`size=\"lg\"`); always show the value as text. AngleSlider is desktop only.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Rating",
+      "group": "Inputs",
+      "summary": "Rating (stars)",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Interactive ratings use `size=\"lg\"`.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ColorInput",
+      "group": "Inputs",
+      "summary": "ColorInput, ColorPicker, ColorSwatch, HueSlider, AlphaSlider",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Offer swatches first; the full picker opens in a BottomSheet.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "FileInput",
+      "group": "Inputs",
+      "summary": "Fieldset, FileInput, JsonInput",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Use FileButton / FileInput (native picker with camera). JsonInput is desktop only.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "NavLink",
+      "group": "Navigation",
+      "summary": "NavLink",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "NavLinks become rows of a MobileList on their own page.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Sidebar",
+      "group": "Navigation",
+      "summary": "Sidebar · expanded and icons-only",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 730,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "No sidebar on phones. Top-level sections go in the MobileTabBar; deeper navigation is a MobileList page with a back button.",
+      "mobileAlternatives": [
+        "MobileTabBar",
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DataGrid",
+      "group": "Data",
+      "summary": "DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 760,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Wide grids do not fit. Show each record as a MobileList row (title, 1–2 key values, status); filters and sorting in a BottomSheet; tap opens the record.",
+      "mobileAlternatives": [
+        "MobileList",
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DataGridTree",
+      "group": "Data",
+      "summary": "DataGrid · tree rows aligned to columns, infinite loading",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 600,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Show one level at a time as a MobileList; tapping a parent opens its children with a back button.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Tabs: icons, disabled, closeable",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 340,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "At most 4 tabs, full width, or a horizontally scrolling tab list. No closeable tabs.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Breadcrumbs",
+      "group": "Navigation",
+      "summary": "Breadcrumbs",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Replace with the back button in the MobileHeader, labelled with the parent page.",
+      "mobileAlternatives": [
+        "MobileHeader"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Pagination",
+      "group": "Navigation",
+      "summary": "Pagination, Anchor",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use infinite scrolling or a full-width \"Load more\" button at the end of the list.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Stepper",
+      "group": "Navigation",
+      "summary": "Stepper",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 130,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Show \"Step 2 of 4\" with a Progress bar instead of all step labels.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Tree",
+      "group": "Navigation",
+      "summary": "Tree, TableOfContents, Menubar",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 230,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Drill down through a MobileList; TableOfContents opens in a BottomSheet; no Menubar.",
+      "mobileAlternatives": [
+        "MobileList",
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Alert",
+      "group": "Feedback",
+      "summary": "Alert",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 380,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Notification",
+      "group": "Feedback",
+      "summary": "Notification, Notifications (toasts)",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Toasts appear at the top below the safe area, one at a time, short text, with an action at most.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Progress",
+      "group": "Feedback",
+      "summary": "Progress, RingProgress, SemiCircleProgress, Loader, RollingNumber",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "summary": "Skeleton · static, pulse, shimmer",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 510,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "EmptyState",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 220,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "LoadingOverlay",
+      "group": "Feedback",
+      "summary": "LoadingOverlay",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 170,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Modal",
+      "group": "Overlays",
+      "summary": "Modal, modals manager",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 370,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Short tasks: BottomSheet. Long forms: `fullScreen` with a MobileHeader (Close left, Save right).",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ConfirmDialog",
+      "group": "Overlays",
+      "summary": "modals.openConfirmModal",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Keep the centred dialog with full-width stacked buttons; for a choice between several actions use an ActionSheet.",
+      "mobileAlternatives": [
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Drawer",
+      "group": "Overlays",
+      "summary": "Drawer",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 370,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Side drawers become a BottomSheet (`position=\"bottom\"`).",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Menu",
+      "group": "Overlays",
+      "summary": "Menu, Popover",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 270,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use an ActionSheet: large rows, a Cancel button, destructive action in red.",
+      "mobileAlternatives": [
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Tooltip",
+      "group": "Overlays",
+      "summary": "Tooltip, HoverCard",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 220,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "There is no hover on touch. Show the text as a visible label, or put details in a BottomSheet opened by an info button.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Dialog",
+      "group": "Overlays",
+      "summary": "Dialog, Overlay",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 190,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Anchor at the bottom, full width, above the safe area.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Tour",
+      "group": "Overlays",
+      "summary": "Tour",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "At most 3 steps; each step must fit next to its target on a 360px screen.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Spotlight",
+      "group": "Overlays",
+      "summary": "Spotlight (@mantine/spotlight)",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 370,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Open as a full-screen search page (`fullScreen`), the search field focused.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Badge",
+      "group": "Data display",
+      "summary": "Badge",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Avatar",
+      "group": "Data display",
+      "summary": "Avatar, Avatar.Group, Indicator",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 220,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Card",
+      "group": "Data display",
+      "summary": "Card, Paper",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Table",
+      "group": "Data display",
+      "summary": "Table",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Only for up to 3 short columns. Anything wider becomes a MobileList.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Timeline",
+      "group": "Data display",
+      "summary": "Timeline, List, DataList, NumberFormatter",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Accordion",
+      "group": "Data display",
+      "summary": "Accordion, Spoiler",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ThemeIcon",
+      "group": "Data display",
+      "summary": "ThemeIcon, Kbd, ColorSwatch",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Kbd is desktop only: there are no keyboard shortcuts on phones.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Image",
+      "group": "Data display",
+      "summary": "Image, BackgroundImage, AspectRatio",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 190,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "OverflowList",
+      "group": "Data display",
+      "summary": "OverflowList, Scroller, Marquee",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Scroller and Marquee scroll with the finger.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Typography",
+      "group": "Typography",
+      "summary": "Title, Text, Typography",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Body text stays at least 15px; long lines wrap, never scroll sideways.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Code",
+      "group": "Typography",
+      "summary": "Code, Highlight, Mark, Blockquote",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Code blocks scroll horizontally inside the block; the page itself never scrolls sideways.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Layout",
+      "group": "Layout",
+      "summary": "Stack, Group, Flex, Grid, SimpleGrid, Container, Center, Divider, Space",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Use responsive props (`cols={{ base: 1, sm: 2 }}`) and 16px page padding.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ScrollArea",
+      "group": "Layout",
+      "summary": "ScrollArea, Splitter",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Use native scrolling on phones; Splitter panels become tabs or separate pages.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "AppShell",
+      "group": "Layout",
+      "summary": "AppShell + Flybyte rail and sub-navigation",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 360,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use the mobile screen pattern: MobileHeader at the top, content, MobileTabBar at the bottom.",
+      "mobileAlternatives": [
+        "MobileScreen",
+        "MobileHeader",
+        "MobileTabBar"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DatePickerInput",
+      "group": "Dates",
+      "summary": "DatePickerInput, DateInput, DateTimePicker, TimeInput, TimePicker",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Set `dropdownType=\"modal\"` (or use the native date input) so the calendar is large enough.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Calendar",
+      "group": "Dates",
+      "summary": "DatePicker, MonthPicker, YearPicker, MiniCalendar, Calendar",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 360,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Full width; one month at a time.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "AreaChart",
+      "group": "Charts",
+      "summary": "AreaChart, LineChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Full width, at most 3 series, values shown on tap (no hover tooltips), labels instead of legends where possible.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "BarChart",
+      "group": "Charts",
+      "summary": "BarChart, CompositeChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Horizontal bars read better on narrow screens; values shown on tap.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DonutChart",
+      "group": "Charts",
+      "summary": "DonutChart, PieChart, Sparkline, BarsList",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Prefer BarsList or Sparkline in lists and cards.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "RadarChart",
+      "group": "Charts",
+      "summary": "RadarChart, ScatterChart, RadialBarChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Too dense for a phone. Show the same values as a BarChart or BarsList.",
+      "mobileAlternatives": [
+        "BarChart"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "FunnelChart",
+      "group": "Charts",
+      "summary": "FunnelChart, Heatmap, GaugeChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 280,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Funnel and Gauge work full width; the Heatmap scrolls horizontally.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Treemap",
+      "group": "Charts",
+      "summary": "Treemap, SunburstChart, WaffleChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use a ranked BarsList (DonutChart card) instead.",
+      "mobileAlternatives": [
+        "DonutChart"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "CandlestickChart",
+      "group": "Charts",
+      "summary": "CandlestickChart, BulletChart, SankeyChart, BubbleChart",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 340,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use an AreaChart with a time range control; Sankey and Bubble charts are desktop only.",
+      "mobileAlternatives": [
+        "AreaChart"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Dropzone",
+      "group": "Extensions",
+      "summary": "Dropzone",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "There is no drag and drop on phones. Use FileButton or FileInput, which open the file and camera picker.",
+      "mobileAlternatives": [
+        "UtilityButtons",
+        "FileInput"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Carousel",
+      "group": "Extensions",
+      "summary": "Carousel",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Swipe works; keep the controls for accessibility.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "SectionCard",
+      "group": "Flybyte patterns",
+      "summary": "Paper + band header + setting rows",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Setting rows stack: label and help on top, control below or at the right edge.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ListRow",
+      "group": "Flybyte patterns",
+      "summary": "Paper + rows + status tiles",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Rows are at least 56px tall; for navigation lists use MobileList.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Attention",
+      "group": "Flybyte patterns",
+      "summary": "Attention frame (hint)",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 170,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Kanban",
+      "group": "Flybyte patterns",
+      "summary": "Kanban columns and cards",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Show one MobileList per status (Tabs or a status filter); move a card with \"Move to…\" in an ActionSheet.",
+      "mobileAlternatives": [
+        "MobileList",
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "StatCard",
+      "group": "Flybyte patterns",
+      "summary": "Paper stat cards",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 130,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Two per row.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "AuthCard",
+      "group": "Flybyte patterns",
+      "summary": "Sign-in card",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 460,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Full screen without the card frame; one column; the primary button full width.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "AccentOverview",
+      "group": "Theming",
+      "summary": "Accent palette · numbered 1–20",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 190,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Appearance",
+      "group": "Theming",
+      "summary": "Theme and accent switcher: header popover, account submenu, mobile sheet",
+      "source": "code/appearance.tsx",
+      "preview": {
+        "height": 1010,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet).",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DashboardScreen",
+      "group": "Example screens",
+      "summary": "Analytics dashboard",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 780,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "One column: stat cards two per row, charts full width, lists last.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "WikiScreen",
+      "group": "Example screens",
+      "summary": "Wiki page",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 780,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Reading column full width; the page tree opens in a BottomSheet.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "TicketsScreen",
+      "group": "Example screens",
+      "summary": "Service desk",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 780,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Use the mobile screen pattern: a MobileList of tickets, tap opens the ticket, filters in a BottomSheet.",
+      "mobileAlternatives": [
+        "MobileScreen"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ApiClientScreen",
+      "group": "Example screens",
+      "summary": "API client",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 780,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "A developer tool for large screens; not offered on phones.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Chat",
+      "group": "AI & messaging",
+      "summary": "Chat: messages, reasoning, tool calls with approval, citations, composer",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 640,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ContextMenu",
+      "group": "Overlays",
+      "summary": "Context menu (right-click)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Long-press (or a \"More\" button) opens an ActionSheet with the same actions.",
+      "mobileAlternatives": [
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Banner",
+      "group": "Feedback",
+      "summary": "Banner (page-wide notice)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "StatusTime",
+      "group": "Data display",
+      "summary": "StatusDot, Timestamp, Timer",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Tap a Timestamp to see the exact time (no hover).",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "MetadataList",
+      "group": "Data display",
+      "summary": "MetadataList (key/value details)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 320,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Use the stacked layout.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "TagsInput",
+      "group": "Inputs",
+      "summary": "TagsInput (tokens)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DateRange",
+      "group": "Dates",
+      "summary": "Date range, date and time, time inputs",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 360,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Presets as Chips first; the range calendar opens as a modal.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "LogStream",
+      "group": "Data display",
+      "summary": "LogStream (live logs)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Lines wrap; filters move into a BottomSheet.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "DiffViewer",
+      "group": "Data display",
+      "summary": "DiffViewer (unified and side by side)",
+      "source": "code/extras.tsx",
+      "preview": {
+        "height": 380,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Unified view only; side by side is desktop only.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ChatScreen",
+      "group": "Example screens",
+      "summary": "Template: AI chat",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 760,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "The conversation list is its own page; the chat opens full screen with a back button.",
+      "mobileAlternatives": [
+        "MobileHeader"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "SettingsScreen",
+      "group": "Example screens",
+      "summary": "Template: settings with sidebar",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 760,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "The settings navigation is a MobileList page; each section opens full screen; the save bar sits above the keyboard.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "MobileHeader",
+      "group": "Mobile",
+      "summary": "Mobile top bar: back, title, actions, large title, search",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 300,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "Top bar of a mobile screen: back button, title, up to 2 actions.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use the page header of the AppShell and Breadcrumbs.",
+      "desktopAlternatives": [
+        "AppShell",
+        "Breadcrumbs"
+      ]
+    },
+    {
+      "name": "MobileTabBar",
+      "group": "Mobile",
+      "summary": "Bottom navigation (3–5 sections)",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 300,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "Bottom navigation with 3–5 top-level sections.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use the Sidebar or the workspace rail.",
+      "desktopAlternatives": [
+        "Sidebar",
+        "AppShell"
+      ]
+    },
+    {
+      "name": "BottomSheet",
+      "group": "Mobile",
+      "summary": "Bottom sheet (Drawer from the bottom)",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 660,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "Panel that slides up from the bottom for short tasks, filters, details and pickers.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use a Drawer, a Modal or a Popover (see Menu).",
+      "desktopAlternatives": [
+        "Drawer",
+        "Modal",
+        "Menu"
+      ]
+    },
+    {
+      "name": "ActionSheet",
+      "group": "Mobile",
+      "summary": "Action sheet (actions for an item)",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 660,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "List of actions for an item, opened by a tap or long-press.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use a Menu or ContextMenu.",
+      "desktopAlternatives": [
+        "Menu",
+        "ContextMenu"
+      ]
+    },
+    {
+      "name": "MobileList",
+      "group": "Mobile",
+      "summary": "Mobile list: sections, rows, drill-down",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 700,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "Touch list: 56px+ rows, drill-down, grouped sections.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use ListRow, a DataGrid or NavLinks.",
+      "desktopAlternatives": [
+        "ListRow",
+        "DataGrid",
+        "NavLink"
+      ]
+    },
+    {
+      "name": "MobileScreen",
+      "group": "Example screens",
+      "summary": "Template: Mission Control on a phone",
+      "source": "code/mobile.tsx",
+      "preview": {
+        "height": 800,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "no",
+        "mobile": "yes"
+      },
+      "mobileNote": "Template: header, content, tab bar, with list → detail, filter sheet and action sheet.",
+      "mobileAlternatives": [],
+      "desktopNote": "On desktop use the AppShell layout.",
+      "desktopAlternatives": [
+        "AppShell",
+        "TicketsScreen"
+      ]
+    }
+  ]
+}

@@ -5,11 +5,11 @@
 // (always-on inputs or double-click to edit), column resizing (drag the header edge, Arrow keys, double-click resets).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActionIcon, Badge, Button, Checkbox, CloseButton, Group, NumberInput, Pagination, Popover,
+  ActionIcon, Badge, Button, Checkbox, CloseButton, Group, Menu, NumberInput, Pagination, Popover,
   Select, Skeleton, Stack, Table, Text, TextInput, Tooltip, UnstyledButton,
 } from '@mantine/core';
 import {
-  IconArrowBarToLeft, IconArrowBarToRight, IconArrowsSort, IconChevronRight, IconColumns3, IconFilter,
+  IconArrowBarToLeft, IconArrowBarToRight, IconArrowsSort, IconChevronRight, IconColumns3, IconDots, IconFilter,
   IconFilterFilled, IconGripVertical, IconSearch, IconSortAscending, IconSortDescending,
 } from '@tabler/icons-react';
 import {
@@ -153,13 +153,12 @@ function FilterCell<T>({ column }: { column: Column<T, unknown> }) {
     if (f.type === 'number') { const n = s.replace(/[^\d.-]/g, ''); column.setFilterValue(n === '' ? undefined : { kind: 'number', op: 'eq', value: Number(n) }); }
   };
   return (
-    <Popover opened={open} onChange={setOpen} position="bottom-start" width={260} shadow="lg" trapFocus>
-      <Popover.Target>
-        <TextInput size="xs" className="fb-grid-filterinput" data-active={active || undefined} placeholder="Filter…" aria-label={`Filter ${label}`}
-          value={quick} readOnly={!quickEditable} onChange={(e) => onQuick(e.currentTarget.value)} onClick={() => { if (!quickEditable) setOpen(true); }}
-          rightSectionPointerEvents="all"
-          rightSection={<ActionIcon variant="subtle" size={20} aria-label={`Filter options for ${label}`} data-active={active || undefined} onClick={() => setOpen((o) => !o)}>{active ? <IconFilterFilled size={12} /> : <IconFilter size={12} />}</ActionIcon>} />
-      </Popover.Target>
+    <Popover opened={open} onChange={setOpen} position="bottom-end" width={260} shadow="lg" trapFocus>
+      {/* The popover belongs to the options button (a text field may not carry aria-expanded). */}
+      <TextInput size="xs" className="fb-grid-filterinput" data-active={active || undefined} placeholder="Filter…" aria-label={`Filter ${label}`}
+        value={quick} readOnly={!quickEditable} onChange={(e) => onQuick(e.currentTarget.value)} onClick={() => { if (!quickEditable) setOpen(true); }}
+        rightSectionPointerEvents="all"
+        rightSection={<Popover.Target><ActionIcon variant="subtle" size={24} aria-label={`Filter options for ${label}`} data-active={active || undefined} onClick={() => setOpen((o) => !o)}>{active ? <IconFilterFilled size={12} /> : <IconFilter size={12} />}</ActionIcon></Popover.Target>} />
       <Popover.Dropdown>
         <Stack gap="sm">
           {draft.kind !== 'select' && (
@@ -206,13 +205,27 @@ function ColumnsMenu<T>({ table }: { table: ReturnType<typeof useReactTable<T>> 
         {sorted.map((c) => {
           const locked = !!c.columnDef.meta?.locked;
           return (
-            <Group key={c.id} gap={6} wrap="nowrap" className="fb-grid-colrow" data-dragging={drag === c.id || undefined}
+            <Group key={c.id} gap={4} wrap="nowrap" className="fb-grid-colrow" data-dragging={drag === c.id || undefined}
               draggable={!locked} onDragStart={() => setDrag(c.id)} onDragEnd={() => setDrag(null)}
-              onDragOver={(e) => { e.preventDefault(); if (drag && drag !== c.id && !locked) move(drag, order.indexOf(c.id)); }}
-              tabIndex={locked ? -1 : 0} aria-label={locked ? undefined : `${c.columnDef.meta?.label}: Alt+Arrow keys to move`}
-              onKeyDown={(e) => { if (locked || !e.altKey) return; const i = order.indexOf(c.id); if (e.key === 'ArrowUp') { e.preventDefault(); move(c.id, Math.max(0, i - 1)); } if (e.key === 'ArrowDown') { e.preventDefault(); move(c.id, i + 1); } }}>
+              onDragOver={(e) => { e.preventDefault(); if (drag && drag !== c.id && !locked) move(drag, order.indexOf(c.id)); }}>
               <IconGripVertical size={14} className="fb-grid-grip" data-disabled={locked || undefined} aria-hidden />
               <Checkbox size="xs" label={c.columnDef.meta?.label} checked={c.getIsVisible()} disabled={locked} onChange={c.getToggleVisibilityHandler()} style={{ flex: 1 }} />
+              {/* Every drag has a click alternative (WCAG 2.5.7): order and width from the column's menu. */}
+              {!locked && (
+                <Menu position="right-start" withinPortal={false} width={170}>
+                  <Menu.Target><ActionIcon variant="subtle" size={24} aria-label={`${c.columnDef.meta?.label} column options`}><IconDots size={14} /></ActionIcon></Menu.Target>
+                  <Menu.Dropdown>
+                    <Menu.Item disabled={order.indexOf(c.id) <= 0} onClick={() => move(c.id, Math.max(0, order.indexOf(c.id) - 1))}>Move up</Menu.Item>
+                    <Menu.Item disabled={order.indexOf(c.id) >= order.length - 1} onClick={() => move(c.id, order.indexOf(c.id) + 1)}>Move down</Menu.Item>
+                    {c.getCanResize() && (<>
+                      <Menu.Divider />
+                      <Menu.Item onClick={() => table.setColumnSizing((x) => ({ ...x, [c.id]: c.getSize() + 40 }))}>Wider</Menu.Item>
+                      <Menu.Item onClick={() => table.setColumnSizing((x) => ({ ...x, [c.id]: Math.max(c.columnDef.minSize ?? 60, c.getSize() - 40) }))}>Narrower</Menu.Item>
+                      <Menu.Item onClick={() => c.resetSize()}>Reset width</Menu.Item>
+                    </>)}
+                  </Menu.Dropdown>
+                </Menu>
+              )}
             </Group>
           );
         })}

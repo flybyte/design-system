@@ -1,4 +1,5 @@
 {
+ "$comment": "Generated from components/registry.json by scripts/generate.mjs. Do not edit.",
  "statuses": {
   "yes": "use as is",
   "adapt": "use with the change in the note",
@@ -273,7 +274,7 @@
    "web": "yes",
    "desktop": "yes",
    "mobile": "no",
-   "mobileNote": "Wide grids do not fit. Show each record as a MobileList row (title, 1\u20132 key values, status); filters and sorting in a BottomSheet; tap opens the record.",
+   "mobileNote": "Wide grids do not fit. Show each record as a MobileList row (title, 1–2 key values, status); filters and sorting in a BottomSheet; tap opens the record.",
    "mobileAlternatives": [
     "MobileList",
     "BottomSheet"
@@ -751,7 +752,7 @@
    "web": "yes",
    "desktop": "yes",
    "mobile": "no",
-   "mobileNote": "Show one MobileList per status (Tabs or a status filter); move a card with \"Move to\u2026\" in an ActionSheet.",
+   "mobileNote": "Show one MobileList per status (Tabs or a status filter); move a card with \"Move to…\" in an ActionSheet.",
    "mobileAlternatives": [
     "MobileList",
     "ActionSheet"
@@ -960,7 +961,7 @@
    "web": "yes",
    "desktop": "no",
    "mobile": "yes",
-   "mobileNote": "Bottom navigation with 3\u20135 top-level sections.",
+   "mobileNote": "Bottom navigation with 3–5 top-level sections.",
    "mobileAlternatives": [],
    "desktopNote": "On desktop use the Sidebar or the workspace rail.",
    "desktopAlternatives": [
@@ -1010,7 +1011,7 @@
    "web": "yes",
    "desktop": "no",
    "mobile": "yes",
-   "mobileNote": "Template: header, content, tab bar, with list \u2192 detail, filter sheet and action sheet.",
+   "mobileNote": "Template: header, content, tab bar, with list → detail, filter sheet and action sheet.",
    "mobileAlternatives": [],
    "desktopNote": "On desktop use the AppShell layout.",
    "desktopAlternatives": [

@@ -16,22 +16,22 @@ Accents are numbered by hue: **1–9** are the presets (Red, Orange, Yellow, Gre
 
 | # | Preset | Key | Fill (both schemes) | Text on the fill | Accent as text, light | Accent as text, dark |
 |---|---|---|---|---|---|---|
-| **1** | Red | `fbRed` | `#e53935` | white 4.2:1 | shade 7 `#932422` 7.9:1 | shade 3 `#ed7472` 5.7:1 |
+| **1** | Red | `fbRed` | `#db3633` | white 4.6:1 | shade 7 `#8c2321` 8.3:1 | shade 3 `#e67270` 5.5:1 |
 | **2** | Orange | `fbOrange` | `#ff8a20` | ink 7.1:1 | shade 7 `#a35814` 5.0:1 | shade 3 `#ffad63` 8.9:1 |
 | **3** | Yellow | `fbYellow` | `#f5c518` | ink 10.2:1 | shade 8 `#715b0b` 6.2:1 | shade 3 `#f8d65d` 11.5:1 |
 | **4** | Green | `fbGreen` | `#2ec56b` | ink 7.4:1 | shade 7 `#1d7e44` 4.8:1 | shade 3 `#6dd697` 9.1:1 |
 | **5** | Cyan | `fbCyan` | `#19d3e6` | ink 9.1:1 | shade 8 `#0c6771` 6.2:1 | shade 3 `#5ee0ee` 10.4:1 |
-| **6** | Blue | `fbBlue` | `#3c7bff` | ink 4.3:1 | shade 7 `#264fa3` 7.2:1 | shade 3 `#76a3ff` 6.6:1 |
-| **7** | Violet | `fbViolet` | `#7c5cff` | white 4.3:1 | shade 7 `#4f3ba3` 7.9:1 | shade 3 `#a38dff` 6.1:1 |
+| **6** | Blue | `fbBlue` | `#4380ff` | ink 4.6:1 | shade 7 `#2b52a3` 7.0:1 | shade 3 `#7ba6ff` 6.8:1 |
+| **7** | Violet | `fbViolet` | `#7859f7` | white 4.6:1 | shade 7 `#4d399e` 8.3:1 | shade 3 `#a08bf9` 5.9:1 |
 | **8** | Pink | `fbPink` | `#d14bff` | ink 4.9:1 | shade 7 `#8630a3` 6.7:1 | shade 3 `#df81ff` 6.8:1 |
 | **9** | Gray | `fbGray` | `#a3aab4` | ink 7.1:1 | shade 7 `#5c636d` 5.7:1 | shade 3 `#bcc1c8` 9.0:1 |
-| **11** | Red deep | `fbRedDeep` | `#a52926` | white 7.1:1 | shade 7 `#6a1a18` 11.1:1 | shade 2 `#d69f9d` 7.2:1 |
-| **12** | Orange deep | `fbOrangeDeep` | `#b86317` | white 4.3:1 | shade 7 `#763f0f` 7.9:1 | shade 3 `#cd925d` 6.1:1 |
+| **11** | Red deep | `fbRedDeep` | `#9e2725` | white 7.6:1 | shade 7 `#651918` 11.6:1 | shade 2 `#d39e9d` 7.1:1 |
+| **12** | Orange deep | `fbOrangeDeep` | `#b26016` | white 4.6:1 | shade 7 `#723d0e` 8.3:1 | shade 3 `#c9905c` 5.9:1 |
 | **13** | Yellow deep | `fbYellowDeep` | `#b08e11` | ink 5.3:1 | shade 7 `#715b0b` 6.2:1 | shade 3 `#c8b058` 7.6:1 |
-| **14** | Green deep | `fbGreenDeep` | `#218e4d` | white 4.2:1 | shade 7 `#155b31` 7.7:1 | shade 3 `#64b082` 6.3:1 |
+| **14** | Green deep | `fbGreenDeep` | `#1f8649` | white 4.6:1 | shade 7 `#14562f` 8.2:1 | shade 3 `#62aa80` 5.9:1 |
 | **15** | Cyan deep | `fbCyanDeep` | `#1298a6` | ink 4.8:1 | shade 7 `#0c616a` 6.7:1 | shade 3 `#59b7c1` 7.0:1 |
-| **16** | Blue deep | `fbBlueDeep` | `#2b59b8` | white 6.5:1 | shade 7 `#1c3976` 10.4:1 | shade 3 `#6b8bcd` 4.8:1 |
-| **17** | Violet deep | `fbVioletDeep` | `#5942b8` | white 7.3:1 | shade 7 `#392a76` 11.2:1 | shade 3 `#8b7bcd` 4.5:1 |
+| **16** | Blue deep | `fbBlueDeep` | `#305cb8` | white 6.3:1 | shade 7 `#1f3b76` 10.2:1 | shade 3 `#6e8dcd` 4.9:1 |
+| **17** | Violet deep | `fbVioletDeep` | `#5640b2` | white 7.6:1 | shade 7 `#372972` 11.5:1 | shade 2 `#b3a9dc` 7.5:1 |
 | **18** | Pink deep | `fbPinkDeep` | `#9636b8` | white 6.0:1 | shade 7 `#602376` 9.9:1 | shade 3 `#b572cd` 4.9:1 |
 | **19** | Gray deep | `fbGrayDeep` | `#6f767f` | white 4.6:1 | shade 7 `#40454c` 9.1:1 | shade 3 `#8d939b` 5.3:1 |
 

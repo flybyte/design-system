@@ -10,6 +10,7 @@ The mobile screen pattern assembled: `MobileLayout` with a `MobileHeader` (large
 **Accessibility**
 - Each phone is a labelled group; the list, header and tab bar keep their landmarks and names.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** Template: header, content, tab bar, with list → detail, filter sheet and action sheet.
@@ -17,3 +18,4 @@ The mobile screen pattern assembled: `MobileLayout` with a `MobileHeader` (large
 **On desktop:** don't use. On desktop use the AppShell layout. Use instead: **AppShell**, **TicketsScreen**.
 
 **Covers:** Template: Mission Control on a phone. Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

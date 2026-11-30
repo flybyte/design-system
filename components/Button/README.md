@@ -6,8 +6,10 @@ Buttons trigger actions. `variant="default"` (the theme default) is the normal s
 - Labels are verbs in sentence case; a trailing `...` means it opens a dialog or menu. Icons via `leftSection` (Tabler 13–14px) or `rightSection` for "continue" arrows.
 - Place the filled button last (rightmost) in a group; Cancel/Close is always `default`.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **On mobile:** 44px tall automatically. Put the one primary action full width at the bottom of a form or sheet.
 
 **Covers:** Button, Button.Group. Source: `code/examples.tsx`.
+<!-- /generated:platforms -->

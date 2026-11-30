@@ -13,6 +13,8 @@ Free-form values as removable tokens: labels, recipients, keywords. Mantine `Tag
 **Accessibility**
 - The field has a label; each token's remove button is reachable; Backspace removes the last token.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** TagsInput (tokens). Source: `code/extras.tsx`.
+<!-- /generated:platforms -->

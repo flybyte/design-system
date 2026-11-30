@@ -47,7 +47,7 @@ for (const theme of ['light', 'dark'] as const) {
     for (const card of CARDS) {
       test(card.name, async ({ page }, info) => {
         test.skip(info.project.name !== 'visual-desktop', 'Component previews are compared at desktop size only.');
-        await page.setViewportSize({ width: card.wide ? 1320 : 1000, height: card.height + 40 });
+        await page.setViewportSize({ width: card.preview.wide ? 1320 : 1000, height: card.preview.height + 40 });
         await openPreview(page, card.name, theme);
         await page.waitForTimeout(300);
         const file = `component-${card.name}-${theme}.png`;

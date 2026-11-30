@@ -11,6 +11,7 @@ The workhorse of the mobile app: grouped sections of rows at least 56px tall wit
 **Accessibility**
 - Sections have headings; rows are list items; a row that opens a page is a button with its title as name.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** Touch list: 56px+ rows, drill-down, grouped sections.
@@ -18,3 +19,4 @@ The workhorse of the mobile app: grouped sections of rows at least 56px tall wit
 **On desktop:** don't use. On desktop use ListRow, a DataGrid or NavLinks. Use instead: **ListRow**, **DataGrid**, **NavLink**.
 
 **Covers:** Mobile list: sections, rows, drill-down. Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

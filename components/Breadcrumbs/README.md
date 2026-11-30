@@ -6,8 +6,10 @@ Where the current page sits in a hierarchy (wiki, file trees, catalogues, settin
 - More than ~5 levels: collapse the middle into a `…` button that opens a `Menu` with the hidden levels.
 - Sits above the page title (`gap={4}`); never in place of the title.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: no.
 
 **On mobile:** don't use. Replace with the back button in the MobileHeader, labelled with the parent page. Use instead: **MobileHeader**.
 
 **Covers:** Breadcrumbs. Source: `code/examples.tsx`.
+<!-- /generated:platforms -->

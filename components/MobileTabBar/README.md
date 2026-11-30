@@ -11,6 +11,7 @@ Bottom navigation of the mobile app: 3–5 top-level sections, icon **and** labe
 **Accessibility**
 - A `nav` landmark ("Main"); the active item has `aria-current="page"`; badge counts are read as ", 3 new".
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** Bottom navigation with 3–5 top-level sections.
@@ -18,3 +19,4 @@ Bottom navigation of the mobile app: 3–5 top-level sections, icon **and** labe
 **On desktop:** don't use. On desktop use the Sidebar or the workspace rail. Use instead: **Sidebar**, **AppShell**.
 
 **Covers:** Bottom navigation (3–5 sections). Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

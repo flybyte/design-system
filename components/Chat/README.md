@@ -19,8 +19,10 @@ The conversation surface for AI assistants and messaging (`ChatThread` in `code/
 - The message list is `role="log"` with `aria-live="polite"`; the composer textarea has a label; Send and Stop are labelled buttons.
 - Citation markers are links with an accessible name ("Source 1: …"), not bare numbers.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **On mobile:** Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends.
 
 **Covers:** Chat: messages, reasoning, tool calls with approval, citations, composer. Source: `code/extras.tsx`.
+<!-- /generated:platforms -->

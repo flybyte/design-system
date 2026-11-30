@@ -11,6 +11,7 @@ Panel that slides up from the bottom for short tasks: filters, pickers, details,
 **Accessibility**
 - It is a dialog named by its title, with a close button and focus kept inside while open; focus returns to the trigger.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** Panel that slides up from the bottom for short tasks, filters, details and pickers.
@@ -18,3 +19,4 @@ Panel that slides up from the bottom for short tasks: filters, pickers, details,
 **On desktop:** don't use. On desktop use a Drawer, a Modal or a Popover (see Menu). Use instead: **Drawer**, **Modal**, **Menu**.
 
 **Covers:** Bottom sheet (Drawer from the bottom). Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

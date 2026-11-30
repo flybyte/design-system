@@ -18,8 +18,10 @@ Wiring: `scheme` → `useMantineColorScheme().setColorScheme(scheme)`; `accent` 
 - Swatches are buttons with `aria-pressed` and names like "5. Cyan"; the theme control is a labelled `SegmentedControl` or `Menu.RadioGroup`.
 - The header button's name includes the current theme and accent ("Appearance: Automatic, accent 5 · Cyan").
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
 **On mobile:** Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet). See **BottomSheet**.
 
 **Covers:** Theme and accent switcher: header popover, account submenu, mobile sheet. Source: `code/appearance.tsx`.
+<!-- /generated:platforms -->

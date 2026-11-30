@@ -10,8 +10,10 @@ A table on steroids for working with many records: `DataGrid` (`code/datagrid.ts
 - **Row actions** (`rowActions`), pinned right: text buttons View (default) / Edit (filled) / Delete (`danger`) when there is room; otherwise icon buttons + a `…` menu.
 - **Editing:** `meta.edit.mode="always"` renders an input in every cell (Hours); `"dblclick"` shows the normal renderer with a dashed hover outline and turns into an input on double-click, Enter or F2 (Project name, Status, Budget). Enter or blur saves, Escape cancels.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: no.
 
 **On mobile:** don't use. Wide grids do not fit. Show each record as a MobileList row (title, 1–2 key values, status); filters and sorting in a BottomSheet; tap opens the record. Use instead: **MobileList**, **BottomSheet**.
 
 **Covers:** DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows. Source: `code/examples.tsx`.
+<!-- /generated:platforms -->

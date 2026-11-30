@@ -13,8 +13,10 @@ Small pieces for "what state is it in" and "when".
 **Accessibility**
 - Timestamps are focusable so keyboard users get the tooltip; the timer has `role="timer"` and a spoken label.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **On mobile:** Tap a Timestamp to see the exact time (no hover).
 
 **Covers:** StatusDot, Timestamp, Timer. Source: `code/extras.tsx`.
+<!-- /generated:platforms -->

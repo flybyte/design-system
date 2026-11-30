@@ -61,7 +61,7 @@ test('MobileTabBar: the tapped section becomes current', async ({ page }) => {
   await bar.getByRole('button', { name: 'Agents' }).click();
   await expect(bar.getByRole('button', { name: 'Agents' })).toHaveAttribute('aria-current', 'page');
   await expect(bar.getByRole('button', { name: /Inbox/ })).not.toHaveAttribute('aria-current', 'page');
-  await expect(bar.getByRole('button', { name: /Inbox/ })).toHaveAccessibleName('Inbox, 3 new');
+  await expect(bar.getByRole('button', { name: /Inbox/ })).toHaveAccessibleName(/^Inbox\s*, 3 new$/);
 });
 
 test('BottomSheet: footer actions, close button, info sheet with Escape', async ({ page }) => {
@@ -131,13 +131,13 @@ test('MobileScreen detail: Approve sits in the footer above the tab bar', async 
 // ---------------------------------------------------------------- appearance
 test('Appearance: header popover switches accent, darker variants and theme', async ({ page }) => {
   await openPreview(page, 'Appearance');
-  await page.getByRole('button', { name: /^Appearance:/ }).click();
+  await page.getByRole('button', { name: /^Appearance \d+:/ }).click();
   const pop = page.locator('.mantine-Popover-dropdown');
   await pop.getByRole('button', { name: '3. Yellow', exact: true }).click();
   await expect(pop.getByRole('button', { name: '3. Yellow', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: /^Appearance:.*accent 3 · Yellow/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Appearance 3:.*accent 3 · Yellow/ })).toBeVisible();
   await pop.getByRole('checkbox', { name: /Darker colours/ }).check();
-  await expect(page.getByRole('button', { name: /^Appearance:.*accent 13 · Yellow deep/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Appearance 13:.*accent 13 · Yellow deep/ })).toBeVisible();
   await pop.locator('label').filter({ hasText: /^Dark$/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

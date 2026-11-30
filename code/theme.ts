@@ -20,22 +20,22 @@ import {
 /** Accent presets, numbered by hue: 1-9 presets, 11-19 their deep variants (preset number + 10).
  *  Shade 4 = the fill in both schemes; as text the nearest shade with ≥4.5:1 on the page (usually 7 on light, 3 on dark). */
 export const FLYBYTE_ACCENTS = {
-  fbRed: ['#fcebeb', '#f8cecc', '#f3a6a4', '#ed7472', '#e53935', '#ca322f', '#ae2b28', '#932422', '#771e1c', '#5c1715'], // 1. Red
+  fbRed: ['#fbebeb', '#f6cdcc', '#efa5a3', '#e67270', '#db3633', '#c1302d', '#a62927', '#8c2321', '#721c1b', '#581614'], // 1. Red
   fbOrange: ['#fff3e9', '#ffe2c7', '#ffca9b', '#ffad63', '#ff8a20', '#e0791c', '#c26918', '#a35814', '#854811', '#66370d'], // 2. Orange
   fbYellow: ['#fef9e8', '#fcf0c5', '#fbe597', '#f8d65d', '#f5c518', '#d3a915', '#b08e11', '#8e720e', '#715b0b', '#534308'], // 3. Yellow
   fbGreen: ['#eaf9f0', '#cbf0da', '#a1e5bc', '#6dd697', '#2ec56b', '#28ad5e', '#239651', '#1d7e44', '#186638', '#124f2b'], // 4. Green
   fbCyan: ['#e8fbfc', '#c6f4f9', '#98ebf4', '#5ee0ee', '#19d3e6', '#16b8c8', '#129caa', '#0f818c', '#0c6771', '#094e55'], // 5. Cyan
-  fbBlue: ['#ecf2ff', '#cedeff', '#a7c4ff', '#76a3ff', '#3c7bff', '#356ce0', '#2e5dc2', '#264fa3', '#1f4085', '#183166'], // 6. Blue
-  fbViolet: ['#f2efff', '#ded6ff', '#c4b6ff', '#a38dff', '#7c5cff', '#6d51e0', '#5e46c2', '#4f3ba3', '#403085', '#322566'], // 7. Violet
+  fbBlue: ['#ecf2ff', '#d0dfff', '#aac6ff', '#7ba6ff', '#4380ff', '#3b71e0', '#3361c2', '#2b52a3', '#234385', '#1b3366'], // 6. Blue
+  fbViolet: ['#f2eefe', '#ddd6fd', '#c2b4fb', '#a08bf9', '#7859f7', '#6a4ed9', '#5b44bc', '#4d399e', '#3e2e80', '#302463'], // 7. Violet
   fbPink: ['#faedff', '#f3d2ff', '#eaaeff', '#df81ff', '#d14bff', '#b842e0', '#9f39c2', '#8630a3', '#6d2785', '#541e66'], // 8. Pink
   fbGray: ['#f4f5f7', '#e8eaed', '#d4d7db', '#bcc1c8', '#a3aab4', '#868e96', '#707780', '#5c636d', '#4b525c', '#343a40'], // 9. Gray
-  fbRedDeep: ['#f6eae9', '#e8cac9', '#d69f9d', '#c06967', '#a52926', '#912421', '#7d1f1d', '#6a1a18', '#561514', '#42100f'], // 11. Red deep
-  fbOrangeDeep: ['#f8efe8', '#edd8c5', '#dfb997', '#cd925d', '#b86317', '#a25714', '#8c4b11', '#763f0f', '#60330c', '#4a2809'], // 12. Orange deep
+  fbRedDeep: ['#f5e9e9', '#e7c9c8', '#d39e9d', '#bb6866', '#9e2725', '#8b2221', '#781e1c', '#651918', '#521413', '#3f100f'], // 11. Red deep
+  fbOrangeDeep: ['#f7efe8', '#ecd7c5', '#dcb796', '#c9905c', '#b26016', '#9d5413', '#874911', '#723d0e', '#5d320b', '#472609'], // 12. Orange deep
   fbYellowDeep: ['#f7f4e7', '#ebe3c4', '#dbcc94', '#c8b058', '#b08e11', '#9b7d0f', '#866c0d', '#715b0b', '#5c4a09', '#463907'], // 13. Yellow deep
-  fbGreenDeep: ['#e9f4ed', '#c8e3d2', '#9bccaf', '#64b082', '#218e4d', '#1d7d44', '#196c3b', '#155b31', '#114a28', '#0d391f'], // 14. Green deep
+  fbGreenDeep: ['#e9f3ed', '#c7e1d2', '#9ac9ad', '#62aa80', '#1f8649', '#1b7640', '#186637', '#14562f', '#104626', '#0c361d'], // 14. Green deep
   fbCyanDeep: ['#e7f5f6', '#c4e5e9', '#94d1d7', '#59b7c1', '#1298a6', '#108692', '#0e747e', '#0c616a', '#094f56', '#073d42'], // 15. Cyan deep
-  fbBlueDeep: ['#eaeef8', '#cad6ed', '#a0b4df', '#6b8bcd', '#2b59b8', '#264ea2', '#21448c', '#1c3976', '#162e60', '#11244a'], // 16. Blue deep
-  fbVioletDeep: ['#eeecf8', '#d6d0ed', '#b4aadf', '#8b7bcd', '#5942b8', '#4e3aa2', '#44328c', '#392a76', '#2e2260', '#241a4a'], // 17. Violet deep
+  fbBlueDeep: ['#eaeff8', '#cbd6ed', '#a2b6df', '#6e8dcd', '#305cb8', '#2a51a2', '#24468c', '#1f3b76', '#193060', '#13254a'], // 16. Blue deep
+  fbVioletDeep: ['#eeecf7', '#d5cfec', '#b3a9dc', '#8979c9', '#5640b2', '#4c389d', '#413187', '#372972', '#2d215d', '#221a47'], // 17. Violet deep
   fbPinkDeep: ['#f4ebf8', '#e5cded', '#d0a5df', '#b572cd', '#9636b8', '#8430a2', '#72298c', '#602376', '#4e1c60', '#3c164a'], // 18. Pink deep
   fbGrayDeep: ['#eceef0', '#d6d9dd', '#b3b8bf', '#8d939b', '#6f767f', '#5f656d', '#4f555c', '#40454c', '#33373d', '#24272c'], // 19. Gray deep
 } satisfies Record<string, MantineColorsTuple>;
@@ -78,7 +78,8 @@ export const DEFAULT_ACCENT: FlybyteAccent = 'fbGray';
 
 /** Neutrals. Mantine reads dark[0] text, dark[2] dimmed, dark[4] borders, dark[6] default, dark[7] body. */
 const dark: MantineColorsTuple = ['#eceef1', '#c9cdd3', '#a3aab4', '#6f767f', '#42464c', '#373b43', '#292c32', '#1c2027', '#13171c', '#0e1115'];
-const gray: MantineColorsTuple = ['#f7f8fa', '#f0f1f3', '#e8eaed', '#e1e3e5', '#d4d7db', '#adb5bd', '#868e96', '#5c636d', '#4b525c', '#1b1e26'];
+// gray[6] is Mantine's secondary-text grey (notification text, tour counter…): kept at ≥4.5:1 on every light surface.
+const gray: MantineColorsTuple = ['#f7f8fa', '#f0f1f3', '#e8eaed', '#e1e3e5', '#d4d7db', '#adb5bd', '#676e78', '#5c636d', '#4b525c', '#1b1e26'];
 
 export const UI_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 export const READING_FONT = "Inter, system-ui, sans-serif";
@@ -169,7 +170,8 @@ const schemeVars = {
   // Checkbox, Notification…) uses the exact Flybyte token, not a shade of the generated scale.
   ...Object.fromEntries((['Ok', 'Warn', 'Err', 'Info', 'Hint'] as const).flatMap((k) => {
     const token = `var(--fb-${k.toLowerCase()})`;
-    return [[`--mantine-color-fb${k}-filled`, token], [`--mantine-color-fb${k}-filled-hover`, `color-mix(in srgb, ${token} 88%, #000)`]];
+    // shade 6 is what Mantine uses for coloured text (e.g. Menu.Item color="fbErr"): the token is text-safe on every surface.
+    return [[`--mantine-color-fb${k}-filled`, token], [`--mantine-color-fb${k}-filled-hover`, `color-mix(in srgb, ${token} 88%, #000)`], [`--mantine-color-fb${k}-6`, token]];
   })),
 };
 
@@ -193,6 +195,12 @@ const accentText = (theme: MantineTheme, scheme: 'light' | 'dark') => {
 export const flybyteCssVariables: CSSVariablesResolver = (theme) => ({ variables: {}, light: { ...schemeVars, ...accentText(theme, 'light') }, dark: { ...schemeVars, ...accentText(theme, 'dark') } });
 
 /* ----------------------------------------------------------------- theme */
+
+const CALENDAR_ARIA_LABELS = {
+  previousMonth: 'Previous month', nextMonth: 'Next month', previousYear: 'Previous year', nextYear: 'Next year',
+  previousDecade: 'Previous decade', nextDecade: 'Next decade', // level controls keep their visible text ("December 2026") as name
+};
+const PAGINATION_LABELS: Record<string, string> = { first: 'First page', previous: 'Previous page', next: 'Next page', last: 'Last page' };
 
 export const flybyteTheme = createTheme({
   primaryColor: DEFAULT_ACCENT,
@@ -226,8 +234,27 @@ export const flybyteTheme = createTheme({
   focusRing: 'auto',
   variantColorResolver,
   components: {
+    // ---- Accessible names by default (WCAG 2.2 AA): built-in icon buttons, calendar controls and colour sliders.
+    CloseButton: { defaultProps: { 'aria-label': 'Close' } },
+    ColorPicker: { defaultProps: { saturationLabel: 'Saturation', hueLabel: 'Hue', alphaLabel: 'Alpha' } },
+    ColorInput: { defaultProps: { eyeDropperButtonProps: { 'aria-label': 'Pick a colour from the screen' } } },
+    HueSlider: { defaultProps: { 'aria-label': 'Hue' } },
+    AlphaSlider: { defaultProps: { 'aria-label': 'Alpha' } },
+    // The country button shows the ISO code; its name includes it so voice control can target the visible text.
+    PhoneInput: { defaultProps: { getCountryLabel: (c: { name: string; iso2: string; dialCode: string }) => `${c.iso2.toUpperCase()}, ${c.name} +${c.dialCode}` } },
+    // @mantine/dates components are configured by name, so apps without @mantine/dates don't need the package.
+    ...Object.fromEntries(['Calendar', 'DatePicker', 'DatePickerInput', 'DateInput', 'DateTimePicker', 'MonthPicker', 'MonthPickerInput', 'YearPicker', 'YearPickerInput']
+      .map((n) => [n, { defaultProps: { ariaLabels: CALENDAR_ARIA_LABELS } }])),
+    MiniCalendar: {
+      defaultProps: {
+        previousControlProps: { 'aria-label': 'Previous days' },
+        nextControlProps: { 'aria-label': 'Next days' },
+        // Mantine names days "2026-11-28", which differs from the visible "Nov 28": use the visible text as the name.
+        getDayProps: () => ({ 'aria-label': undefined }),
+      },
+    },
     ActionIcon: ActionIcon.extend({ defaultProps: { variant: 'default', size: 28 } }),
-    Alert: Alert.extend({ defaultProps: { variant: 'light', radius: 'sm', color: 'fbInfo' } }),
+    Alert: Alert.extend({ defaultProps: { variant: 'light', radius: 'sm', color: 'fbInfo', closeButtonLabel: 'Close' } }),
     Anchor: Anchor.extend({ defaultProps: { underline: 'always', c: 'var(--fb-text-2)' } }),
     Badge: Badge.extend({ defaultProps: { radius: 'xl', variant: 'light', color: 'gray', tt: 'none', fw: 600 } }),
     Button: Button.extend({ defaultProps: { variant: 'default', size: 'xs' } }),
@@ -249,12 +276,19 @@ export const flybyteTheme = createTheme({
     Input: Input.extend({ defaultProps: { size: 'sm' } }),
     Kbd: Kbd.extend({ defaultProps: { size: 'xs' } }),
     Loader: Loader.extend({ defaultProps: { size: 'sm', type: 'oval' } }),
-    Menu: Menu.extend({ defaultProps: { shadow: 'lg', radius: 'sm', width: 200, position: 'bottom-end' } }),
+    // No hidden focus placeholder inside role="menu" (only menu items may live there); keyboard opening focuses the first item.
+    Menu: Menu.extend({ defaultProps: { shadow: 'lg', radius: 'sm', width: 200, position: 'bottom-end', withInitialFocusPlaceholder: false } }),
     Modal: Modal.extend({ defaultProps: { radius: 'sm', shadow: 'lg', overlayProps: { color: 'var(--fb-overlay)', backgroundOpacity: 1, blur: 1.5 } } }),
     NavLink: NavLink.extend({ defaultProps: { variant: 'subtle' } }),
     Notification: Notification.extend({ defaultProps: { radius: 'sm', withBorder: true } }),
     NumberInput: NumberInput.extend({ defaultProps: { size: 'sm', hideControls: true } }),
-    Pagination: Pagination.extend({ defaultProps: { size: 'sm', radius: 'sm' } }),
+    Pagination: Pagination.extend({
+      defaultProps: {
+        size: 'sm', radius: 'sm',
+        getItemProps: (page: number) => ({ 'aria-label': `Page ${page}` }),
+        getControlProps: (control: string) => ({ 'aria-label': PAGINATION_LABELS[control] ?? control }),
+      },
+    }),
     Paper: Paper.extend({ defaultProps: { withBorder: true, radius: 'sm', shadow: 'none' } }),
     Popover: Popover.extend({ defaultProps: { shadow: 'lg', radius: 'sm' } }),
     Progress: Progress.extend({ defaultProps: { size: 6, radius: 'xl' } }),
@@ -268,7 +302,8 @@ export const flybyteTheme = createTheme({
     Stepper: Stepper.extend({ defaultProps: { size: 'sm', iconSize: 28 } }),
     Switch: Switch.extend({ defaultProps: { size: 'md' } }),
     Table: Table.extend({ defaultProps: { highlightOnHover: true, verticalSpacing: 'sm', horizontalSpacing: 'md' } }),
-    Tabs: Tabs.extend({ defaultProps: { variant: 'default' } }),
+    // Pills: the active tab's text follows the fill (white or ink), like filled buttons.
+    Tabs: Tabs.extend({ defaultProps: { variant: 'default' } }), // pills text colour: see flybyte.css
     Textarea: Textarea.extend({ defaultProps: { size: 'sm', minRows: 3 } }),
     TextInput: TextInput.extend({ defaultProps: { size: 'sm' } }),
     ThemeIcon: ThemeIcon.extend({ defaultProps: { variant: 'light', radius: 'sm', color: 'gray' } }),

@@ -11,6 +11,7 @@ Top bar of every mobile screen (`code/mobile.tsx`). Top-level screens use the **
 **Accessibility**
 - The title is the page's `h1`. Icon actions have `aria-label`s; the back button is named "Back to Inbox".
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** Top bar of a mobile screen: back button, title, up to 2 actions.
@@ -18,3 +19,4 @@ Top bar of every mobile screen (`code/mobile.tsx`). Top-level screens use the **
 **On desktop:** don't use. On desktop use the page header of the AppShell and Breadcrumbs. Use instead: **AppShell**, **Breadcrumbs**.
 
 **Covers:** Mobile top bar: back, title, actions, large title, search. Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

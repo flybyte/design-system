@@ -5,7 +5,7 @@
 //   AppearanceSheet    mobile: a Settings row that opens a BottomSheet
 // Wire them to your state: scheme → useMantineColorScheme().setColorScheme, accent → useFlybyteTheme(accent).
 import React, { useEffect, useState } from 'react';
-import { Avatar, Button, Checkbox, Group, Menu, Popover, SegmentedControl, Stack, Text, UnstyledButton } from '@mantine/core';
+import { Avatar, Button, Checkbox, Group, Menu, Popover, SegmentedControl, Stack, Text, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { IconDeviceDesktop, IconLogout, IconMoon, IconPalette, IconSettings, IconSun, IconUser } from '@tabler/icons-react';
 import { FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 import { BottomSheet, MobileListItem } from './mobile';
@@ -30,6 +30,14 @@ export function SchemeControl({ scheme, onSchemeChange, fullWidth }: Pick<Appear
     <SegmentedControl aria-label="Colour scheme" fullWidth={fullWidth} value={scheme} onChange={(v) => onSchemeChange(v as SchemeChoice)}
       data={[item('light', IconSun), item('dark', IconMoon), item('auto', IconDeviceDesktop)]} />
   );
+}
+
+/** Compact icon-only scheme switch (Light / Dark / Automatic) for places without an account menu, such as the sign-in page.
+ *  Each icon carries a hidden text label, so screen readers announce "Light", "Dark", "Automatic". */
+export function SchemeToggle({ scheme, onSchemeChange }: Pick<AppearanceProps, 'scheme' | 'onSchemeChange'>) {
+  const item = (value: SchemeChoice, Icon: any) => ({ value, label: <Group gap={0} justify="center" wrap="nowrap"><Icon size={14} stroke={1.75} aria-hidden /><VisuallyHidden>{SCHEME_LABEL[value]}</VisuallyHidden></Group> });
+  return <SegmentedControl size="xs" radius="xl" aria-label="Colour scheme" value={scheme} onChange={(v) => onSchemeChange(v as SchemeChoice)}
+    data={[item('light', IconSun), item('dark', IconMoon), item('auto', IconDeviceDesktop)]} />;
 }
 
 /** The nine accent presets by hue, plus "Darker colours" for the deep variants (11–19). */
@@ -71,7 +79,7 @@ export function AppearanceButton(p: AppearanceProps & { defaultOpened?: boolean;
   return (
     <Popover position="bottom-end" width={380} shadow="lg" defaultOpened={p.defaultOpened} withinPortal={p.withinPortal ?? true} trapFocus>
       <Popover.Target>
-        <Button leftSection={<span className="fb-appear-chip" style={{ background: fill(p.accent) }} />} aria-label={`Appearance: ${SCHEME_LABEL[p.scheme]}, accent ${accentName(p.accent)}`}>
+        <Button leftSection={<span className="fb-appear-chip" style={{ background: fill(p.accent) }} />} aria-label={`Appearance ${current(p.accent).number}: ${SCHEME_LABEL[p.scheme]} theme, accent ${accentName(p.accent)}`}>
           Appearance <Text span ff="monospace" size="xs" c="dimmed" ml={6}>{current(p.accent).number}</Text>
         </Button>
       </Popover.Target>
@@ -95,7 +103,7 @@ export function AccountMenu(p: AppearanceProps & { name: string; email: string; 
   return (
     <Menu opened={open} onChange={setOpen} width={240} position="bottom-end" trapFocus={!p.demoOpen} returnFocus>
       <Menu.Target>
-        <UnstyledButton aria-label={`Account: ${p.name}`} className="fb-appear-avatar"><Avatar size={30} radius="xl" color="initials" name={p.name}>{initials}</Avatar></UnstyledButton>
+        <UnstyledButton aria-label={`${initials}: ${p.name}, account`} className="fb-appear-avatar"><Avatar size={30} radius="xl" color="initials" name={p.name} aria-hidden>{initials}</Avatar></UnstyledButton>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label><Text size="sm" fw={600} c="var(--fb-text)">{p.name}</Text><Text size="xs" c="dimmed">{p.email}</Text></Menu.Label>

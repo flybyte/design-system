@@ -11,6 +11,8 @@ Badges label, count or flag things. Pick the variant by **meaning**, not by look
 
 Semantic colours: `fbOk` success/active · `fbInfo` in progress/informational · `fbWarn` pending/warning · `fbErr` failed/blocked · `gray` draft/neutral · `fbHint` attention. Status always carries a word, never colour alone. Default size `sm`/`md`; `lg`/`xl` only in hero areas.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Badge. Source: `code/examples.tsx`.
+<!-- /generated:platforms -->

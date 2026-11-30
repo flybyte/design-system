@@ -11,6 +11,7 @@ The actions of an item on a phone, opened by a "More" button or a **long-press**
 **Accessibility**
 - Each action is a button; long-press also triggers from the context-menu key (Shift+F10) and right-click.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: no · Mobile app: yes.
 
 **On mobile:** List of actions for an item, opened by a tap or long-press.
@@ -18,3 +19,4 @@ The actions of an item on a phone, opened by a "More" button or a **long-press**
 **On desktop:** don't use. On desktop use a Menu or ContextMenu. Use instead: **Menu**, **ContextMenu**.
 
 **Covers:** Action sheet (actions for an item). Source: `code/mobile.tsx`.
+<!-- /generated:platforms -->

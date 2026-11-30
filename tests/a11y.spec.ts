@@ -1,15 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
-import { CARDS, openPreview } from './helpers';
+import { expect, test, type Page } from '@playwright/test';
+import { CARDS, openPreview, openSite } from './helpers';
 
-// Automated accessibility scan (axe-core) of every preview in both schemes.
-// Fails on "critical" and "serious" issues. Rules listed in KNOWN are reported but don't fail yet.
-// Backlog found by the first scan (Nov 2026), being fixed component by component (see tests/A11Y-BACKLOG.md).
-// Remove a rule from this list once it no longer occurs; any rule not listed fails the build.
-const KNOWN: string[] = [
-  'button-name', 'color-contrast', 'label', 'aria-input-field-name', 'aria-allowed-attr', 'label-content-name-mismatch',
-  'aria-prohibited-attr', 'aria-required-children', 'aria-progressbar-name', 'scrollable-region-focusable', 'nested-interactive',
-];
+// Automated accessibility gate: axe-core against WCAG 2.0, 2.1 and 2.2, levels A and AA, every impact level.
+// There is no exception list: any violation fails the build. Every preview is scanned in light and dark,
+// and so are the showcase pages (without the preview frames, which are scanned on their own).
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
+
+async function expectNoViolations(page: Page, build: (b: AxeBuilder) => AxeBuilder) {
+  const result = await build(new AxeBuilder({ page }).withTags(WCAG)).analyze();
+  const summary = result.violations.map((v) => `${v.impact} ${v.id}: ${v.help}\n  ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join('\n  ')}`).join('\n');
+  expect(result.violations, summary).toEqual([]);
+}
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`accessibility (${theme})`, () => {
@@ -17,12 +19,16 @@ for (const theme of ['light', 'dark'] as const) {
       test(card.name, async ({ page }) => {
         await openPreview(page, card.name, theme);
         await page.waitForTimeout(200);
-        const result = await new AxeBuilder({ page }).include('#root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-        const blocking = result.violations.filter((v) => (v.impact === 'critical' || v.impact === 'serious') && !KNOWN.includes(v.id));
-        const summary = blocking.map((v) => `${v.impact} ${v.id}: ${v.help}\n  ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join('\n  ')}`).join('\n');
-        const known = result.violations.filter((v) => (v.impact === 'critical' || v.impact === 'serious') && KNOWN.includes(v.id));
-        if (known.length) test.info().annotations.push({ type: 'a11y-backlog', description: known.map((v) => `${v.id} (${v.nodes.length})`).join(', ') });
-        expect(blocking, summary).toEqual([]);
+        await expectNoViolations(page, (b) => b.include('#root'));
+      });
+    }
+  });
+
+  test.describe(`accessibility of the showcase (${theme})`, () => {
+    for (const url of ['/index.html', '/foundations.html', '/theming.html', '/patterns.html', '/mobile.html', '/mantine.html', '/tokens.html', '/agents.html', '/components/Button.html', '/components/Menu.html', '/components/MobileScreen.html']) {
+      test(url, async ({ page }) => {
+        await openSite(page, url, theme);
+        await expectNoViolations(page, (b) => b.exclude('iframe'));
       });
     }
   });

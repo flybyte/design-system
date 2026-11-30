@@ -10,7 +10,7 @@ test.describe('DataGrid', () => {
   test('pagination with row numbers that continue across pages', async ({ page }) => {
     await expect(footer(page)).toContainText('Showing 1–20 of 87');
     await expect(bodyRows(page)).toHaveCount(20);
-    await page.getByRole('button', { name: '2', exact: true }).click();
+    await page.getByRole('button', { name: 'Page 2', exact: true }).click();
     await expect(bodyRows(page).first().locator('td').first()).toHaveText('21');
     await page.getByRole('combobox', { name: 'Rows per page' }).click();
     await page.getByRole('option', { name: '50' }).click();
@@ -93,6 +93,16 @@ test.describe('DataGrid', () => {
     await page.getByRole('button', { name: 'Columns' }).click();
     await page.getByRole('checkbox', { name: 'Category' }).uncheck();
     await expect(page.getByLabel('Sort by Category')).toHaveCount(0);
+    // click alternatives to dragging (WCAG 2.5.7): width and order from the column's menu
+    await page.getByRole('button', { name: 'Category column options' }).click();
+    await page.getByRole('menuitem', { name: 'Wider' }).click();
+    await page.getByRole('checkbox', { name: 'Category' }).check();
+    const catHandle = page.getByRole('separator', { name: 'Resize Category' });
+    await expect(catHandle).toHaveAttribute('aria-valuenow', /\d+/);
+    const wCat = Number(await catHandle.getAttribute('aria-valuenow'));
+    await page.getByRole('button', { name: 'Category column options' }).click();
+    await page.getByRole('menuitem', { name: 'Narrower' }).click();
+    await expect(catHandle).toHaveAttribute('aria-valuenow', String(wCat - 40));
     await page.keyboard.press('Escape');
 
     await page.getByLabel('Select all rows').check();

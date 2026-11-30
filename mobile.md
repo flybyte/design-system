@@ -45,6 +45,7 @@ With `data-platform="mobile"` (or a coarse pointer):
 
 ## 4. Desktop → mobile
 
+<!-- generated:swaps -->
 | Desktop / web | On mobile use |
 | --- | --- |
 | CascaderTreeSelect | BottomSheet, MobileList |
@@ -65,11 +66,13 @@ With `data-platform="mobile"` (or a coarse pointer):
 | Kanban | MobileList, ActionSheet |
 | TicketsScreen | MobileScreen |
 | ContextMenu | ActionSheet |
+<!-- /generated:swaps -->
 
 ## 5. Every component by platform
 
 `yes` = use as is, `adapt` = use with the change described, `no` = don't use there (use the listed alternative).
 
+<!-- generated:availability -->
 | Component | Web | Desktop | Mobile | On mobile |
 | --- | --- | --- | --- | --- |
 | Brand | yes | yes | yes |  |
@@ -173,3 +176,4 @@ With `data-platform="mobile"` (or a coarse pointer):
 | ActionSheet | yes | **no** | yes | List of actions for an item, opened by a tap or long-press. (Desktop: Menu, ContextMenu.) |
 | MobileList | yes | **no** | yes | Touch list: 56px+ rows, drill-down, grouped sections. (Desktop: ListRow, DataGrid, NavLink.) |
 | MobileScreen | yes | **no** | yes | Template: header, content, tab bar, with list → detail, filter sheet and action sheet. (Desktop: AppShell, TicketsScreen.) |
+<!-- /generated:availability -->

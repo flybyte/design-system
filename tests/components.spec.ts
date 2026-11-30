@@ -33,7 +33,9 @@ test.describe('Tabs', () => {
     await openPreview(page, 'Tabs');
     const tabs = page.locator('.fb-tabs-closeable [role="tab"]');
     await expect(tabs).toHaveCount(4);
-    await page.getByLabel('Close theme.ts').click();
+    // the × is a mouse shortcut (hidden from assistive tech); keyboard users press Delete on the focused tab
+    await tabs.filter({ hasText: 'theme.ts' }).locator('.fb-tab-close').click();
+    await expect(tabs.first()).toHaveAttribute('aria-keyshortcuts', 'Delete');
     await expect(tabs).toHaveCount(3);
     await expect(page.locator('.fb-tabs-closeable [role="tab"][data-active]')).toContainText('README.md');
     await page.getByLabel('New tab').click();

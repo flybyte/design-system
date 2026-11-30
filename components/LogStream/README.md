@@ -10,8 +10,10 @@ Live output of builds, deploys and services (CI/CD, mission control). Mono lines
 **Accessibility**
 - `role="log"` with `aria-live="off"` (counts and filters are announced instead); the body is focusable for keyboard scrolling.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
 **On mobile:** Lines wrap; filters move into a BottomSheet. See **BottomSheet**.
 
 **Covers:** LogStream (live logs). Source: `code/extras.tsx`.
+<!-- /generated:platforms -->

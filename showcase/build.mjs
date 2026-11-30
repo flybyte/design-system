@@ -87,7 +87,8 @@ new ResizeObserver(post).observe(document.body);setTimeout(post,300);setTimeout(
 
 // ---- Docs pages ----
 const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).digest('hex').slice(0, 10);
-const cards = JSON.parse(read('showcase/cards.json'));
+// Component list: components/registry.json is the single source (see scripts/generate.mjs).
+const cards = JSON.parse(read('components/registry.json')).components.map((c) => ({ ...c, covers: c.summary, height: c.preview.height, wide: c.preview.wide }));
 const groups = [...new Set(cards.map((c) => c.group))];
 const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 // Wireframe of the Mission Control app shell (themed with the site tokens).
@@ -123,6 +124,8 @@ const md = (s) => marked.parse(s)
   .replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`)
   // layout mockups replace their placeholder comments
   .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL)
+  // wide code blocks scroll: make them reachable by keyboard
+  .replace(/<pre>/g, '<pre tabindex="0">')
   // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
   .replace(/<code>(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))<\/code>/g, '<code class="hex"><span class="sw-hex" style="background:$1" aria-hidden="true"></span>$1</code>');
 
@@ -223,23 +226,21 @@ for (const c of cards) {
   const src = `../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}`;
   const views = mobileOnly ? '' : `<div class="view-switch" role="group" aria-label="Preview size"><button type="button" data-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-view="mobile" aria-pressed="false">Mobile · 390px</button></div>`;
   const frame = `<figure class="preview${c.wide ? ' wide' : ''}">${views}
-<div class="frame-wrap"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="${src}"></iframe></div></figure>`;
+<div class="frame-wrap" tabindex="0" role="region" aria-label="${esc(c.name)} preview area"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="${src}"></iframe></div></figure>`;
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}</h1><p class="covers">${esc(c.covers)}</p>
 ${platformBlock(c)}
 ${frame}
 <section class="readme">${readme}</section>
-<p class="src"><a href="${REPO_URL}/blob/main/code/examples.tsx">Source: code/examples.tsx</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
+<p class="src"><a href="${REPO_URL}/blob/main/${c.source}">Source: ${c.source}</a> · <a href="${REPO_URL}/blob/main/${readmePath}">${readmePath}</a></p>`, '../'));
 }
 
 // Machine-readable index for agents and tools: every component with group, summary, guide text and URLs.
 const SITE_URL = 'https://flybyte.github.io/design-system/';
-const EXTRAS = new Set([...(read('code/extras.tsx').split('export const DEMOS2')[1] || '').matchAll(/\b([A-Z]\w+)\b/g)].map((m) => m[1]));
-const sourceOf = (name) => (EXTRAS.has(name) ? 'code/extras.tsx' : 'code/examples.tsx');
 const index = cards.map((c) => {
   const guidePath = `components/${c.name}/README.md`;
   const guide = fs.existsSync(path.join(ROOT, guidePath)) ? read(guidePath) : '';
   return { name: c.name, group: c.group, summary: c.covers, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
-    guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${sourceOf(c.name)}`,
+    guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${c.source}`,
     platforms: c.platforms, mobileAlternatives: c.mobileAlternatives, mobileNote: c.mobileNote, desktopAlternatives: c.desktopAlternatives, desktopNote: c.desktopNote,
     hasDoDont: /\*\*Do\*\*|\*\*Don't\*\*/.test(guide), hasAccessibility: /\*\*Accessibility\*\*/.test(guide), guideText: guide };
 });

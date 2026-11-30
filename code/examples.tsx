@@ -39,7 +39,7 @@ import {
 import { DataGrid } from './datagrid';
 import { DEMOS2 } from './extras';
 import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem } from './mobile';
-import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, type SchemeChoice } from './appearance';
+import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, SchemeToggle, type SchemeChoice } from './appearance';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
@@ -289,7 +289,7 @@ function ComboboxDemo() {
         <Combobox.Target><Button rightSection={I(IconChevronRight, 13)} fullWidth justify="space-between">{value}</Button></Combobox.Target>
         <Combobox.Dropdown>
           <Combobox.Search value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="Type to filter..." leftSection={I(IconSearch, 13)} />
-          <Combobox.Options>{roles.map((r) => <Combobox.Option value={r} key={r} active={r === value}><Group gap={8}>{r === value ? I(IconCheck, 13) : <Box w={13} />}{r}</Group></Combobox.Option>)}</Combobox.Options>
+          <Combobox.Options aria-label="Roles">{roles.map((r) => <Combobox.Option value={r} key={r} active={r === value}><Group gap={8}>{r === value ? I(IconCheck, 13) : <Box w={13} />}{r}</Group></Combobox.Option>)}</Combobox.Options>
         </Combobox.Dropdown>
       </Combobox>
     </Box>
@@ -316,8 +316,8 @@ function MultiCombo({ display, initial }: { display: 'badges' | 'text'; initial:
       <Combobox.Target>{target}</Combobox.Target>
       <Combobox.Dropdown>
         <Combobox.Search value={search} onChange={(e) => setSearch(e.currentTarget.value)} placeholder="Type to filter..." leftSection={I(IconSearch, 13)} />
-        <Combobox.Options>
-          {opts.map((r) => <Combobox.Option value={r} key={r} active={value.includes(r)}><Group gap={8}><Checkbox checked={value.includes(r)} readOnly tabIndex={-1} size="xs" aria-hidden style={{ pointerEvents: 'none' }} />{r}</Group></Combobox.Option>)}
+        <Combobox.Options aria-label="Roles" aria-multiselectable>
+          {opts.map((r) => <Combobox.Option value={r} key={r} active={value.includes(r)}><Group gap={8}><Checkbox.Indicator checked={value.includes(r)} size="xs" aria-hidden />{r}</Group></Combobox.Option>)}
         </Combobox.Options>
         <Combobox.Footer><Group justify="space-between"><Text size="xs" c="dimmed">{value.length} selected</Text><Anchor component="button" size="xs" onClick={() => setValue([])}>Clear</Anchor></Group></Combobox.Footer>
       </Combobox.Dropdown>
@@ -440,7 +440,7 @@ function Sidebar({ collapsed }: { collapsed: boolean }) {
                 </Tooltip>
               )
             ) : it.children ? (
-              <NavLink key={it.key} label={it.label} leftSection={I(it.icon, 16)} opened={!!open[it.key]} onChange={(o) => setOpen((x) => ({ ...x, [it.key]: o }))}
+              <NavLink component="button" key={it.key} label={it.label} leftSection={I(it.icon, 16)} opened={!!open[it.key]} onChange={(o) => setOpen((x) => ({ ...x, [it.key]: o }))}
                 rightSection={I(IconChevronRight, 14)} childrenOffset={22} className="fb-side-link">
                 {it.children.map((c) => <NavLink key={c.key} label={c.label} active={c.key === active} onClick={() => setActive(c.key)} className="fb-side-link" />)}
               </NavLink>
@@ -451,8 +451,8 @@ function Sidebar({ collapsed }: { collapsed: boolean }) {
           </div>
         ))}
       </ScrollArea>
-      <UnstyledButton className="fb-side-foot" aria-label="John Doe — account">
-        <Avatar size={26} radius="xl">JD</Avatar>{!collapsed && <Text size="sm" fw={500}>John Doe</Text>}
+      <UnstyledButton className="fb-side-foot" aria-haspopup="menu" {...(collapsed ? { 'aria-label': 'John Doe, account' } : {})}>
+        <Avatar size={26} radius="xl" aria-hidden>JD</Avatar>{!collapsed && <Text size="sm" fw={500}>John Doe</Text>}
       </UnstyledButton>
     </nav>
   );
@@ -533,7 +533,7 @@ function makeProjects(n: number, seed = 7): ProjectRow[] {
 }
 const fmtDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 const fmtMoney = (v: number) => `CHF ${v.toLocaleString('de-CH', { minimumFractionDigits: 2 })}`;
-const Stars = ({ n }: { n: number }) => <Group gap={1} wrap="nowrap" aria-label={`${n} of 5 stars`}>{Array.from({ length: 5 }, (_, i) => i < n ? <IconStarFilled key={i} size={14} className="fb-star" /> : <IconStar key={i} size={14} className="fb-star-off" />)}</Group>;
+const Stars = ({ n }: { n: number }) => <Group gap={1} wrap="nowrap" role="img" aria-label={`${n} of 5 stars`}>{Array.from({ length: 5 }, (_, i) => i < n ? <IconStarFilled key={i} size={14} className="fb-star" /> : <IconStar key={i} size={14} className="fb-star-off" />)}</Group>;
 const PROJECT_COLUMNS: ColumnDef<ProjectRow, any>[] = [
   { accessorKey: 'assignee', size: 190, meta: { label: 'Assignee', filter: { type: 'select', options: PEOPLE } }, sortingFn: (a, b) => PEOPLE[a.original.assignee].localeCompare(PEOPLE[b.original.assignee]),
     filterFn: (row, _id, f: any) => !f?.values?.length || f.values.includes(PEOPLE[row.original.assignee]), header: 'Assignee',
@@ -665,7 +665,7 @@ function SwitchChipDemo() {
       <Row gap="lg"><Switch label="Email notifications" defaultChecked /><Switch label="Off" /><Switch label="Disabled" disabled /><Switch size="sm" label="Small" defaultChecked /></Row>
       <SwitchGroup label="Channels" defaultValue={['email']}><Group mt={6}><Switch value="email" label="Email" /><Switch value="push" label="Push" /></Group></SwitchGroup>
       <div><L>Chip — filters</L><Chip.Group multiple defaultValue={['open']}><Group gap={6}><Chip value="open">Open</Chip><Chip value="mine">Assigned to me</Chip><Chip value="overdue">Overdue</Chip></Group></Chip.Group></div>
-      <div><L>SegmentedControl — views & filters</L><Row><SegmentedControl data={['All', 'Unread', 'Archived']} /><SegmentedControl size="xs" data={['Code', 'Preview']} /><SegmentedControl data={[{ value: 'l', label: <Center>{I(IconSun, 14)}</Center> }, { value: 'd', label: <Center>{I(IconMoon, 14)}</Center> }]} defaultValue="d" size="xs" aria-label="Color scheme" /></Row></div>
+      <div><L>SegmentedControl — views & filters</L><Row><SegmentedControl data={['All', 'Unread', 'Archived']} /><SegmentedControl size="xs" data={['Code', 'Preview']} /><SchemeDemoToggle /></Row></div>
     </Col>
   );
 }
@@ -682,9 +682,9 @@ function BrandDemo() {
 function SliderDemo() {
   return (
     <Col gap="lg">
-      <div><L>Slider</L><Slider defaultValue={60} /></div>
-      <div><L>With marks (steps)</L><Slider defaultValue={50} step={50} marks={[{ value: 0, label: 'Relaxed' }, { value: 50, label: 'Standard' }, { value: 100, label: 'Tight' }]} mb="md" mx="lg" /></div>
-      <div><L>RangeSlider</L><RangeSlider defaultValue={[20, 70]} /></div>
+      <div><L>Slider</L><Slider defaultValue={60} thumbLabel="Volume" /></div>
+      <div><L>With marks (steps)</L><Slider defaultValue={50} step={50} thumbLabel="Density" marks={[{ value: 0, label: 'Relaxed' }, { value: 50, label: 'Standard' }, { value: 100, label: 'Tight' }]} mb="md" mx="lg" /></div>
+      <div><L>RangeSlider</L><RangeSlider defaultValue={[20, 70]} thumbFromLabel="Minimum" thumbToLabel="Maximum" /></div>
       <div><L>AngleSlider</L><AngleSlider aria-label="Angle" size={64} defaultValue={120} /></div>
     </Col>
   );
@@ -694,10 +694,10 @@ function RatingDemo() {
   const words = ['Not rated', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
   return (
     <Col gap="lg">
-      <div><L>Interactive, with value label</L><Row gap="sm"><Rating value={v} onChange={setV} aria-label="Your rating" /><Text size="sm" c="dimmed">{words[v]}</Text></Row></div>
-      <div><L>Read-only, half stars, with count</L><Row gap="sm"><Rating value={4.5} fractions={2} readOnly aria-label="Rated 4.5 out of 5" /><Text size="sm" ff="monospace">4.5</Text><Text size="sm" c="dimmed">· 128 reviews</Text></Row></div>
-      <div><L>Sizes (sm · md · lg)</L><Row gap="lg"><Rating defaultValue={3} size="sm" aria-label="Small rating" /><Rating defaultValue={3} size="md" aria-label="Medium rating" /><Rating defaultValue={3} size="lg" aria-label="Large rating" /></Row></div>
-      <div><L>Compact, in table rows</L><Row gap={6}><Rating value={3} readOnly size="xs" aria-label="Rated 3 out of 5" /><Text size="xs" c="dimmed">3.0</Text></Row></div>
+      <div><L>Interactive, with value label</L><Row gap="sm"><Rating value={v} onChange={setV} role="radiogroup" aria-label="Your rating" /><Text size="sm" c="dimmed">{words[v]}</Text></Row></div>
+      <div><L>Read-only, half stars, with count</L><Row gap="sm"><Rating value={4.5} fractions={2} readOnly role="img" aria-label="Rated 4.5 out of 5" /><Text size="sm" ff="monospace">4.5</Text><Text size="sm" c="dimmed">· 128 reviews</Text></Row></div>
+      <div><L>Sizes (sm · md · lg)</L><Row gap="lg"><Rating defaultValue={3} size="sm" role="radiogroup" aria-label="Small rating" /><Rating defaultValue={3} size="md" role="radiogroup" aria-label="Medium rating" /><Rating defaultValue={3} size="lg" aria-label="Large rating" /></Row></div>
+      <div><L>Compact, in table rows</L><Row gap={6}><Rating value={3} readOnly size="xs" role="img" aria-label="Rated 3 out of 5" /><Text size="xs" c="dimmed">3.0</Text></Row></div>
     </Col>
   );
 }
@@ -727,8 +727,8 @@ function NavLinkDemo() {
         <NavLink label="Overview" leftSection={I(IconLayoutDashboard, 18)} active />
         <NavLink label="Inbox" leftSection={I(IconInbox, 18)} rightSection={<Badge color="fbHint" variant="filled" size="sm" circle>4</Badge>} />
         <NavLink label="Documents" leftSection={I(IconFileText, 18)} rightSection={<Badge size="sm" circle>12</Badge>} />
-        <NavLink label="Settings" leftSection={I(IconSettings, 18)} childrenOffset={28} defaultOpened><NavLink label="General" /><NavLink label="Members" /></NavLink>
-        <NavLink label="Disabled" leftSection={I(IconLock, 18)} disabled />
+        <NavLink component="button" label="Settings" leftSection={I(IconSettings, 18)} childrenOffset={28} defaultOpened><NavLink label="General" /><NavLink label="Members" /></NavLink>
+        <NavLink label="Disabled" leftSection={I(IconLock, 18)} disabled aria-disabled />
       </Stack>
     </Box>
   );
@@ -747,17 +747,20 @@ function CloseableTabs() {
   const add = () => { const v = `new-${n}`; setTabs((c) => [...c, { value: v, label: `untitled-${n}.md` }]); setActive(v); setN(n + 1); };
   return (
     <Tabs variant="outline" value={active} onChange={setActive} className="fb-tabs-closeable">
+      <div className="fb-tabs-row">
       <Tabs.List>
         {tabs.map((t) => (
           <Tabs.Tab key={t.value} value={t.value} leftSection={I(IconFileCode, 14)}
+            aria-keyshortcuts="Delete" aria-description="Press Delete to close"
             onKeyDown={(e) => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); close(t.value); } }}
-            rightSection={<CloseButton component="span" role="button" size="xs" aria-label={`Close ${t.label}`} className="fb-tab-close"
-              onMouseDown={(e: React.MouseEvent) => e.stopPropagation()} onClick={(e: React.MouseEvent) => { e.stopPropagation(); close(t.value); }} />}>
+            rightSection={<span aria-hidden="true" className="fb-tab-close" title="Close"
+              onMouseDown={(e: React.MouseEvent) => e.stopPropagation()} onClick={(e: React.MouseEvent) => { e.stopPropagation(); close(t.value); }}>{I(IconX, 12)}</span>}>
             {t.label}
           </Tabs.Tab>
         ))}
-        <ActionIcon variant="subtle" size="sm" aria-label="New tab" onClick={add} className="fb-tab-add">{I(IconPlus, 14)}</ActionIcon>
       </Tabs.List>
+        <ActionIcon variant="subtle" size="sm" aria-label="New tab" onClick={add} className="fb-tab-add">{I(IconPlus, 14)}</ActionIcon>
+      </div>
     </Tabs>
   );
 }
@@ -870,7 +873,7 @@ function NotificationDemo() {
 function ProgressDemo() {
   return (
     <Col>
-      <div><L>Progress</L><Stack gap="xs"><Progress value={64} /><Progress value={86} color="fbWarn" /><Progress.Root size={10}><Progress.Section value={40} color="fbOk" /><Progress.Section value={25} color="fbInfo" /><Progress.Section value={10} color="fbErr" /></Progress.Root></Stack></div>
+      <div><L>Progress</L><Stack gap="xs"><Progress value={64} aria-label="Upload" /><Progress value={86} color="fbWarn" aria-label="Storage used" /><Progress.Root size={10}><Progress.Section value={40} color="fbOk" aria-label="Passed" /><Progress.Section value={25} color="fbInfo" aria-label="Running" /><Progress.Section value={10} color="fbErr" aria-label="Failed" /></Progress.Root></Stack></div>
       <Row gap="xl">
         <div><L>RingProgress</L><RingProgress size={96} sections={[{ value: 72, color: 'fbGray' }]} label={<Text ta="center" fw={700} size="sm">72 %</Text>} /></div>
         <div><L>SemiCircleProgress</L><SemiCircleProgress value={58} size={140} thickness={10} label="58 %" /></div>
@@ -986,7 +989,7 @@ function PopoverMenuDemo() {
         </Menu>
         <Popover opened withinPortal={false} position="bottom-start" width={240}>
           <Popover.Target><Button leftSection={I(IconShare, 14)}>Share</Button></Popover.Target>
-          <Popover.Dropdown><Stack gap="sm"><Text size="sm" fw={600}>Share link</Text><TextInput size="xs" defaultValue="flybyte.io/s/7f3a" readOnly /><Switch size="sm" label="Anyone with the link" defaultChecked /></Stack></Popover.Dropdown>
+          <Popover.Dropdown><Stack gap="sm"><Text size="sm" fw={600}>Share link</Text><TextInput size="xs" defaultValue="flybyte.io/s/7f3a" readOnly aria-label="Share link" /><Switch size="sm" label="Anyone with the link" defaultChecked /></Stack></Popover.Dropdown>
         </Popover>
       </Group>
     </Box>
@@ -1121,7 +1124,7 @@ function ImageMediaDemo() {
   return (
     <SimpleGrid cols={3} spacing="md">
       <div><L>Image</L><Image radius="sm" h={100} src={svg('#2b6cf6')} alt="Sample" /></div>
-      <div><L>BackgroundImage</L><BackgroundImage src={svg('#5b21b6')} radius="sm" h={100}><Center h="100%"><Text c="white" fw={700}>Cover title</Text></Center></BackgroundImage></div>
+      <div><L>BackgroundImage</L><BackgroundImage src={svg('#5b21b6')} radius="sm" h={100}><Center h="100%"><Text c="white" fw={700} px={8} py={2} className="fb-scrim">Cover title</Text></Center></BackgroundImage></div>
       <div><L>AspectRatio 16:9</L><AspectRatio ratio={16 / 9}><Box bg="var(--fb-surface-2)" style={{ borderRadius: 4 }}><Center h="100%">{I(IconPhoto, 24)}</Center></Box></AspectRatio></div>
     </SimpleGrid>
   );
@@ -1178,7 +1181,7 @@ function LayoutDemo() {
 function ScrollSplitterDemo() {
   return (
     <SimpleGrid cols={2} spacing="lg">
-      <div><L>ScrollArea</L><ScrollArea h={140} type="always" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}><Stack gap={0}>{Array.from({ length: 12 }).map((_, i) => <Text key={i} size="sm" px="sm" py={6} className="fb-row-line">Item {i + 1}</Text>)}</Stack></ScrollArea></div>
+      <div><L>ScrollArea</L><ScrollArea h={140} type="always" viewportProps={{ tabIndex: 0, 'aria-label': 'Items' }} style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}><Stack gap={0}>{Array.from({ length: 12 }).map((_, i) => <Text key={i} size="sm" px="sm" py={6} className="fb-row-line">Item {i + 1}</Text>)}</Stack></ScrollArea></div>
       <div><L>Splitter</L><Box h={140} style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}><Splitter><Splitter.Pane defaultSize="40%"><Box p="sm"><Text size="sm">Navigation</Text></Box></Splitter.Pane><Splitter.Pane defaultSize="60%"><Box p="sm"><Text size="sm">Content</Text></Box></Splitter.Pane></Splitter></Box></div>
     </SimpleGrid>
   );
@@ -1326,12 +1329,17 @@ function SubNav({ title, items, active }: { title: string; items: any[]; active:
     </nav>
   );
 }
+/** Icon-only scheme switch for demos (local state; the real app wires it to useMantineColorScheme). */
+function SchemeDemoToggle() {
+  const [s, setS] = useState<SchemeChoice>('auto');
+  return <SchemeToggle scheme={s} onSchemeChange={setS} />;
+}
 function PageHead({ title, sub, actions }: { title: string; sub?: string; actions?: React.ReactNode }) {
   const { colorScheme, setColorScheme } = useMantineColorScheme();
   return (
     <Group justify="space-between" align="flex-start" wrap="wrap">
       <div><Title order={1}>{title}</Title>{sub && <Text c="dimmed" mt={2}>{sub}</Text>}</div>
-      <Group gap={8}>{actions}<SegmentedControl size="xs" radius="xl" value={colorScheme === 'light' ? 'light' : 'dark'} onChange={(v) => setColorScheme(v as any)} data={[{ value: 'light', label: <Center>{I(IconSun, 13)}</Center> }, { value: 'dark', label: <Center>{I(IconMoon, 13)}</Center> }]} aria-label="Color scheme" />
+      <Group gap={8}>{actions}<SchemeToggle scheme={colorScheme} onSchemeChange={setColorScheme} />
         <ActionIcon radius="xl" size={32} aria-label="Account">{I(IconUser, 15)}</ActionIcon></Group>
     </Group>
   );
@@ -1352,7 +1360,7 @@ function ListRows() {
   return (
     <Paper className="fb-list">
       {[['err', IconAlertTriangle, 'Payment failed for invoice 1042', 'Card declined · Acme Corp', '12 min ago', true], ['warn', IconClock, 'Contract renewal due', 'Globex · expires Dec 31', '1 h ago', true], ['ok', IconCheck, 'Export finished', 'reports-2026-11.csv · 2.1 MB', 'Yesterday', false], ['info', IconInfoCircle, 'New member joined', 'jonas@example.com', '2 days ago', false]].map(([k, ic, t, s, time, unread]: any) => (
-        <div className="fb-row" key={t}><StatusTile kind={k} icon={ic} /><div style={{ flex: 1 }}><div className="fb-row-title">{t}{unread && <span className="fb-unread" aria-label="Unread" />}</div><div className="fb-row-sub">{s}</div></div><span className="fb-row-time">{time}</span></div>))}
+        <div className="fb-row" key={t}><StatusTile kind={k} icon={ic} /><div style={{ flex: 1 }}><div className="fb-row-title">{t}{unread && <span className="fb-unread" role="img" aria-label="Unread" />}</div><div className="fb-row-sub">{s}</div></div><span className="fb-row-time">{time}</span></div>))}
     </Paper>
   );
 }
@@ -1402,7 +1410,7 @@ function AuthCardDemo() {
   return (
     <Center bg="var(--fb-backdrop)" p="xl">
       <Paper w={360} p={32} shadow="lg" bg="var(--fb-body)">
-        <Group justify="space-between"><FlybyteMark square size={46} /><SegmentedControl size="xs" data={[{ value: 'l', label: <Center>{I(IconSun, 13)}</Center> }, { value: 'd', label: <Center>{I(IconMoon, 13)}</Center> }]} defaultValue="d" aria-label="Color scheme" /></Group>
+        <Group justify="space-between"><FlybyteMark square size={46} /><SchemeDemoToggle /></Group>
         <Title order={1} fz={26} mt="lg">Sign in</Title><Text c="dimmed" size="sm">Enter your credentials to continue.</Text>
         <Stack mt="lg"><TextInput label="Email" /><PasswordInput label="Password" /><Button variant="filled" size="sm" fullWidth mt="md" rightSection={I(IconArrowRight, 14)}>Sign in</Button></Stack>
       </Paper>
@@ -1456,7 +1464,7 @@ function AppearanceDemo() {
           <Box p="md" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}>
         <SimpleGrid cols={2} spacing="lg">
           <Stack gap="sm"><Group><Button variant="filled" leftSection={I(IconCheck, 13)}>Save</Button><Button>Cancel</Button></Group><Box w={220}><NavLink label="Active item" leftSection={I(IconFolder, 18)} active rightSection={<Badge size="sm" circle>3</Badge>} /><NavLink label="Other item" leftSection={I(IconWorld, 18)} /></Box><TextInput placeholder="Focused field" className="fb-force-focus" aria-label="Focused field" /></Stack>
-          <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} /><Progress value={58} /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
+          <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} thumbLabel="Sample slider" /><Progress value={58} aria-label="Sample progress" /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
         </SimpleGrid>
       </Box>
         </div>

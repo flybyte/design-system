@@ -4,8 +4,10 @@ Multi-select variant of the Flybyte combobox. Trigger is an input-styled field (
 - **Comma-separated** — `Owner, Admin, Editor` on one truncated line. Use in dense rows, tables and filters.
 - For plain form fields `MultiSelect` (pills) does the same with less code.
 
+<!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
 **On mobile:** Show the options as a checkbox MobileList in a BottomSheet with a full-width "Apply". See **BottomSheet**, **MobileList**.
 
 **Covers:** Combobox · multiple selection. Source: `code/examples.tsx`.
+<!-- /generated:platforms -->

@@ -171,7 +171,7 @@ blockquote p { margin: 0; }
 .plat-note[data-s="adapt"] { border-left-color: var(--fb-warn); }
 .plat-note[data-s="yes"] { border-left-color: var(--fb-ok); }
 .view-switch { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: 8px; border-radius: 6px; background: var(--fb-chip); }
-.view-switch button { border: 0; background: transparent; color: var(--fb-dimmed); font: 500 12px/1 Inter, sans-serif; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.view-switch button { border: 0; background: transparent; color: var(--fb-text-2); font: 500 12px/1 Inter, sans-serif; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
 .view-switch button[aria-pressed="true"] { background: var(--fb-surface); color: var(--fb-text); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
 .preview.is-mobile .frame-wrap { max-width: 392px; margin-inline: auto; border-radius: 20px; }
 .preview.is-mobile .frame-wrap iframe { width: 390px; }

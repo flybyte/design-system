@@ -29,6 +29,7 @@
 }
 
 :root[data-mantine-color-scheme='dark'] {
+  /* generated:tokens-dark */
   --fb-backdrop: #1e2129;
   --fb-body: #1c2027;
   --fb-sidebar: #23272f;
@@ -95,10 +96,12 @@
   --fb-syn-key: #66c4d4;
   --fb-syn-string: #a3d08a;
   --fb-syn-heading: #f0b84d;
+  /* /generated:tokens-dark */
   --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 :root[data-mantine-color-scheme='light'] {
+  /* generated:tokens-light */
   --fb-backdrop: #cdd3dd;
   --fb-body: #f7f8fa;
   --fb-sidebar: #eef0f4;
@@ -165,6 +168,7 @@
   --fb-syn-key: #0b7285;
   --fb-syn-string: #237a35;
   --fb-syn-heading: #9c6500;
+  /* /generated:tokens-light */
   --shadow-lg: 0 18px 40px rgba(40, 50, 70, 0.18);
 }
 
@@ -222,6 +226,8 @@
 .fb-split > .mantine-Button-root[data-variant="default"]:not(:first-child) { border-left-width: 0; }
 .fb-split > .mantine-Button-root[data-variant="default"]:not(:first-child)[data-expanded] { background: var(--fb-btn-hover); }
 .mantine-Tabs-tab[data-active] { color: var(--fb-text); font-weight: 600; }
+/* pills: the active tab sits on the accent fill, so its text follows the fill (white or ink) */
+.mantine-Tabs-list[data-variant="pills"] .mantine-Tabs-tab[data-active] { color: var(--tabs-text-color); }
 .mantine-Tabs-tab:hover { background: transparent; color: var(--fb-text); }
 .mantine-Tabs-tab:where(:disabled, [data-disabled]) { color: var(--fb-dimmed); opacity: .55; cursor: not-allowed; }
 .mantine-Tabs-tab:where(:disabled, [data-disabled]):hover { color: var(--fb-dimmed); }
@@ -229,7 +235,11 @@
 .mantine-Tabs-tab:not([data-active]) .mantine-Tabs-tabSection[data-position="left"] { color: var(--fb-dimmed); }
 /* Closeable tabs: × is dimmed, shows on hover / active tab; + sits after the last tab */
 .fb-tabs-closeable .mantine-Tabs-tab { padding-inline: 12px 6px; }
-.fb-tab-close { color: var(--fb-dimmed); opacity: 0; transition: opacity .1s; }
+/* tablist holds only tabs: the + button sits next to it in .fb-tabs-row; the close icon is mouse-only (Delete closes by keyboard) */
+.fb-tabs-row { display: flex; align-items: center; border-bottom: 1px solid var(--tab-border-color, var(--fb-border)); }
+.fb-tabs-row > .mantine-Tabs-list { flex: none; margin-bottom: -1px; }
+.fb-tabs-row > .mantine-Tabs-list::before { display: none; }
+.fb-tab-close { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; cursor: pointer; color: var(--fb-dimmed); opacity: 0; transition: opacity .1s; }
 .fb-tabs-closeable .mantine-Tabs-tab:is(:hover, :focus-visible, [data-active]) .fb-tab-close { opacity: 1; }
 .fb-tab-close:hover { color: var(--fb-text); background: var(--fb-btn-hover); }
 .fb-tab-add { align-self: center; margin-left: 4px; color: var(--fb-dimmed); }
@@ -539,6 +549,19 @@ button.fb-mrow:active { background: var(--fb-row-hover); }
 .fb-appear-chip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
 .fb-appear-menu-swatches { padding: 4px 10px 10px; }
 .fb-appear-avatar { border-radius: 50%; }
+/* ---- Accessibility (WCAG 2.2 AA) ----
+   Calendar: days outside the month stay readable (Mantine fades them to 50 %); weekends use the error text token. */
+:where([class*="-day"])[data-outside] { opacity: 1; color: var(--fb-dimmed); }
+:where([class*="-day"])[data-weekend]:not([data-selected], [data-outside], [data-disabled]) { color: var(--fb-err); }
+/* Disabled fields: no 60 % fade; muted surface and text that stays readable. */
+.mantine-Input-input:is([data-disabled], :disabled, :has(input:disabled)) { opacity: 1; background: var(--fb-disabled); color: var(--fb-dimmed); }
+/* WCAG 2.2 target size: stacked checkboxes and radios are at least 24px apart */
+.mantine-Checkbox-body, .mantine-Radio-body { min-height: 24px; align-items: center; }
+.mantine-Blockquote-cite { color: var(--fb-dimmed); opacity: 1; }
+.mantine-Input-input:is([data-disabled], :has(input:disabled)) .mantine-Pill-root { background: var(--fb-band); color: var(--fb-dimmed); }
+/* Pills tabs: the active tab's text follows the accent fill (white or ink), like filled buttons */
+.mantine-Tabs-root { --tabs-text-color: var(--mantine-primary-color-contrast); }
+.fb-scrim { background: rgb(0 0 0 / .55); border-radius: var(--mantine-radius-sm); } /* text over images */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mantine-Modal-content, .mantine-Drawer-content { border: 1px solid var(--fb-border); background: var(--fb-body); }
 .mantine-Modal-header, .mantine-Drawer-header { background: var(--fb-body); }
