@@ -1,20 +1,12 @@
 # App patterns
 
-Layouts every Flybyte app reuses. The **Example screens** components show them assembled.
+> **Draft, not final.** These are the layouts planned for **Flybyte Mission Control**. Other Flybyte apps may use different layouts; treat this page as a reference, not a rule for every app. The **Example screens** components show the layouts assembled.
 
-## App shell
+## App shell (Mission Control)
 
-```
-┌──────┬────────────┬──────────────────────────────────────────────┐
-│ rail │ sub-nav    │ page header: title · subtitle   [actions][☀☾][●] │
-│ 70px │ 216px      ├──────────────────────────────────────────────┤
-│ logo │ OVERLINE   │ content (padding 18px 36px 36px)              │
-│ ──   │ ▣ Item  12 │                                              │
-│ [MK] │ ▣ Item  4● │                                              │
-│ [AC]3│            │                                              │
-│ [+]  │            │                                              │
-└──────┴────────────┴──────────────────────────────────────────────┘
-```
+<!-- mockup:app-shell -->
+
+The live version is the **AppShell** example screen.
 
 - **Workspace rail** (`fb-rail`, `fb-sidebar`): logo mark (home), divider, one 40px tile per workspace/project/organisation (two-letter monogram, tooltip with the full name, `fbHint` count when something waits on the user), dashed add tile. Current tile: `fb-tile-active` + 3px accent bar.
 - **Sub-navigation** (`fb-subnav`): overline naming the area, `NavLink`s with icons and counts. Optional; apps with one level of navigation skip it.

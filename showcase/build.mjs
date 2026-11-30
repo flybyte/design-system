@@ -89,8 +89,39 @@ const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).diges
 const cards = JSON.parse(read('showcase/cards.json'));
 const groups = [...new Set(cards.map((c) => c.group))];
 const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+// Wireframe of the Mission Control app shell (themed with the site tokens).
+const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
+<div class="mock-shell">
+  <div class="mock-rail" data-n="1">
+    <img class="mock-logo" src="assets/flybyte-icon.svg" alt=""><span class="mock-sep"></span>
+    <span class="mock-tile">MK</span><span class="mock-tile is-active">AC<i>3</i></span><span class="mock-tile">FN</span><span class="mock-tile is-add">+</span>
+  </div>
+  <div class="mock-subnav" data-n="2">
+    <span class="mock-over">DOCUMENTS</span>
+    <span class="mock-nav is-active"><b></b>All documents<em>128</em></span>
+    <span class="mock-nav"><b></b>Shared with me<em>6</em></span>
+    <span class="mock-nav"><b></b>Recent</span>
+    <span class="mock-nav"><b></b>Trash</span>
+  </div>
+  <div class="mock-main">
+    <div class="mock-header" data-n="3">
+      <div><span class="mock-title">Page title</span><span class="mock-sub">One-line subtitle</span></div>
+      <div class="mock-actions"><span class="mock-btn">Action</span><span class="mock-btn is-filled">Primary</span><span class="mock-seg"><i></i><i></i></span><span class="mock-avatar"></span></div>
+    </div>
+    <div class="mock-content" data-n="4"><span class="mock-card"></span><span class="mock-card"></span><span class="mock-card"></span><span class="mock-card is-wide"></span></div>
+  </div>
+</div>
+<figcaption>
+  <span><b>1</b> Workspace rail · 70px</span>
+  <span><b>2</b> Sub-navigation · 216px · optional</span>
+  <span><b>3</b> Page header</span>
+  <span><b>4</b> Content · padding 18 / 36 / 36px</span>
+</figcaption>
+</figure>`;
 const md = (s) => marked.parse(s)
   .replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`)
+  // layout mockups replace their placeholder comments
+  .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL)
   // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
   .replace(/<code>(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))<\/code>/g, '<code class="hex"><span class="sw-hex" style="background:$1" aria-hidden="true"></span>$1</code>');
 
@@ -159,7 +190,8 @@ for (const [k, t, src] of DOCS) {
 // Tokens page
 const tokens = JSON.parse(read('tokens.json'));
 const sw = (v) => `<span class="sw" style="background:${esc(v)}"></span><code>${esc(v)}</code>`;
-const rows = tokens.color.tokens.map((t) => `<tr><td><code>--${esc(t.name)}</code></td><td>${sw(t.value.dark)}</td><td>${sw(t.value.light)}</td><td>${esc(t.usage || '')}</td></tr>`).join('');
+// a token with one value is the same in both schemes
+const rows = tokens.color.tokens.map((t) => `<tr><td><code>--${esc(t.name)}</code></td><td>${sw(t.value.dark ?? t.value)}</td><td>${sw(t.value.light ?? t.value)}</td><td>${esc(t.usage || '')}</td></tr>`).join('');
 const other = Object.entries(tokens).filter(([k]) => !['name', 'version', 'color'].includes(k))
   .map(([k, v]) => `<h2>${esc(k[0].toUpperCase() + k.slice(1))}</h2><pre><code>${esc(JSON.stringify(v, null, 2))}</code></pre>`).join('');
 write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>tokens.json</code> and <code>tokens.css</code>. Colours per scheme; use them as <code>var(--fb-*)</code>.</p>
