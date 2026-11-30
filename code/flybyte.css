@@ -204,11 +204,12 @@
 .mantine-Tabs-list { --tab-border-color: var(--fb-border); }
 .mantine-Tabs-tab { color: var(--fb-text-2); font-weight: 500; font-size: 14px; }
 .mantine-Tabs-root[data-variant="default"] .mantine-Tabs-tab { border-bottom-color: transparent; }
-/* Toggle button: off = default button, on = pressed (btn-hover fill, accent border + accent text) */
+/* Toggle button: off = default button, on = pressed (accent tint, accent border, readable accent icon) */
 .mantine-Toggle-root { background: var(--fb-btn); border-color: var(--fb-btn-border); color: var(--fb-text); font-family: var(--mantine-font-family); font-size: var(--mantine-font-size-sm); font-weight: 500; gap: 6px; border-radius: var(--mantine-radius-sm); }
 .mantine-Toggle-root:where([data-auto-width]) { padding: 0 10px; }
 @media (hover: hover) { .mantine-Toggle-root:hover:where(:not([data-disabled])) { background: var(--fb-btn-hover); } }
-.mantine-Toggle-root:where([data-active]) { background: var(--fb-btn-hover); border-color: var(--fb-primary-text); color: var(--fb-text); box-shadow: inset 0 0 0 1px var(--fb-primary-text); }
+.mantine-Toggle-root:where([data-active]) { background: color-mix(in srgb, var(--fb-primary) 14%, var(--fb-btn)); border-color: var(--fb-primary); color: var(--fb-text); box-shadow: inset 0 0 0 1px var(--fb-primary); }
+@media (hover: hover) { .mantine-Toggle-root:hover:where([data-active]:not([data-disabled])) { background: color-mix(in srgb, var(--fb-primary) 22%, var(--fb-btn)); } }
 .mantine-Toggle-root:where([data-active]) svg { color: var(--fb-primary-text); }
 .mantine-Toggle-root:where([data-disabled]) { opacity: .5; cursor: not-allowed; }
 /* Split button: primary action + attached dropdown trigger */
