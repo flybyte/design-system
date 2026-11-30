@@ -21,7 +21,10 @@ const PAGES: { name: string; url: string }[] = [
   { name: 'page-chat-template', url: '/components/ChatScreen.html' },
 ];
 
-test.beforeEach(async ({}, info) => {
+test.beforeEach(async ({ page }, info) => {
+  // Same picture on every run: a fixed clock (relative times, timers, date presets) and live demos frozen.
+  await page.clock.setFixedTime(new Date('2026-11-30T09:00:00Z'));
+  await page.addInitScript(() => { (window as any).FLYBYTE_STILL = true; });
   const dir = path.join(process.cwd(), 'tests', '__screenshots__', info.project.name);
   const updating = info.config.updateSnapshots === 'all' || info.config.updateSnapshots === 'changed';
   test.skip(!updating && !fs.existsSync(dir), `No baselines for ${info.project.name} yet: run the "Update visual baselines" workflow.`);

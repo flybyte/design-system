@@ -405,20 +405,23 @@ const LOG_SCRIPT: [LogLine['level'], string][] = [
   ['INFO', 'Retrying webhook delivery (1/3)'], ['INFO', 'Webhook delivered'], ['INFO', 'Traffic shifted 10 % → 50 % → 100 %'], ['INFO', 'Deploy finished'],
 ];
 /** Streaming log: mono lines with number, time and level; follows the end until you scroll up; filter and level chips. */
+/** Screenshot tests set window.FLYBYTE_STILL: live demos then render a fixed state instead of streaming. */
+const STILL = typeof window !== 'undefined' && !!(window as any).FLYBYTE_STILL;
+const logLine = (i: number): LogLine => {
+  const [lv, msg] = LOG_SCRIPT[i % LOG_SCRIPT.length];
+  const d = new Date(Date.UTC(2026, 10, 29, 14, 2, 0) + i * 1370);
+  return { n: i + 1, t: d.toISOString().slice(11, 23), level: lv, msg };
+};
 function LogStreamDemo() {
-  const [lines, setLines] = useState<LogLine[]>([]);
+  const [lines, setLines] = useState<LogLine[]>(() => (STILL ? LOG_SCRIPT.map((_, i) => logLine(i)) : []));
   const [paused, setPaused] = useState(false);
   const [follow, setFollow] = useState(true);
   const [q, setQ] = useState('');
   const [level, setLevel] = useState('all');
   const vp = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (paused) return;
-    const t = window.setInterval(() => setLines((ls) => {
-      const [lv, msg] = LOG_SCRIPT[ls.length % LOG_SCRIPT.length];
-      const d = new Date(Date.UTC(2026, 10, 29, 14, 2, 0) + ls.length * 1370);
-      return [...ls, { n: ls.length + 1, t: d.toISOString().slice(11, 23), level: lv, msg }].slice(-400);
-    }), 450);
+    if (paused || STILL) return;
+    const t = window.setInterval(() => setLines((ls) => [...ls, logLine(ls.length)].slice(-400)), 450);
     return () => window.clearInterval(t);
   }, [paused]);
   useEffect(() => { if (follow && vp.current) vp.current.scrollTop = vp.current.scrollHeight; }, [lines, follow]);
