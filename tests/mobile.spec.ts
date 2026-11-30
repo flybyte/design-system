@@ -131,8 +131,10 @@ test('MobileScreen detail: Approve sits in the footer above the tab bar', async 
 // ---------------------------------------------------------------- appearance
 test('Appearance: header popover switches accent, darker variants and theme', async ({ page }) => {
   await openPreview(page, 'Appearance');
-  await page.getByRole('button', { name: /^Appearance \d+:/ }).click();
-  const pop = page.locator('.mantine-Popover-dropdown');
+  const trigger = page.getByRole('button', { name: /^Appearance \d+:/ }).first();
+  await trigger.click();
+  // the popover this button opens: the preview also shows the account submenu and a phone with the same swatches
+  const pop = page.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`);
   await pop.getByRole('button', { name: '3. Yellow', exact: true }).click();
   await expect(pop.getByRole('button', { name: '3. Yellow', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /^Appearance 3:.*accent 3 · Yellow/ })).toBeVisible();

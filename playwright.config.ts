@@ -4,7 +4,9 @@ import { defineConfig, devices } from '@playwright/test';
  * Flybyte UI tests run against the built showcase (`npm run build` → dist/), served on :4173.
  *
  * Projects
- * - functional: smoke, behaviour, site and accessibility tests (desktop viewport).
+ * - smoke: every preview and page renders without errors (desktop viewport).
+ * - functional: behaviour, keyboard, patterns, site and consistency tests (desktop viewport).
+ * - a11y: axe-core WCAG 2.2 AA checks on every preview and page (desktop viewport).
  * - visual-desktop / visual-tablet / visual-mobile: screenshot comparison against the baselines in
  *   tests/__screenshots__/<project>/. Baselines are only valid for the environment that made them, so they are
  *   created and compared inside the official Playwright Docker image (CI and `npm run test:docker`).
@@ -13,6 +15,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 const browser = { launchOptions: { executablePath } };
+const desktop = { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...browser };
 
 export default defineConfig({
   testDir: 'tests',
@@ -31,7 +34,9 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure', ...browser },
   webServer: { command: 'node tests/serve.mjs', url: 'http://localhost:4173/index.html', reuseExistingServer: !process.env.CI, timeout: 30_000 },
   projects: [
-    { name: 'functional', testIgnore: /visual\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...browser } },
+    { name: 'smoke', testMatch: /smoke\.spec\.ts/, use: desktop },
+    { name: 'functional', testIgnore: /(visual|smoke|a11y)\.spec\.ts/, use: desktop },
+    { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: desktop },
     { name: 'visual-desktop', testMatch: /visual\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, ...browser } },
     { name: 'visual-tablet', testMatch: /visual\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 834, height: 1112 }, hasTouch: true, ...browser } },
     { name: 'visual-mobile', testMatch: /visual\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ...browser } },

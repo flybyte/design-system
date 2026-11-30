@@ -31,11 +31,37 @@ jobs:
       - name: Design-system lint (ESLint + Stylelint rules in eslint/)
         run: npm run lint
       - run: npm run build
-      - name: Tests (functional, smoke, accessibility, visual regression)
+      # Each test group is its own step with its own report folder, so the failing step names the problem.
+      # `!cancelled()` lets every group run even when an earlier one failed.
+      - name: Smoke tests (every preview and page renders without errors)
+        id: smoke
+        run: npx playwright test --project=smoke --output=test-results/smoke
+        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/smoke }
+      - name: Functional tests (behaviour, keyboard, patterns, consistency)
+        id: functional
+        if: ${{ !cancelled() }}
+        run: npx playwright test --project=functional --output=test-results/functional
+        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/functional }
+      - name: Accessibility tests (axe, WCAG 2.2 AA)
+        id: a11y
+        if: ${{ !cancelled() }}
+        run: npx playwright test --project=a11y --output=test-results/a11y
+        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y }
+      - name: Visual regression (screenshots vs tests/__screenshots__)
+        id: visual
+        if: ${{ !cancelled() }}
         # Visual tests skip themselves for a viewport until its baselines exist (see "Update visual baselines").
-        run: npx playwright test
+        run: npx playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile --output=test-results/visual
+        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/visual }
+      - name: Explain visual failures
+        if: ${{ !cancelled() && steps.visual.outcome == 'failure' }}
+        run: |
+          msg="Screenshots differ from the baselines. If the change is intended, run the \"Update visual baselines\" workflow, then re-run this one. Otherwise download the playwright-report artifact and open playwright-report/visual/index.html to see the diffs."
+          echo "::error title=Visual regression::$msg"
+          echo "### Visual regression failed" >> "$GITHUB_STEP_SUMMARY"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload test report (only when tests failed)
-        if: failure()
+        if: ${{ !cancelled() && (steps.smoke.outcome == 'failure' || steps.functional.outcome == 'failure' || steps.a11y.outcome == 'failure' || steps.visual.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report

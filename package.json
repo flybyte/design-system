@@ -12,7 +12,7 @@
     "build": "node scripts/generate.mjs --check && node showcase/build.mjs",
     "dev": "node showcase/build.mjs && npx --yes serve dist",
     "banner": "node showcase/banner.mjs",
-    "test": "playwright test --project=functional",
+    "test": "playwright test --project=smoke --project=functional --project=a11y",
     "test:visual": "playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile",
     "test:docker": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble /bin/bash -c \"npm ci && npm run build && npx playwright test\"",
     "test:docker:update": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble /bin/bash -c \"npm ci && npm run build && npx playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile --update-snapshots=all\""

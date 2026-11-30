@@ -40,7 +40,7 @@ Playwright against the built showcase (`tests/`). Every push and pull request ru
 Master screenshots only match the environment that made them, so they are rendered in the official Playwright Docker image, the same one CI compares in. To create or update them after an intended visual change, run the **Update visual baselines** workflow in GitHub Actions (it commits them), or locally `npm run test:docker:update`. Until they exist, the visual tests skip themselves.
 
 ```bash
-npm test                  # functional suite (set PW_CHROMIUM_PATH if Playwright's browsers aren't installed)
+npm test                  # smoke, functional and accessibility tests (set PW_CHROMIUM_PATH if Playwright's browsers aren't installed)
 npm run test:docker       # everything, exactly as CI runs it
 ```
 
