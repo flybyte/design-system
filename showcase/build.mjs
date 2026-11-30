@@ -205,7 +205,9 @@ showSet(isDeep(cur));show(cur)})();
 document.querySelectorAll('.view-switch').forEach(function(g){var fig=g.closest('figure'),f=fig.querySelector('iframe'),base=f.getAttribute('src');
 g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;var m=b.dataset.view==='mobile';
 g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.classList.toggle('is-mobile',m);f.src=base+(m?'&platform=mobile':'')}});
-addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(f)f.style.height=Math.max(+f.dataset.min,d.height)+'px'});
+// Preview frames report their height. A document is never shorter than its frame, so a frame that grew once (e.g. while
+// unstyled) could never shrink: shrink it to its minimum first and measure again, in one task so nothing is painted between.
+addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(!f)return;var min=+f.dataset.min,h=d.height;try{f.style.height=min+'px';h=f.contentDocument.documentElement.scrollHeight}catch(x){}f.style.height=Math.max(min,h)+'px'});
 </script></body></html>`;
 
 for (const [k, t, src] of DOCS) {
