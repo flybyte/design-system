@@ -22,6 +22,7 @@ for (const c of components) {
   if (c.platforms.mobile === 'no' && !c.mobileNote && !c.mobileAlternatives.length) errors.push(`${c.name}: mobile "no" needs a note or alternatives`);
   if (c.platforms.desktop === 'no' && !c.desktopAlternatives.length) errors.push(`${c.name}: desktop "no" needs desktopAlternatives`);
   if (!fs.existsSync(path.join(ROOT, c.source))) errors.push(`${c.name}: source ${c.source} does not exist`);
+  if (c.jsx && (!Array.isArray(c.jsx) || !c.jsx.every((n) => /^[A-Z]\w*(\.[A-Z]\w*)?$/.test(n)))) errors.push(`${c.name}: jsx must be a list of component names`);
   if (!fs.existsSync(path.join(ROOT, 'components', c.name, 'README.md'))) errors.push(`${c.name}: components/${c.name}/README.md is missing`);
 }
 if (names.size !== components.length) errors.push('registry has duplicate names');

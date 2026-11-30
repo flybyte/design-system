@@ -28,7 +28,7 @@ export type GridEdit =
   | { mode: 'always' | 'dblclick'; type: 'select'; options: string[] };
 
 declare module '@tanstack/react-table' {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  // (kept for API symmetry)
   interface ColumnMeta<TData, TValue> {
     label?: string;
     align?: 'left' | 'right' | 'center';
@@ -141,7 +141,7 @@ function FilterCell<T>({ column }: { column: Column<T, unknown> }) {
   const [open, setOpen] = useState(false);
   const blank = (): FilterValue => f.type === 'text' ? { kind: 'text', op: 'contains', value: '' } : f.type === 'number' ? { kind: 'number', op: 'eq', value: '' } : { kind: 'select', values: [] };
   const [draft, setDraft] = useState<FilterValue>(value ?? blank());
-  useEffect(() => { if (open) setDraft(value ?? blank()); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (open) setDraft(value ?? blank()); }, [open]); // only when the popover opens
   const apply = () => { column.setFilterValue(isActive(draft) ? draft : undefined); setOpen(false); };
   const clear = () => { column.setFilterValue(undefined); setDraft(blank()); setOpen(false); };
   const prefix = f.type === 'number' && f.prefix ? `${f.prefix} ` : '';
@@ -177,6 +177,8 @@ function FilterCell<T>({ column }: { column: Column<T, unknown> }) {
               <Stack gap={6} role="group" aria-label="Show only">
                 <Text size="sm" fw={500}>Show only</Text>
                 <Checkbox size="xs" label="All values" checked={all} indeterminate={some} data-autofocus onChange={() => setDraft({ kind: 'select', values: all ? [] : [...f.options] })} />
+                {/* 22px = checkbox (16) + label gap (6): options line up with the label above */}
+                {/* eslint-disable-next-line flybyte/spacing-scale */}
                 <Stack gap={6} pl={22} mah={200} style={{ overflowY: 'auto' }}>
                   {f.options.map((o) => <Checkbox key={o} size="xs" label={o} checked={vals.includes(o)} onChange={(e) => { const on = e.currentTarget.checked; setDraft({ kind: 'select', values: on ? [...vals, o] : vals.filter((x) => x !== o) }); }} />)}
                 </Stack>
@@ -357,6 +359,8 @@ export function DataGrid<T>(props: DataGridProps<T>) {
       </Group>
 
       <div className="fb-grid-scroll" ref={scrollRef} style={{ maxHeight }}>
+        {/* 7px cell padding gives the 36px grid row (Flybyte row token) */}
+        {/* eslint-disable-next-line flybyte/spacing-scale */}
         <Table highlightOnHover verticalSpacing={7} className="fb-grid-table" style={{ width: table.getTotalSize(), minWidth: '100%' }}>
           <Table.Thead className="fb-grid-thead">
             <Table.Tr>

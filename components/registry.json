@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source for the component list: group, summary, preview size and platforms. Edit here, then run `npm run generate`.",
+  "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`.",
   "components": [
     {
       "name": "Brand",
@@ -297,7 +297,11 @@
         "MobileList"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "jsx": [
+        "Cascader",
+        "TreeSelect"
+      ]
     },
     {
       "name": "Combobox",
@@ -622,7 +626,10 @@
         "MobileList"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "jsx": [
+        "Pagination"
+      ]
     },
     {
       "name": "Stepper",

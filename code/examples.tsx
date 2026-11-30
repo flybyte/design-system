@@ -13,7 +13,7 @@ import {
   TagsInput, Text, Textarea, TextInput, ThemeIcon, Timeline, Title, Toggle, Toolbar, Tooltip, Tree, TreeSelect, Typography,
   UnstyledButton, useCombobox, useTree, MantineProvider, useMantineColorScheme, Tour, mergeThemeOverrides,
 } from '@mantine/core';
-import { Calendar, DateInput, DatePicker, DatePickerInput, DateTimePicker, MiniCalendar, MonthPicker, TimeInput, TimePicker, YearPicker } from '@mantine/dates';
+import { Calendar, DateInput, DatePicker, DatePickerInput, DateTimePicker, MiniCalendar, MonthPicker, TimePicker, YearPicker } from '@mantine/dates';
 import {
   AreaChart, BarChart, BarsList, BubbleChart, BulletChart, CandlestickChart, CompositeChart, DonutChart, FunnelChart,
   GaugeChart, Heatmap, LineChart, PieChart, RadarChart, RadialBarChart, SankeyChart, ScatterChart, Sparkline,
@@ -484,6 +484,8 @@ function SelectAllCheckbox() {
   return (
     <Stack gap={6}>
       <Checkbox label="All permissions" checked={all} indeterminate={some} aria-checked={some ? 'mixed' : all} onChange={() => setOn(all ? [] : PERMS)} />
+      {/* 22px = checkbox (16) + its label gap (6): children line up with the parent's label */}
+      {/* eslint-disable-next-line flybyte/spacing-scale */}
       <Stack gap={6} pl={22}>{PERMS.map((x) => <Checkbox key={x} label={x} checked={on.includes(x)} onChange={(e) => { const checked = e.currentTarget.checked; setOn((c) => checked ? [...c, x] : c.filter((y) => y !== x)); }} />)}</Stack>
     </Stack>
   );
@@ -533,7 +535,7 @@ function makeProjects(n: number, seed = 7): ProjectRow[] {
 }
 const fmtDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 const fmtMoney = (v: number) => `CHF ${v.toLocaleString('de-CH', { minimumFractionDigits: 2 })}`;
-const Stars = ({ n }: { n: number }) => <Group gap={1} wrap="nowrap" role="img" aria-label={`${n} of 5 stars`}>{Array.from({ length: 5 }, (_, i) => i < n ? <IconStarFilled key={i} size={14} className="fb-star" /> : <IconStar key={i} size={14} className="fb-star-off" />)}</Group>;
+const Stars = ({ n }: { n: number }) => <Group gap={2} wrap="nowrap" role="img" aria-label={`${n} of 5 stars`}>{Array.from({ length: 5 }, (_, i) => i < n ? <IconStarFilled key={i} size={14} className="fb-star" /> : <IconStar key={i} size={14} className="fb-star-off" />)}</Group>;
 const PROJECT_COLUMNS: ColumnDef<ProjectRow, any>[] = [
   { accessorKey: 'assignee', size: 190, meta: { label: 'Assignee', filter: { type: 'select', options: PEOPLE } }, sortingFn: (a, b) => PEOPLE[a.original.assignee].localeCompare(PEOPLE[b.original.assignee]),
     filterFn: (row, _id, f: any) => !f?.values?.length || f.values.includes(PEOPLE[row.original.assignee]), header: 'Assignee',
@@ -665,7 +667,7 @@ function SwitchChipDemo() {
       <Row gap="lg"><Switch label="Email notifications" defaultChecked /><Switch label="Off" /><Switch label="Disabled" disabled /><Switch size="sm" label="Small" defaultChecked /></Row>
       <SwitchGroup label="Channels" defaultValue={['email']}><Group mt={6}><Switch value="email" label="Email" /><Switch value="push" label="Push" /></Group></SwitchGroup>
       <div><L>Chip — filters</L><Chip.Group multiple defaultValue={['open']}><Group gap={6}><Chip value="open">Open</Chip><Chip value="mine">Assigned to me</Chip><Chip value="overdue">Overdue</Chip></Group></Chip.Group></div>
-      <div><L>SegmentedControl — views & filters</L><Row><SegmentedControl data={['All', 'Unread', 'Archived']} /><SegmentedControl size="xs" data={['Code', 'Preview']} /><SchemeDemoToggle /></Row></div>
+      <div><L>SegmentedControl — views & filters</L><Row><SegmentedControl aria-label="Filter" data={['All', 'Unread', 'Archived']} /><SegmentedControl size="xs" aria-label="Mode" data={['Code', 'Preview']} /><SchemeDemoToggle /></Row></div>
     </Col>
   );
 }
@@ -696,7 +698,7 @@ function RatingDemo() {
     <Col gap="lg">
       <div><L>Interactive, with value label</L><Row gap="sm"><Rating value={v} onChange={setV} role="radiogroup" aria-label="Your rating" /><Text size="sm" c="dimmed">{words[v]}</Text></Row></div>
       <div><L>Read-only, half stars, with count</L><Row gap="sm"><Rating value={4.5} fractions={2} readOnly role="img" aria-label="Rated 4.5 out of 5" /><Text size="sm" ff="monospace">4.5</Text><Text size="sm" c="dimmed">· 128 reviews</Text></Row></div>
-      <div><L>Sizes (sm · md · lg)</L><Row gap="lg"><Rating defaultValue={3} size="sm" role="radiogroup" aria-label="Small rating" /><Rating defaultValue={3} size="md" role="radiogroup" aria-label="Medium rating" /><Rating defaultValue={3} size="lg" aria-label="Large rating" /></Row></div>
+      <div><L>Sizes (sm · md · lg)</L><Row gap="lg"><Rating defaultValue={3} size="sm" role="radiogroup" aria-label="Small rating" /><Rating defaultValue={3} size="md" role="radiogroup" aria-label="Medium rating" /><Rating defaultValue={3} size="lg" role="radiogroup" aria-label="Large rating" /></Row></div>
       <div><L>Compact, in table rows</L><Row gap={6}><Rating value={3} readOnly size="xs" role="img" aria-label="Rated 3 out of 5" /><Text size="xs" c="dimmed">3.0</Text></Row></div>
     </Col>
   );
@@ -900,7 +902,7 @@ function SkeletonDemo() {
   return (
     <Stack gap="lg">
       <Group justify="space-between"><Text size="sm" c="dimmed">Placeholders mirror the final layout while content loads.</Text>
-        <SegmentedControl size="xs" value={m} onChange={(v) => setM(v as SkMotion)} data={[{ value: 'none', label: 'Static' }, { value: 'pulse', label: 'Pulse' }, { value: 'shimmer', label: 'Shimmer' }]} /></Group>
+        <SegmentedControl size="xs" aria-label="Skeleton animation" value={m} onChange={(v) => setM(v as SkMotion)} data={[{ value: 'none', label: 'Static' }, { value: 'pulse', label: 'Pulse' }, { value: 'shimmer', label: 'Shimmer' }]} /></Group>
       <SimpleGrid cols={3} spacing="lg">
         <div><L>Shapes</L><Stack gap="sm">
           <Group gap="sm" align="flex-end"><Sk motion={m} circle h={48} w={48} /><Sk motion={m} circle h={36} w={36} /><Sk motion={m} circle h={24} w={24} /><Sk motion={m} h={48} w={48} /><Sk motion={m} h={36} w={36} /><Sk motion={m} h={24} w={24} /></Group>
@@ -1045,7 +1047,7 @@ function BadgeDemo() {
         <Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Active</Badge><Badge color="fbInfo" leftSection={<span className="fb-dot" />}>In progress</Badge><Badge color="fbWarn" leftSection={<span className="fb-dot" />}>Pending</Badge><Badge color="fbErr" leftSection={<span className="fb-dot" />}>Failed</Badge><Badge color="gray" leftSection={<span className="fb-dot" />}>Draft</Badge></Row></div>
       <div><L>Attention — filled hint, only for things waiting on the user</L><Row gap={6}><Badge color="fbHint" variant="filled">Needs you</Badge><Badge color="fbHint" variant="filled" circle size="sm">4</Badge><Badge color="fbHint">Review requested</Badge></Row></div>
       <div><L>Counts — neutral circle</L><Row gap={6}><Badge circle size="sm">3</Badge><Badge circle>12</Badge><Badge size="sm">99+</Badge></Row></div>
-      <div><L>Variants (neutral)</L><Row gap={6}><Badge variant="light">Light</Badge><Badge variant="filled" color="gray">Filled</Badge><Badge variant="outline" color="gray">Outline</Badge><Badge variant="default">Default</Badge><Badge variant="dot" color="fbOk">Dot</Badge><Badge variant="transparent" color="gray">Transparent</Badge></Row></div>
+      <div><L>Variants (neutral)</L><Row gap={6}><Badge variant="light">Light</Badge><Badge variant="filled" color="gray">Filled</Badge><Badge variant="outline" color="gray">Outline</Badge><Badge variant="default">Default</Badge><Badge variant="dot" color="fbOk">Dot</Badge></Row></div>
       <div><L>Accent — the user's accent, for "new" or "selected"</L><Row gap={6}><Badge variant="filled" color="fbGray">New</Badge><Badge variant="outline" color="fbGray">Beta</Badge></Row></div>
       <div><L>Sizes · with icon · tags</L><Row gap={6}><Badge size="xs">xs</Badge><Badge size="sm">sm</Badge><Badge size="md">md</Badge><Badge size="lg">lg</Badge><Badge size="xl">xl</Badge><Badge leftSection={I(IconLock, 11)}>Read-only</Badge><Badge variant="outline" color="gray" ff="monospace" tt="none">v2.4.0</Badge><Badge radius="xs" size="xs" ff="monospace">PRJ</Badge></Row></div>
     </Col>
@@ -1204,7 +1206,7 @@ function DatesInputsDemo() {
       <DatePickerInput type="range" label="Period" placeholder="Pick dates" defaultValue={['2026-12-01', '2026-12-14']} />
       <DateInput label="Birthday (typed)" placeholder="DD.MM.YYYY" valueFormat="DD.MM.YYYY" />
       <DateTimePicker label="Meeting" placeholder="Pick date and time" defaultValue="2026-12-04 14:30:00" />
-      <TimeInput label="Start time" leftSection={I(IconClock, 14)} defaultValue="09:00" />
+      <TimePicker label="Start time" format="24h" leftSection={I(IconClock, 14)} defaultValue="09:00" />
       <TimePicker label="Reminder" defaultValue="16:45" withDropdown />
     </SimpleGrid>
   );
@@ -1317,7 +1319,7 @@ function RailMini({ active = 1 }: { active?: number }) {
       <FlybyteMark square size={40} label="Flybyte home" />
       <hr className="fb-rail-sep" />
       {ws.map(([m, n], i) => <Tooltip key={m} label={['Marketing', 'Acme Corp', 'Finance'][i]} position="right"><Indicator disabled={!n} label={n} size={16} color="fbHint" offset={2}><a className="fb-tile" href="#" aria-current={i === active ? 'page' : undefined}>{m}</a></Indicator></Tooltip>)}
-      <button className="fb-tile fb-tile--add" aria-label="Add workspace">{I(IconPlus)}</button>
+      <UnstyledButton className="fb-tile fb-tile--add" aria-label="Add workspace">{I(IconPlus)}</UnstyledButton>
     </nav>
   );
 }
@@ -1386,11 +1388,11 @@ function AttentionDemo() {
 }
 function KanbanDemo() {
   const card = (id: string, title: string, meta: string, sub: string, att = false) => (
-    <a className={`fb-kanban-card${att ? ' fb-attention' : ''}`} href="#" key={id}><Group gap={7}><span className="fb-kanban-id">{id}</span><Text size="xs" c="dimmed" ff="monospace">{meta}</Text></Group><div className="fb-kanban-title">{title}</div><Group justify="space-between" mt={6}><Text size="xs" c="dimmed">{sub}</Text>{att && <Badge color="fbHint" variant="filled" size="sm">Needs you</Badge>}</Group></a>);
+    <a className={`fb-kanban-card${att ? ' fb-attention' : ''}`} href="#" key={id}><Group gap={6}><span className="fb-kanban-id">{id}</span><Text size="xs" c="dimmed" ff="monospace">{meta}</Text></Group><div className="fb-kanban-title">{title}</div><Group justify="space-between" mt={6}><Text size="xs" c="dimmed">{sub}</Text>{att && <Badge color="fbHint" variant="filled" size="sm">Needs you</Badge>}</Group></a>);
   return (
     <Stack gap={10}>
       <Group justify="space-between"><Group gap={10}><Box style={{ display: "flex", transform: "rotate(90deg)" }}>{I(IconChevronRight, 14)}</Box><Text fw={700}>Sprint 48</Text><Badge color="fbInfo" leftSection={<span className="fb-grid-dot" />}>In progress</Badge><Text size="xs" c="dimmed">3/8 done</Text></Group><Button leftSection={I(IconPlus, 13)}>Card</Button></Group>
-      <SimpleGrid cols={3} spacing={9}>
+      <SimpleGrid cols={3} spacing={10}>
         <div className="fb-well">{card('WEB-12', 'Update pricing page', '3 pts', 'Mia K.')}{card('WEB-15', 'Fix footer links', '1 pt', 'Lea F.')}</div>
         <div className="fb-well">{card('WEB-9', 'Approve new hero copy', '2 pts', 'You', true)}</div>
         <div className="fb-well">{card('WEB-3', 'Cookie banner', '2 pts', 'Jonas W.')}</div>
@@ -1409,7 +1411,7 @@ function StatCardsDemo() {
 function AuthCardDemo() {
   return (
     <Center bg="var(--fb-backdrop)" p="xl">
-      <Paper w={360} p={32} shadow="lg" bg="var(--fb-body)">
+      <Paper w={360} p="xl" shadow="lg" bg="var(--fb-body)">
         <Group justify="space-between"><FlybyteMark square size={46} /><SchemeDemoToggle /></Group>
         <Title order={1} fz={26} mt="lg">Sign in</Title><Text c="dimmed" size="sm">Enter your credentials to continue.</Text>
         <Stack mt="lg"><TextInput label="Email" /><PasswordInput label="Password" /><Button variant="filled" size="sm" fullWidth mt="md" rightSection={I(IconArrowRight, 14)}>Sign in</Button></Stack>
@@ -1464,7 +1466,7 @@ function AppearanceDemo() {
           <Box p="md" style={{ border: '1px solid var(--fb-border)', borderRadius: 4 }}>
         <SimpleGrid cols={2} spacing="lg">
           <Stack gap="sm"><Group><Button variant="filled" leftSection={I(IconCheck, 13)}>Save</Button><Button>Cancel</Button></Group><Box w={220}><NavLink label="Active item" leftSection={I(IconFolder, 18)} active rightSection={<Badge size="sm" circle>3</Badge>} /><NavLink label="Other item" leftSection={I(IconWorld, 18)} /></Box><TextInput placeholder="Focused field" className="fb-force-focus" aria-label="Focused field" /></Stack>
-          <Stack gap="sm"><Group><SegmentedControl data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} thumbLabel="Sample slider" /><Progress value={58} aria-label="Sample progress" /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
+          <Stack gap="sm"><Group><SegmentedControl aria-label="Sample segmented control" data={['On', 'Off']} /><Switch defaultChecked aria-label="Switch" /><Radio defaultChecked aria-label="Radio" /><Checkbox defaultChecked aria-label="Checkbox" /></Group><Slider defaultValue={64} thumbLabel="Sample slider" /><Progress value={58} aria-label="Sample progress" /><Group gap={6}><Badge variant="filled" color={accent}>New</Badge><Anchor href="#" c="var(--fb-primary-text)">Accent link</Anchor></Group></Stack>
         </SimpleGrid>
       </Box>
         </div>
@@ -1499,7 +1501,7 @@ function DashboardScreen() {
       <RailMini active={1} />
       <SubNav title="Analytics" items={[['Overview', IconLayoutDashboard, null], ['Reports', IconChartBar, 12], ['Alerts', IconBell, 2, true], ['Data sources', IconLink, 5]]} active={0} />
       <Box style={{ flex: 1, minWidth: 0, overflow: 'auto' }} p="18px 36px 36px">
-        <PageHead title="Overview" sub="Acme Corp · last 30 days" actions={<><SegmentedControl size="xs" data={['7d', '30d', '90d']} defaultValue="30d" /><Button leftSection={I(IconDownload, 13)}>Export</Button></>} />
+        <PageHead title="Overview" sub="Acme Corp · last 30 days" actions={<><SegmentedControl size="xs" aria-label="Period" data={['7d', '30d', '90d']} defaultValue="30d" /><Button leftSection={I(IconDownload, 13)}>Export</Button></>} />
         <Box mt="lg"><StatCardsDemo /></Box>
         <SimpleGrid cols={3} spacing="md" mt="md">
           <Paper p="md" style={{ gridColumn: 'span 2' }}><Group justify="space-between" mb="sm"><Title order={3}>Traffic and sign-ups</Title><Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Live</Badge></Group><AreaChart h={220} data={months} dataKey="month" series={[{ name: 'visits', color: 'fbGray.4' }, { name: 'signups', color: 'fbBlue.4' }]} curveType="monotone" withLegend /></Paper>
@@ -1519,7 +1521,7 @@ function WikiScreen() {
     <Frame>
       <RailMini active={0} />
       <Box className="fb-subnav" style={{ flex: '0 0 240px' }}>
-        <TextInput size="xs" placeholder="Search pages" leftSection={I(IconSearch, 13)} rightSection={<Kbd>⌘K</Kbd>} rightSectionWidth={44} mb="sm" />
+        <TextInput size="xs" aria-label="Search pages" placeholder="Search pages" leftSection={I(IconSearch, 13)} rightSection={<Kbd>⌘K</Kbd>} rightSectionWidth={44} mb="sm" />
         <Text className="fb-overline" mb={4}>Marketing space</Text>
         <Tree data={WIKI_TREE} tree={tree} levelOffset={16} renderNode={({ node, hasChildren, elementProps }) => <Group gap={6} {...elementProps} className={`${elementProps.className} fb-tree-node`} data-active={node.value === 'deploy' || undefined}>{hasChildren ? I(IconFolder, 14) : I(IconFileText, 14)}<Text size="sm">{node.label}</Text></Group>} />
         <Button mt="md" size="compact-sm" leftSection={I(IconPlus, 13)}>New page</Button>
@@ -1565,8 +1567,8 @@ function TicketsScreen() {
       <Box style={{ flex: 1, minWidth: 0, overflow: 'auto' }} p="18px 36px 36px">
         <PageHead title="All open" sub="37 tickets across 12 customers." actions={<Button variant="filled" leftSection={I(IconPlus, 13)}>New ticket</Button>} />
         <Group justify="space-between" mt="lg" mb="sm" wrap="wrap">
-          <Group gap="sm"><TextInput placeholder="Search tickets..." leftSection={I(IconSearch, 14)} w={260} size="xs" /><Chip.Group multiple defaultValue={['high']}><Group gap={6}><Chip value="high">High priority</Chip><Chip value="unassigned">Unassigned</Chip><Chip value="sla">SLA at risk</Chip></Group></Chip.Group></Group>
-          <Group gap={8}><SegmentedControl size="xs" data={['List', 'Board']} /><Button leftSection={I(IconFilter, 13)}>Filters</Button></Group>
+          <Group gap="sm"><TextInput aria-label="Search tickets" placeholder="Search tickets..." leftSection={I(IconSearch, 14)} w={260} size="xs" /><Chip.Group multiple defaultValue={['high']}><Group gap={6}><Chip value="high">High priority</Chip><Chip value="unassigned">Unassigned</Chip><Chip value="sla">SLA at risk</Chip></Group></Chip.Group></Group>
+          <Group gap={8}><SegmentedControl size="xs" aria-label="View" data={['List', 'Board']} /><Button leftSection={I(IconFilter, 13)}>Filters</Button></Group>
         </Group>
         <Table.ScrollContainer minWidth={760} className="fb-table-frame">
           <Table>
@@ -1610,7 +1612,7 @@ function ApiClientScreen() {
                 {[['limit', '20', 'Page size'], ['status', 'active', 'Filter by status']].map(([k, v, d]) => <Table.Tr key={k}><Table.Td><Checkbox defaultChecked aria-label={`Enable ${k}`} /></Table.Td><Table.Td ff="monospace" fz={13}>{k}</Table.Td><Table.Td ff="monospace" fz={13}>{v}</Table.Td><Table.Td c="dimmed" fz={13}>{d}</Table.Td></Table.Tr>)}</Table.Tbody></Table></Tabs.Panel></Tabs>
           </Box></Splitter.Pane>
           <Splitter.Pane defaultSize="55%"><Box p="sm" px="lg">
-            <Group justify="space-between" mb="xs"><Group gap="sm"><Text fw={600} size="sm">Response</Text><Badge color="fbOk" variant="light" ff="monospace">200 OK</Badge><Text size="xs" c="dimmed" ff="monospace">142 ms · 2.3 KB</Text></Group><SegmentedControl size="xs" data={['Pretty', 'Raw', 'Headers']} /></Group>
+            <Group justify="space-between" mb="xs"><Group gap="sm"><Text fw={600} size="sm">Response</Text><Badge color="fbOk" variant="light" ff="monospace">200 OK</Badge><Text size="xs" c="dimmed" ff="monospace">142 ms · 2.3 KB</Text></Group><SegmentedControl size="xs" aria-label="Response format" data={['Pretty', 'Raw', 'Headers']} /></Group>
             <pre className="fb-code-block">{'{\n  "data": [\n    { "id": "cus_1042", "name": "Acme Corp", "status": "active" },\n    { "id": "cus_1043", "name": "Globex", "status": "active" }\n  ],\n  "next": "cus_1044"\n}'}</pre>
           </Box></Splitter.Pane>
         </Splitter>

@@ -431,7 +431,7 @@ function LogStreamDemo() {
     <div className="fb-log">
       <Group className="fb-log-bar" gap="xs" wrap="nowrap">
         <TextInput aria-label="Filter log" placeholder="Filter…" leftSection={<IconSearch size={14} />} w={220} value={q} onChange={(e) => setQ(e.currentTarget.value)} />
-        <SegmentedControl size="xs" value={level} onChange={setLevel} data={[{ value: 'all', label: 'All' }, { value: 'WARN', label: `Warnings ${counts.WARN}` }, { value: 'ERROR', label: `Errors ${counts.ERROR}` }]} />
+        <SegmentedControl size="xs" aria-label="Level" value={level} onChange={setLevel} data={[{ value: 'all', label: 'All' }, { value: 'WARN', label: `Warnings ${counts.WARN}` }, { value: 'ERROR', label: `Errors ${counts.ERROR}` }]} />
         <Box style={{ flex: 1 }} />
         <Switch size="sm" label="Follow" checked={follow} onChange={(e) => setFollow(e.currentTarget.checked)} />
         <Button leftSection={paused ? <IconPlayerPlay size={14} /> : <IconPlayerPause size={14} />} onClick={() => setPaused((p) => !p)}>{paused ? 'Resume' : 'Pause'}</Button>
@@ -502,13 +502,16 @@ function DiffViewerDemo() {
       <Group className="fb-diff-bar" justify="space-between">
         <Group gap="xs"><IconFile size={15} /><Text size="sm" ff="monospace">migrations/0042_add_invoice_currency.ts</Text>
           <Text size="xs" className="fb-diff-stat" data-kind="add">+{adds}</Text><Text size="xs" className="fb-diff-stat" data-kind="del">−{dels}</Text></Group>
-        <SegmentedControl size="xs" value={mode} onChange={setMode} data={[{ value: 'unified', label: 'Unified' }, { value: 'split', label: 'Side by side' }]} />
+        <SegmentedControl size="xs" aria-label="Diff view" value={mode} onChange={setMode} data={[{ value: 'unified', label: 'Unified' }, { value: 'split', label: 'Side by side' }]} />
       </Group>
+      {/* A diff is a code grid, not a data table: plain <table> without Table's hover and striping. */}
       {mode === 'unified' ? (
+        // eslint-disable-next-line flybyte/prefer-ds-components
         <table className="fb-diff-table" aria-label="Changes, unified view"><tbody>
           {rows.map((r, k) => <tr key={k} data-kind={r.kind}><td className="fb-diff-n">{r.a ?? ''}</td><td className="fb-diff-n">{r.b ?? ''}</td><td className="fb-diff-sign" aria-label={r.kind === 'add' ? 'added' : r.kind === 'del' ? 'removed' : undefined}>{sign(r.kind)}</td><td className="fb-diff-code">{r.text || ' '}</td></tr>)}
         </tbody></table>
       ) : (
+        // eslint-disable-next-line flybyte/prefer-ds-components
         <table className="fb-diff-table" data-split aria-label="Changes, side by side"><tbody>
           {pairs.map((p, k) => (
             <tr key={k}>
