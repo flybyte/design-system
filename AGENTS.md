@@ -10,11 +10,12 @@ This file is the single instruction surface for agents (Claude Code, Codex, Copi
 | [`platforms.json`](https://flybyte.github.io/design-system/platforms.json) (`platforms.json` in the repo) | The platform data alone, keyed by component |
 | [`llms.txt`](https://flybyte.github.io/design-system/llms.txt) | Short index of guides and components, with the mobile exceptions inline |
 | `components/<Name>/README.md` | The guide per component: usage, Do / Don't / Accessibility, Platforms |
+| `eslint/index.js` (later `@flybyte/eslint`) | Lint rules that check your code against these conventions and say what to use instead (see below) |
 
 ## Building an app with Flybyte UI
 
 1. **Stack:** React 19, Mantine 9 (`@mantine/core`, `@mantine/hooks`, plus `dates`, `charts`, `notifications`, `modals`, `spotlight`, `dropzone`, `carousel` as needed), `@tabler/icons-react`, and `@tanstack/react-table@^8` if you use the DataGrid.
-2. **Copy into the app:** `code/theme.ts`, `code/accent.ts`, `code/flybyte.css`, `code/platform.ts`; add `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx` and `code/appearance.tsx` when you use their components. Import Mantine's CSS first, then `flybyte.css`.
+2. **Copy into the app:** `code/theme.ts`, `code/accent.ts`, `code/flybyte.css`, `code/platform.ts`; add `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx`, `code/appearance.tsx` and `code/patterns.tsx` when you use their components. Import Mantine's CSS first, then `flybyte.css`. Copy `eslint/` and add its config (step 8).
 3. **Wrap the app:** `<MantineProvider theme={useFlybyteTheme(accent)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`, and call `applyPlatform()` once before rendering.
 4. **Know your platform:** web (browser), desktop (Electron) or mobile (Capacitor on iOS/Android). Use `useMobileLayout()` to choose between the desktop and the mobile layout.
 5. **Pick components:** look them up in `components.json`. Before you use one, check `platforms[<your platform>]`:
@@ -22,7 +23,23 @@ This file is the single instruction surface for agents (Claude Code, Codex, Copi
    - `adapt`: use it, applying `mobileNote` (or `desktopNote`).
    - `no`: don't use it on that platform; use `mobileAlternatives` (or `desktopAlternatives`) instead.
 6. **Layouts:** desktop apps follow `patterns.md` (a draft, planned for Mission Control; other apps may differ). Mobile screens are `MobileLayout` = `MobileHeader` + content + `MobileTabBar`; see the **MobileScreen** template and `mobile.md`.
-7. **Follow the guides:** `foundations.md` (states incl. AI-agent states, motion, elevation, icons, focus, RTL, writing), `theming.md` (accents, tokens), `mobile.md` (platforms and touch rules), and the **Brand** component (logo vs mascot).
+7. **Follow the guides:** `foundations.md` (states incl. AI-agent states, motion, elevation, icons, focus, RTL, writing), `theming.md` (accents, tokens), `mobile.md` (platforms and touch rules), `ACCESSIBILITY.md` (WCAG 2.2 AA), and the **Brand** component (logo vs mascot).
+8. **Use the behaviour patterns** instead of inventing your own: MasterDetail, UnsavedChanges, ErrorRetry, PermissionDenied, SearchFilters, Shortcuts, OfflineUndo (`patterns.md`, `code/patterns.tsx`).
+9. **Run the lint rules and fix every message** before you finish: add `flybyte.configs.recommended` from `eslint/index.js` to the app's `eslint.config.js` (Stylelint: `stylelint.config.js`). Mark platform-specific files with `.mobile.tsx` / `.desktop.tsx`, a `mobile/` folder, or `// @flybyte-platform mobile` at the top so platform rules apply.
+
+### What the lint rules check
+
+| Rule | Catches | Fix it says |
+|---|---|---|
+| `flybyte/no-hardcoded-colors` | `#hex`, `rgb()`, named colours in `c`, `color`, `bg`, `style` | tokens, semantic colours, accent variables |
+| `flybyte/valid-variant` | variants the theme doesn't style (`gradient`, `white`…) | the allowed list per component |
+| `flybyte/platform-components` | e.g. `Menu` in a mobile file, `MobileTabBar` in a desktop file | the alternative from the registry |
+| `flybyte/require-accessible-name` | unnamed icon buttons, fields, sliders, progress bars, listboxes, segmented controls | the prop to add |
+| `flybyte/aria-patterns` | expandable `NavLink` without `component="button"`, `Rating` with a label but no role, extra elements inside `Tabs.List` | the pattern |
+| `flybyte/prefer-ds-components` | raw `button`, `input`, `select`, `textarea`, `table`, `dialog` | the Flybyte component |
+| `flybyte/spacing-scale` (warning) | spacing below 40px off the token scale | the scale |
+| `flybyte/no-restricted-components` | `TimeInput` | `TimePicker format="24h"` |
+| Stylelint | colour literals outside token definitions | use or define a token |
 
 ### Mobile in one minute
 
@@ -45,17 +62,18 @@ The platform layer in `flybyte.css` makes buttons and inputs 44px tall, gives ic
 - Theme and accent choice: use `code/appearance.tsx` (header `AppearanceButton`, `AccountMenu` with an Appearance submenu, or `AppearanceSheet` on mobile). Offer Light, Dark and Automatic; Automatic is the default. No bare sun/moon toggle.
 - The **logo mark** (`flybyte-icon.svg`, `FlybyteMark`) is the app icon: rail, sign-in, favicon. The **mascot** is only for empty states, welcome, success and error moments; never in navigation.
 - Dates "3 Dec 2026", times 24-hour (`TimePicker format="24h"`, not `TimeInput`), money "CHF 1’250.00" in mono with tabular figures.
-- Icon-only buttons need an `aria-label` (and a `Tooltip` on desktop). Every input needs a label.
+- Icon-only buttons need an `aria-label` (and a `Tooltip` on desktop). Every input, slider, progress bar and segmented control needs a name. Text over images sits on `.fb-scrim`. Every drag needs a click alternative. Target: WCAG 2.2 AA (`ACCESSIBILITY.md`).
 - AI actions that change anything outside the conversation need an approval step (see Chat and foundations: agentic states).
 
 ## Working on this repository
 
-- **Sources of truth:** `code/` (theme, CSS, components, examples), `components/*/README.md` (guides), `*.md` at the root (guides), `tokens.*`, `platforms.json`, `showcase/` (site build, `showcase/cards.json` = component list with platforms), `tests/`.
-- **Build and check before you push:** `npm ci && npm run typecheck && npm run build && npm test` (set `PW_CHROMIUM_PATH` to a Chrome binary if Playwright's browsers aren't installed).
+- **Sources of truth (edit these):** `components/registry.json` (component list, groups, preview sizes, platforms), `tokens.json` (colours, type, spacing), `code/` (theme, CSS, components, demos), `components/*/README.md` (guides, except the generated block), the root `*.md` guides, `eslint/`, `showcase/`, `tests/`.
+- **Generated (never edit by hand):** `platforms.json`, the `<!-- generated:platforms -->` block of every guide, the tables in `mobile.md`, `tokens.css`, and the token blocks in `code/flybyte.css`. Run `npm run generate` after changing the registry or `tokens.json`. CI fails when they are out of date.
+- **Build and check before you push:** `npm ci && npm run typecheck && npm run generate && npm run lint && npm run build && npm test` (set `PW_CHROMIUM_PATH` to a Chrome binary if Playwright's browsers aren't installed).
 - **A new component needs:**
   - its preview in `code/examples.tsx`, `code/extras.tsx` or `code/mobile.tsx`;
-  - an entry in `showcase/cards.json` **with platforms** (and alternatives wherever a platform is `no`), mirrored in `platforms.json`;
-  - a `components/<Name>/README.md` with Do / Don't / Accessibility and the Platforms lines;
+  - an entry in `components/registry.json` **with platforms** (and alternatives wherever a platform is `no`); then `npm run generate`;
+  - a `components/<Name>/README.md` with Do / Don't / Accessibility, ending with the empty `<!-- generated:platforms -->` markers;
   - a behaviour test when it has logic. Smoke, accessibility, metadata and visual tests pick it up automatically.
 - **Visual changes:** after an intended change, run the **Update visual baselines** workflow (or `npm run test:docker:update`) so the master screenshots match. Live demos must render a fixed state when `window.FLYBYTE_STILL` is set (see LogStream).
-- **Accessibility:** the axe scan fails on any new rule. Known issues are listed in `tests/A11Y-BACKLOG.md` and `tests/a11y.spec.ts` (`KNOWN`). Fix them; don't extend the list.
+- **Accessibility:** the axe scan (WCAG 2.0–2.2 A/AA, every impact) has no exception list: fix the cause, preferably centrally in `theme.ts` or `flybyte.css`. `code/` must pass `npm run lint` with zero warnings; an `eslint-disable` needs a comment saying why.

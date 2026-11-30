@@ -12,8 +12,11 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 | `code/theme.ts`, `code/accent.ts`, `code/flybyte.css` | Theme, accent switching and brand CSS: copy these into an app |
 | `code/examples.tsx`, `code/extras.tsx`, `code/datagrid.tsx` | Source of every preview and template; DataGrid, Chat, ContextMenu, Banner, StatusDot, Timestamp, Timer, MetadataList, LogStream, DiffViewer |
 | `code/platform.ts`, `code/mobile.tsx`, `code/appearance.tsx` | Platform detection (web, Electron, Capacitor); mobile components (MobileHeader, MobileTabBar, MobileList, BottomSheet, ActionSheet); theme and accent switcher |
+| `code/patterns.tsx` | Application patterns: MasterDetail, useUnsavedChanges, ErrorState, AccessDenied, FilterBar, shortcuts, OfflineBanner, undoable |
+| `components/registry.json` | **Single source** for the component list (group, summary, source, preview size, platforms); `npm run generate` writes `platforms.json`, the platform block of each guide, the `mobile.md` tables, `tokens.css` and the token blocks in `flybyte.css` |
+| `eslint/`, `eslint.config.js`, `stylelint.config.js` | Design-system lint rules (later `@flybyte/eslint`): no hard-coded colours, valid variants, platform restrictions, accessible names, spacing scale; `npm run lint` |
 | `tokens.json`, `tokens.css` | Colour, type, spacing, radius and shadow tokens |
-| `foundations.md`, `theming.md`, `patterns.md`, `mobile.md`, `mantine.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, app patterns, mobile and platforms, Mantine component inventory |
+| `foundations.md`, `theming.md`, `patterns.md`, `mobile.md`, `mantine.md`, `ACCESSIBILITY.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, app and behaviour patterns, mobile and platforms, Mantine component inventory, accessibility statement (WCAG 2.2 AA) |
 | `platforms.json` | Per component: web, desktop app, mobile app (`yes`, `adapt`, `no`) and what to use instead |
 | `AGENTS.md` | Guide for AI agents using or changing the system; the site also publishes `components.json` and `llms.txt` |
 | `components/<Name>/README.md` | Usage guideline per component |
@@ -30,7 +33,8 @@ Playwright against the built showcase (`tests/`). Every push and pull request ru
 |---|---|
 | `smoke.spec.ts` | every component preview renders in light and dark without errors; every navigation link resolves |
 | `components.spec.ts`, `datagrid.spec.ts`, `extras.spec.ts`, `mobile.spec.ts`, `site.spec.ts` | behaviour: tri-state checkbox, closeable tabs, split button, sidebar, drawer, input groups, DataGrid (paging, sorting, filters, editing, pinning, resizing, columns, tree, infinite loading), theme switch, accent picker, mobile components and touch sizes, appearance switcher, platform metadata |
-| `a11y.spec.ts` | axe-core WCAG 2.1 AA scan of every preview; open items are tracked in `tests/A11Y-BACKLOG.md` |
+| `a11y.spec.ts`, `keyboard.spec.ts` | axe-core scan (WCAG 2.0–2.2, A and AA, every impact, no exceptions) of every preview and the showcase pages; keyboard behaviour of menus, tabs and focus |
+| `consistency.spec.ts`, `lint.spec.ts`, `patterns.spec.ts` | generated files are current, registry matches the demos, tokens match the theme, accent and text contrast; each lint rule fires; behaviour patterns |
 | `visual.spec.ts` | screenshot comparison with the master screenshots in `tests/__screenshots__/`: every component in light and dark at desktop size, and the showcase pages at desktop (1440), tablet (834) and mobile (390) |
 
 Master screenshots only match the environment that made them, so they are rendered in the official Playwright Docker image, the same one CI compares in. To create or update them after an intended visual change, run the **Update visual baselines** workflow in GitHub Actions (it commits them), or locally `npm run test:docker:update`. Until they exist, the visual tests skip themselves.

@@ -176,4 +176,11 @@ With `data-platform="mobile"` (or a coarse pointer):
 | ActionSheet | yes | **no** | yes | List of actions for an item, opened by a tap or long-press. (Desktop: Menu, ContextMenu.) |
 | MobileList | yes | **no** | yes | Touch list: 56px+ rows, drill-down, grouped sections. (Desktop: ListRow, DataGrid, NavLink.) |
 | MobileScreen | yes | **no** | yes | Template: header, content, tab bar, with list → detail, filter sheet and action sheet. (Desktop: AppShell, TicketsScreen.) |
+| MasterDetail | yes | yes | adapt | Built in: the detail replaces the list and Back returns (Android back button too). |
+| UnsavedChanges | yes | yes | yes | The save bar stays above the keyboard; guard the Android back button with the same confirmation. |
+| ErrorRetry | yes | yes | yes |  |
+| PermissionDenied | yes | yes | adapt | No tooltips on phones: show the reason as visible text under the disabled control. |
+| SearchFilters | yes | yes | adapt | Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways. |
+| Shortcuts | yes | yes | **no** | Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item. |
+| OfflineUndo | yes | yes | yes | The offline banner sits below the header; the Undo toast sits above the tab bar. |
 <!-- /generated:availability -->

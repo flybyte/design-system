@@ -2025,6 +2025,141 @@
         "AppShell",
         "TicketsScreen"
       ]
+    },
+    {
+      "name": "MasterDetail",
+      "group": "Application patterns",
+      "summary": "List and detail: resizable split, list → detail on phones",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 400,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Built in: the detail replaces the list and Back returns (Android back button too).",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "UnsavedChanges",
+      "group": "Application patterns",
+      "summary": "Unsaved changes: save bar, leave confirmation, browser warning",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 360,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "The save bar stays above the keyboard; guard the Android back button with the same confirmation.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "ErrorRetry",
+      "group": "Application patterns",
+      "summary": "Error state with Retry and details; failed background save",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 330,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "PermissionDenied",
+      "group": "Application patterns",
+      "summary": "Access denied (403) and controls that say why they are disabled",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 320,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "No tooltips on phones: show the reason as visible text under the disabled control.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "SearchFilters",
+      "group": "Application patterns",
+      "summary": "Search, active filter chips, add filter, result count, empty result",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 330,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "Shortcuts",
+      "group": "Application patterns",
+      "summary": "Keyboard shortcuts: conventions, ? list, keys shown per platform",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 380,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "OfflineUndo",
+      "group": "Application patterns",
+      "summary": "Offline and back online; optimistic action with Undo",
+      "source": "code/patterns.tsx",
+      "preview": {
+        "height": 300,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "The offline banner sits below the header; the Undo toast sits above the tab bar.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
     }
   ]
 }

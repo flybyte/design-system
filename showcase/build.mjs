@@ -90,7 +90,7 @@ const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).diges
 // Component list: components/registry.json is the single source (see scripts/generate.mjs).
 const cards = JSON.parse(read('components/registry.json')).components.map((c) => ({ ...c, covers: c.summary, height: c.preview.height, wide: c.preview.wide }));
 const groups = [...new Set(cards.map((c) => c.group))];
-const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 // Wireframe of the Mission Control app shell (themed with the site tokens).
 const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
 <div class="mock-shell">

@@ -1018,6 +1018,71 @@
     "AppShell",
     "TicketsScreen"
    ]
+  },
+  "MasterDetail": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Built in: the detail replaces the list and Back returns (Android back button too).",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "UnsavedChanges": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "The save bar stays above the keyboard; guard the Android back button with the same confirmation.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ErrorRetry": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "PermissionDenied": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "No tooltips on phones: show the reason as visible text under the disabled control.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SearchFilters": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Shortcuts": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "OfflineUndo": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "The offline banner sits below the header; the Undo toast sits above the tab bar.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
   }
  }
 }

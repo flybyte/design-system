@@ -48,3 +48,19 @@ Optional collapsible groups (sprints, releases, teams) with status badge and pro
 ## Forms and dialogs
 
 Fields stacked with 14px gaps, labels above, hints below, an info `Alert` for caveats, footer right-aligned: Cancel · secondary · primary. Destructive confirmations use the ConfirmDialog rules.
+
+## Behaviour patterns (every app)
+
+Unlike the layouts above, these apply to every Flybyte app. Each has a component page with a live demo; the code is in `code/patterns.tsx`.
+
+| Need | Pattern | Key rule |
+| --- | --- | --- |
+| Browse a list, work on one item | **MasterDetail** | Resizable split on desktop; the detail replaces the list on phones; selection in the URL |
+| Editable records | **UnsavedChanges** | Save bar as soon as something changed; ask before changes are lost |
+| Something failed | **ErrorRetry** | Say what failed and what to do; Try again; details to copy; fail in place |
+| No permission | **PermissionDenied** | 403 page with Request access; disabled controls say why |
+| Find things in a list | **SearchFilters** | Search, active filters as chips, result count, helpful empty result; state in the URL |
+| Work fast | **Shortcuts** | Shared keys (mod+k, /, ?, n, mod+s); never the only way to do something |
+| Connection and mistakes | **OfflineUndo** | Keep working offline; Undo instead of "Are you sure?" for reversible actions |
+
+Not covered yet, to be added when an app needs them: multi-step forms, onboarding, internationalisation.
