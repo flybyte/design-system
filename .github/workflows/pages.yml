@@ -15,13 +15,14 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+# Checks and every test group run as parallel jobs; the site is built and deployed only when all of them pass.
+# Every job uses the same image as the "Update visual baselines" workflow, so screenshots compare pixel-for-pixel.
 jobs:
-  test:
+  checks:
+    name: Checks (types, generated files, lint)
     runs-on: ubuntu-latest
-    # Same image as the "Update visual baselines" workflow, so screenshots compare pixel-for-pixel.
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
-      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
@@ -30,62 +31,68 @@ jobs:
         run: npm run check:generated
       - name: Design-system lint (ESLint + Stylelint rules in eslint/)
         run: npm run lint
+
+  test:
+    name: ${{ matrix.title }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    strategy:
+      fail-fast: false  # one failing group must not hide the results of the others
+      matrix:
+        include:
+          - { project: smoke, title: 'Smoke tests (every preview and page renders)' }
+          - { project: functional, title: 'Functional tests (behaviour, keyboard, patterns, consistency)' }
+          - { project: a11y, title: 'Accessibility tests (axe, WCAG 2.2 AA)' }
+          - { project: visual-desktop, title: 'Visual regression: desktop' }
+          - { project: visual-tablet, title: 'Visual regression: tablet' }
+          - { project: visual-mobile, title: 'Visual regression: mobile' }
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
       - run: npm run build
-      # Each test group is its own step with its own report folder, so the failing step names the problem.
-      # `!cancelled()` lets every group run even when an earlier one failed.
-      - name: Smoke tests (every preview and page renders without errors)
-        id: smoke
-        run: npx playwright test --project=smoke --output=test-results/smoke
-        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/smoke }
-      - name: Functional tests (behaviour, keyboard, patterns, consistency)
-        id: functional
-        if: ${{ !cancelled() }}
-        run: npx playwright test --project=functional --output=test-results/functional
-        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/functional }
-      - name: Accessibility tests (axe, WCAG 2.2 AA)
-        id: a11y
-        if: ${{ !cancelled() }}
-        run: npx playwright test --project=a11y --output=test-results/a11y
-        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/a11y }
-      - name: Visual regression (screenshots vs tests/__screenshots__)
-        id: visual
-        if: ${{ !cancelled() }}
+      - name: ${{ matrix.title }}
+        id: tests
         # Visual tests skip themselves for a viewport until its baselines exist (see "Update visual baselines").
-        run: npx playwright test --project=visual-desktop --project=visual-tablet --project=visual-mobile --output=test-results/visual
-        env: { PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/visual }
+        run: npx playwright test --project=${{ matrix.project }}
       - name: Explain visual failures
-        if: ${{ !cancelled() && steps.visual.outcome == 'failure' }}
+        if: ${{ failure() && steps.tests.outcome == 'failure' && startsWith(matrix.project, 'visual') }}
         run: |
-          msg="Screenshots differ from the baselines. If the change is intended, run the \"Update visual baselines\" workflow, then re-run this one. Otherwise download the playwright-report artifact and open playwright-report/visual/index.html to see the diffs."
-          echo "::error title=Visual regression::$msg"
-          echo "### Visual regression failed" >> "$GITHUB_STEP_SUMMARY"
+          msg="Screenshots differ from the baselines. If the change is intended, run the \"Update visual baselines\" workflow, then re-run this one. Otherwise download the playwright-report-${{ matrix.project }} artifact and open index.html to see the diffs."
+          echo "::error title=Visual regression (${{ matrix.project }})::$msg"
+          echo "### Visual regression failed (${{ matrix.project }})" >> "$GITHUB_STEP_SUMMARY"
           echo "$msg" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload test report (only when tests failed)
-        if: ${{ !cancelled() && (steps.smoke.outcome == 'failure' || steps.functional.outcome == 'failure' || steps.a11y.outcome == 'failure' || steps.visual.outcome == 'failure') }}
+        if: ${{ failure() && steps.tests.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.project }}
           path: |
             playwright-report/
             test-results/
           retention-days: 14
-      - name: Upload site
-        if: github.ref == 'refs/heads/main'
-        # deploy-pages needs this hand-over artifact; keep it for the minimum of one day.
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-          retention-days: 1
-          include-hidden-files: true  # keep dist/.nojekyll (v5 skips hidden files by default)
 
   deploy:
+    name: Build and deploy site
     if: github.ref == 'refs/heads/main'
-    needs: test
+    needs: [checks, test]
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run build
       - uses: actions/configure-pages@v6
+      # deploy-pages needs this hand-over artifact; keep it for the minimum of one day.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          retention-days: 1
+          include-hidden-files: true  # keep dist/.nojekyll (v5 skips hidden files by default)
       - id: deployment
         uses: actions/deploy-pages@v5

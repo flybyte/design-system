@@ -23,7 +23,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : 4,
+  workers: 4,  // GitHub's runners for public repos have 4 CPUs
   // In CI a missing baseline is an error; the "Update visual baselines" workflow (or --update-snapshots) creates them.
   updateSnapshots: process.env.CI ? 'none' : 'missing',
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
