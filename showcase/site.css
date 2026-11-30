@@ -63,6 +63,9 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .readme { margin-top: 24px; }
 
 .tokens td:nth-child(2), .tokens td:nth-child(3) { white-space: nowrap; }
+.content code.hex { white-space: nowrap; }
+.sw-hex { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+[data-theme="dark"] .sw-hex { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
 .sw { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--fb-border); }
 
 /* Theme switch: sun / moon segmented control */

@@ -89,7 +89,10 @@ const SITE_V = crypto.createHash('sha1').update(read('showcase/site.css')).diges
 const cards = JSON.parse(read('showcase/cards.json'));
 const groups = [...new Set(cards.map((c) => c.group))];
 const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
-const md = (s) => marked.parse(s).replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`);
+const md = (s) => marked.parse(s)
+  .replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`)
+  // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
+  .replace(/<code>(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))<\/code>/g, '<code class="hex"><span class="sw-hex" style="background:$1" aria-hidden="true"></span>$1</code>');
 
 const nav = (active, pre) => `
 <a class="brand" href="${pre}index.html"><img src="${pre}assets/flybyte-icon.svg" alt="" width="28" height="28"><span>Flybyte UI</span></a>
