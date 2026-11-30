@@ -75,5 +75,10 @@ The platform layer in `flybyte.css` makes buttons and inputs 44px tall, gives ic
   - an entry in `components/registry.json` **with platforms** (and alternatives wherever a platform is `no`); then `npm run generate`;
   - a `components/<Name>/README.md` with Do / Don't / Accessibility, ending with the empty `<!-- generated:platforms -->` markers;
   - a behaviour test when it has logic. Smoke, accessibility, metadata and visual tests pick it up automatically.
-- **Visual changes:** after an intended change, run the **Update visual baselines** workflow (or `npm run test:docker:update`) so the master screenshots match. Live demos must render a fixed state when `window.FLYBYTE_STILL` is set (see LogStream).
+- **Visual changes: never push a visual change straight to `main`.** Screenshots only match when rendered in the CI image, so:
+  1. Commit the change to a branch and push it.
+  2. Run **Update visual baselines** on that branch (`gh workflow run update-baselines.yml --ref <branch>`). It commits only the screenshots that changed and lists them in the run summary.
+  3. Review that list (and the images): only the parts your change touched may appear. Anything else is a regression: fix it and repeat.
+  4. Merge the branch into `main` (screenshots included). The test workflow on `main` is then green, so a visual failure there always means an unintended change.
+  Live demos must render a fixed state when `window.FLYBYTE_STILL` is set (see LogStream).
 - **Accessibility:** the axe scan (WCAG 2.0–2.2 A/AA, every impact) has no exception list: fix the cause, preferably centrally in `theme.ts` or `flybyte.css`. `code/` must pass `npm run lint` with zero warnings; an `eslint-disable` needs a comment saying why.
