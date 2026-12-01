@@ -73,16 +73,13 @@ jobs:
             test-results/
           retention-days: 14
 
-  deploy:
-    name: Build and deploy site
+  site:
+    name: Build site
     if: github.ref == 'refs/heads/main'
     needs: [checks, test]
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
@@ -94,5 +91,15 @@ jobs:
           path: dist
           retention-days: 1
           include-hidden-files: true  # keep dist/.nojekyll (v5 skips hidden files by default)
+
+  # GitHub's documented pattern: deploy in its own job, after the job that uploaded the artifact has finished.
+  deploy:
+    name: Deploy site
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
