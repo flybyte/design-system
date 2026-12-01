@@ -160,6 +160,19 @@ With `data-platform="mobile"` (or a coarse pointer):
 | TicketsScreen | yes | yes | **no** | use MobileScreen. Use the mobile screen pattern: a MobileList of tickets, tap opens the ticket, filters in a BottomSheet. |
 | ApiClientScreen | yes | yes | **no** | A developer tool for large screens; not offered on phones. |
 | Chat | yes | yes | yes | Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends. |
+| Message | yes | yes | yes |  |
+| PromptInput | yes | yes | yes | Stays above the keyboard and the safe area; Enter inserts a line, the send button sends. |
+| ReasoningSummary | yes | yes | yes |  |
+| ToolExecution | yes | yes | yes |  |
+| ApprovalRequest | yes | yes | yes |  |
+| AgentPlan | yes | yes | yes |  |
+| TaskProgress | yes | yes | yes |  |
+| TerminalOutput | yes | yes | adapt | Lines wrap instead of scrolling sideways; keep the output height small. |
+| Citation | yes | yes | yes |  |
+| Artifact | yes | yes | yes |  |
+| Attachment | yes | yes | yes |  |
+| Checkpoint | yes | yes | yes |  |
+| ModelSelector | yes | yes | yes |  |
 | ContextMenu | yes | yes | **no** | use ActionSheet. Long-press (or a "More" button) opens an ActionSheet with the same actions. |
 | Banner | yes | yes | yes |  |
 | StatusTime | yes | yes | yes | Tap a Timestamp to see the exact time (no hover). |
@@ -170,6 +183,7 @@ With `data-platform="mobile"` (or a coarse pointer):
 | DiffViewer | yes | yes | adapt | Unified view only; side by side is desktop only. |
 | ChatScreen | yes | yes | adapt | The conversation list is its own page; the chat opens full screen with a back button. |
 | SettingsScreen | yes | yes | adapt | The settings navigation is a MobileList page; each section opens full screen; the save bar sits above the keyboard. |
+| AgentRunScreen | yes | yes | adapt | The plan and outputs move above the timeline; the composer stays at the bottom. |
 | MobileHeader | yes | **no** | yes | Top bar of a mobile screen: back button, title, up to 2 actions. (Desktop: AppShell, Breadcrumbs.) |
 | MobileTabBar | yes | **no** | yes | Bottom navigation with 3–5 top-level sections. (Desktop: Sidebar, AppShell.) |
 | BottomSheet | yes | **no** | yes | Panel that slides up from the bottom for short tasks, filters, details and pickers. (Desktop: Drawer, Modal, Menu.) |

@@ -1,6 +1,9 @@
 {
   "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`. `templateGroups` puts those groups under Templates on the showcase (composites: screens and application patterns); every other group is under Components.",
-  "templateGroups": ["Application patterns", "Example screens"],
+  "templateGroups": [
+    "Application patterns",
+    "Example screens"
+  ],
   "components": [
     {
       "name": "Brand",
@@ -1696,6 +1699,309 @@
       "desktopAlternatives": []
     },
     {
+      "name": "Message",
+      "group": "AI & messaging",
+      "summary": "One conversation turn: user, assistant or system; streaming, error with Retry, stopped",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 520,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "Message",
+        "MessageText",
+        "CopyAction"
+      ]
+    },
+    {
+      "name": "PromptInput",
+      "group": "AI & messaging",
+      "summary": "Composer: auto-growing text, attachments, toolbar slot, Send ↔ Stop",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "Stays above the keyboard and the safe area; Enter inserts a line, the send button sends.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "PromptInput"
+      ]
+    },
+    {
+      "name": "ReasoningSummary",
+      "group": "AI & messaging",
+      "summary": "“Thought for 12 s”: collapsed summary of the model’s reasoning; “Thinking…” while running",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 220,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ReasoningSummary"
+      ]
+    },
+    {
+      "name": "ToolExecution",
+      "group": "AI & messaging",
+      "summary": "One tool call: state, duration, input and output on demand",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 380,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ToolExecution",
+        "StateIcon"
+      ]
+    },
+    {
+      "name": "ApprovalRequest",
+      "group": "AI & messaging",
+      "summary": "Human approval before an action with side effects: what, impact, risk, Approve / Deny",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ApprovalRequest"
+      ]
+    },
+    {
+      "name": "AgentPlan",
+      "group": "AI & messaging",
+      "summary": "Steps an agent will take, current step, results; approve a plan before it runs",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 460,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "AgentPlan"
+      ]
+    },
+    {
+      "name": "TaskProgress",
+      "group": "AI & messaging",
+      "summary": "Long-running agent task: progress, current activity, elapsed time, Cancel / Retry",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 500,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "TaskProgress"
+      ]
+    },
+    {
+      "name": "TerminalOutput",
+      "group": "AI & messaging",
+      "summary": "A command and its output, exit code, copy",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Lines wrap instead of scrolling sideways; keep the output height small.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "TerminalOutput"
+      ]
+    },
+    {
+      "name": "Citation",
+      "group": "AI & messaging",
+      "summary": "Numbered inline source markers and the list of sources",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "Citation",
+        "SourceList"
+      ]
+    },
+    {
+      "name": "Artifact",
+      "group": "AI & messaging",
+      "summary": "A generated output (code, document, data, image) with version, preview and actions",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 440,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "Artifact"
+      ]
+    },
+    {
+      "name": "Attachment",
+      "group": "AI & messaging",
+      "summary": "File, image or link attached to a prompt: upload progress, errors, remove",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "Attachment"
+      ]
+    },
+    {
+      "name": "Checkpoint",
+      "group": "AI & messaging",
+      "summary": "Restorable point in a conversation or run",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "Checkpoint"
+      ]
+    },
+    {
+      "name": "ModelSelector",
+      "group": "AI & messaging",
+      "summary": "Choose a model: provider groups, description, capabilities",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 200,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ModelSelector"
+      ]
+    },
+    {
       "name": "ContextMenu",
       "group": "Overlays",
       "summary": "Context menu (right-click)",
@@ -1892,6 +2198,26 @@
       ],
       "desktopNote": "",
       "desktopAlternatives": []
+    },
+    {
+      "name": "AgentRunScreen",
+      "group": "Example screens",
+      "summary": "Template: one agent run (plan, timeline, approval, outputs, composer)",
+      "source": "code/ai.tsx",
+      "preview": {
+        "height": 760,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "The plan and outputs move above the timeline; the composer stays at the bottom.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta"
     },
     {
       "name": "MobileHeader",

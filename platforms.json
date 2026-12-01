@@ -847,6 +847,123 @@
    "desktopNote": "",
    "desktopAlternatives": []
   },
+  "Message": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "PromptInput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "Stays above the keyboard and the safe area; Enter inserts a line, the send button sends.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ReasoningSummary": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ToolExecution": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ApprovalRequest": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AgentPlan": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "TaskProgress": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "TerminalOutput": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Lines wrap instead of scrolling sideways; keep the output height small.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Citation": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Artifact": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Attachment": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Checkpoint": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ModelSelector": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
   "ContextMenu": {
    "web": "yes",
    "desktop": "yes",
@@ -942,6 +1059,15 @@
    "mobileAlternatives": [
     "MobileList"
    ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "AgentRunScreen": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "The plan and outputs move above the timeline; the composer stays at the bottom.",
+   "mobileAlternatives": [],
    "desktopNote": "",
    "desktopAlternatives": []
   },

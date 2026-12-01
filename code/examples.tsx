@@ -40,6 +40,7 @@ import { DataGrid } from './datagrid';
 import { DEMOS2 } from './extras';
 import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem } from './mobile';
 import { DEMOS4 } from './patterns';
+import { DEMOS_AI } from './ai';
 import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, SchemeToggle, type SchemeChoice } from './appearance';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
@@ -1641,6 +1642,7 @@ export const DEMOS: Record<string, () => React.ReactElement> = {
   ...Object.fromEntries(Object.entries(DEMOS2).map(([k, C]) => [k, () => <C />])),
   ...Object.fromEntries(Object.entries(DEMOS3).map(([k, C]) => [k, () => <C />])),
   ...Object.fromEntries(Object.entries(DEMOS4).map(([k, C]) => [k, () => <C />])),
+  ...Object.fromEntries(Object.entries(DEMOS_AI).map(([k, C]) => [k, () => <C />])),
 };
 
 function useHtmlTheme(): 'light' | 'dark' {

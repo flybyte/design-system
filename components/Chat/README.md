@@ -1,4 +1,4 @@
-The conversation surface for AI assistants and messaging (`ChatThread` in `code/extras.tsx`). Try it: send a message (Enter), stop a running answer, approve or deny the pending deploy.
+The conversation surface for AI assistants and messaging (`ChatThread` in `code/extras.tsx`). For your own layouts, compose the AI components instead: Message, PromptInput, ReasoningSummary, ToolExecution, ApprovalRequest, AgentPlan, TaskProgress, TerminalOutput, Citation, Artifact, Attachment, Checkpoint, ModelSelector (`code/ai.tsx`). Try it: send a message (Enter), stop a running answer, approve or deny the pending deploy.
 
 - **Messages:** user messages right-aligned in a `fb-surface-2` bubble; assistant messages left-aligned with no bubble, an accent avatar, and full reading width (max 760px).
 - **Reasoning:** collapsed behind a "Reasoning" toggle with a chevron; dimmed text with a left rule when open.
