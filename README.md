@@ -96,7 +96,7 @@ Flybyte UI is the interface language for every Flybyte product. It is **Mantine 
 ### Spacing, density, layout
 
 - Mantine spacing: xs 6 · sm 10 · md 14 · lg 20 · xl 36. Page padding 36px horizontal; cards pad 14–20px; grids gap 10–14px; dialog fields gap 14px.
-- Density is a user preference: **Compact** (default, the sizes below) or **Comfortable** (36px buttons, 40px inputs and rows, more table padding). `applyDensity()` from `code/platform.ts` sets `data-density` on `<html>` and remembers the choice; offer it in Appearance (`DensityControl`).
+- Density is a user preference: **Compact** (default, the sizes below) or **Comfortable** (every control, text and spacing 12.5% larger). `applyDensity()` from `code/platform.ts` sets `data-density` on `<html>` and remembers the choice; offer it in Appearance (`DensityControl`).
 - App frame: 70px workspace rail + optional 216px sub-navigation + fluid content. Reading columns max 760px. Dialogs 378 / 420–684 / ≤935px.
 - Control heights: 26px compact buttons in cards and rows, 30px default buttons, 36px inputs and dialog buttons.
 

@@ -41,7 +41,7 @@ Work in this order: **search → component → write code → doctor**.
 1. **Stack:** React 19, Mantine 9 (`@mantine/core`, `@mantine/hooks`, plus `dates`, `charts`, `notifications`, `modals`, `spotlight`, `dropzone`, `carousel` as needed), `@tabler/icons-react`, and `@tanstack/react-table@^8` if you use the DataGrid.
 2. **Copy into the app:** `code/theme.ts`, `code/accent.ts`, `code/flybyte.css`, `code/platform.ts`; add `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx`, `code/appearance.tsx`, `code/patterns.tsx`, `code/workflows.tsx` and `code/ai.tsx` when you use their components. Import Mantine's CSS first, then `flybyte.css`. Copy `eslint/` and add its config (step 8).
 3. **Wrap the app:** `<MantineProvider theme={useFlybyteTheme(accent)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`, and call `applyPlatform()` and `applyDensity()` once before rendering. Offer Compact / Comfortable density in Appearance (`DensityControl`).
-4. **Know your platform:** web (browser), desktop (Electron) or mobile (Capacitor on iOS/Android). Use `useMobileLayout()` to choose between the desktop and the mobile layout.
+4. **Know your platform:** web (browser), desktop (Electron) or mobile (Capacitor on iOS/Android). Use `useMobileLayout()` to choose between the desktop and the phone layout (phones below 768px; tablets get the desktop layout with touch sizes). The showcase previews every component at Desktop, iPad 820, iPhone 393 and Galaxy 360 (no phone views for components not used in the mobile app).
 5. **Pick components:** look them up in `components.json`. Before you use one, check `platforms[<your platform>]`:
    - `yes`: use it as is.
    - `adapt`: use it, applying `mobileNote` (or `desktopNote`).

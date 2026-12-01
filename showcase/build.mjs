@@ -70,7 +70,7 @@ write('preview.html', `<!doctype html>
 <title>Flybyte UI preview</title>
 <script>var q=new URLSearchParams(location.search),H=document.documentElement;window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';
 function setTheme(t){H.setAttribute('data-theme',t==='dark'?'dark':'light')}
-if(q.get('platform'))H.setAttribute('data-platform',q.get('platform'));
+if(q.get('platform'))H.setAttribute('data-platform',q.get('platform'));if(q.get('pointer'))H.setAttribute('data-pointer',q.get('pointer'));
 var th=q.get('theme');try{th=localStorage.getItem('fb-theme')||th}catch(e){}setTheme(th);
 try{var a=localStorage.getItem('fb-accent');if(a)window.FLYBYTE_ACCENT=a}catch(e){}
 function setAccent(a){if(a)window.dispatchEvent(new CustomEvent('flybyte:accent',{detail:a}))}
@@ -229,8 +229,8 @@ showSet(isDeep(cur));show(cur);})();
 function mark(){b.setAttribute('aria-pressed',String(on));b.title=on?'Density: comfortable (larger controls in the previews)':'Density: compact (click for larger controls in the previews)'}
 b.onclick=function(){on=!on;var d=on?'comfortable':'compact';try{localStorage.setItem('fb-density',d)}catch(e){}mark();frames({fbDensity:d})};mark()})();
 document.querySelectorAll('.view-switch').forEach(function(g){var fig=g.closest('figure'),f=fig.querySelector('iframe'),base=f.getAttribute('src');
-g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;var m=b.dataset.view==='mobile';
-g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.classList.toggle('is-mobile',m);f.src=base+(m?'&platform=mobile':'')}});
+g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;
+g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.dataset.view=b.dataset.view;f.src=base+b.dataset.q}});
 // Preview frames report their height. A document is never shorter than its frame, so a frame that grew once (e.g. while
 // unstyled) could never shrink: shrink it to its minimum first and measure again, in one task so nothing is painted between.
 addEventListener('message',function(e){var d=e.data||{};if(!d.fbPreview)return;var f=document.getElementById(d.fbPreview);if(!f)return;var min=+f.dataset.min,h=d.height;try{f.style.height=min+'px';h=f.contentDocument.documentElement.scrollHeight}catch(x){}f.style.height=Math.max(min,h)+'px'});
@@ -266,6 +266,12 @@ ${groupsOf(sec.key).map((g) => `<h2>${esc(g)}</h2><ul class="index-grid">${cards
 const PLAT = { web: 'Web', desktop: 'Desktop app', mobile: 'Mobile app' };
 const cardNames = new Set(cards.map((c) => c.name));
 const clink = (n) => (cardNames.has(n) ? `<a href="${n}.html">${esc(n)}</a>` : esc(n));
+const VIEWPORTS = [
+  { key: 'desktop', label: 'Desktop', q: '', title: 'Full width of this page' },
+  { key: 'tablet', label: 'iPad · 820', q: '&pointer=coarse', title: 'iPad Air portrait, 820px, touch' },
+  { key: 'iphone', label: 'iPhone · 393', q: '&platform=mobile', title: 'iPhone 16, 393px, mobile app', phone: true },
+  { key: 'galaxy', label: 'Galaxy · 360', q: '&platform=mobile', title: 'Samsung Galaxy S24, 360px, mobile app', phone: true },
+];
 const platformBlock = (c) => {
   const badges = `<ul class="plat" aria-label="Platforms">${Object.keys(PLAT).map((k) => `<li class="plat-b" data-s="${c.platforms[k]}">${PLAT[k]} <b>${c.platforms[k] === 'yes' ? '✓' : c.platforms[k] === 'no' ? 'not used' : 'adapt'}</b></li>`).join('')}</ul>`;
   const alts = (list) => (list.length ? ` Use instead: ${list.map(clink).join(', ')}.` : '');
@@ -297,8 +303,11 @@ for (const c of cards) {
   const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath).replace(/^\*\*(Platforms|On mobile|On desktop|Status|API):\*\*.*\n+/gm, '')) : '';
   const mobileOnly = c.platforms.desktop === 'no';
   const src = `../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}`;
-  const views = mobileOnly ? '' : `<div class="view-switch" role="group" aria-label="Preview size"><button type="button" data-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-view="mobile" aria-pressed="false">Mobile · 390px</button></div>`;
-  const frame = `<figure class="preview${c.wide ? ' wide' : ''}">${views}
+  // Viewports: the full width, a tablet (web app with touch), and two phones (the mobile app). Phones are left out for
+  // components that are not used in the mobile app; mobile-only components render in their own phone frame.
+  const views = mobileOnly ? '' : `<div class="view-switch" role="group" aria-label="Preview viewport">${VIEWPORTS.filter((v) => !(v.phone && c.platforms.mobile === 'no'))
+    .map((v, i) => `<button type="button" data-view="${v.key}" data-q="${v.q}" aria-pressed="${i === 0}" title="${v.title}">${v.label}</button>`).join('')}</div>${c.platforms.mobile === 'no' ? '<span class="view-note">No phone views: not used in the mobile app.</span>' : ''}`;
+  const frame = `<figure class="preview${c.wide ? ' wide' : ''}" data-view="desktop">${views}
 <div class="frame-wrap" tabindex="0" role="region" aria-label="${esc(c.name)} preview area"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="${src}"></iframe></div></figure>`;
   const status = c.status && c.status !== 'stable' ? ` <span class="status-b" data-s="${c.status}">${c.status === 'beta' ? 'Beta' : 'Deprecated'}</span>` : '';
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}${status}</h1><p class="covers">${esc(c.covers)}</p>

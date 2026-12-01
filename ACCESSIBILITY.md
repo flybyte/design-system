@@ -26,7 +26,7 @@ Every component preview, in light and dark, and every showcase page passes an au
 - **Field boundaries (1.4.11):** input, select and textarea borders use `fb-input-border`, at least 3:1 against every surface inputs sit on (checked by `tests/consistency.spec.ts`).
 - **Small buttons:** the smallest text button is 26px high (`compact-sm`); don't use `compact-xs`.
 - **User settings:**
-  - **Comfortable density** makes buttons 36px and inputs, rows and menu items 40px (`applyDensity`).
+  - **Comfortable density** makes every control, text and spacing 12.5% larger (`applyDensity`).
   - **More contrast:** when the OS asks for it (`prefers-contrast: more`), dimmed text becomes secondary text and borders reach 3:1.
   - **Forced colours** (Windows high contrast): fields, cards and AI blocks keep a visible border and focused fields an outline.
   - **Reduced motion:** carets, shimmers and pulses stop.

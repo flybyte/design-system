@@ -38,7 +38,7 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 }
 .btn:hover { background: var(--fb-btn-hover); }
 
-.content { max-width: 1120px; padding: 28px 32px 80px; }
+.content { max-width: 1760px; padding: 28px 32px 80px; }
 .content h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
 .content h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 12px; border-top: 1px solid var(--fb-divider); }
 .content h3 { font-size: 15px; margin: 22px 0 6px; }
@@ -58,7 +58,8 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .preview figcaption { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--fb-label); margin-bottom: 6px; }
 .frame-wrap { border: 1px solid var(--fb-border); border-radius: 6px; overflow: auto; }
 .preview iframe { display: block; width: 100%; border: 0; }
-.preview.wide iframe { width: 1280px; }
+/* previews use the whole content width; wide ones don't get narrower than a small laptop (then the frame scrolls) */
+.preview.wide iframe { min-width: 1024px; }
 .readme { margin-top: 24px; }
 
 .tokens td:nth-child(2), .tokens td:nth-child(3) { white-space: nowrap; }
@@ -173,8 +174,15 @@ blockquote p { margin: 0; }
 .view-switch { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: 8px; border-radius: 6px; background: var(--fb-chip); }
 .view-switch button { border: 0; background: transparent; color: var(--fb-text-2); font: 500 12px/1 Inter, sans-serif; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
 .view-switch button[aria-pressed="true"] { background: var(--fb-surface); color: var(--fb-text); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
-.preview.is-mobile .frame-wrap { max-width: 392px; margin-inline: auto; border-radius: 20px; }
-.preview.is-mobile .frame-wrap iframe { width: 390px; }
+.preview:not([data-view="desktop"]) .frame-wrap { margin-inline: auto; }
+.preview:not([data-view="desktop"]) iframe { min-width: 0; }
+.preview[data-view="tablet"] .frame-wrap { max-width: 822px; border-radius: 14px; }
+.preview[data-view="tablet"] iframe { width: 820px; }
+.preview[data-view="iphone"] .frame-wrap { max-width: 395px; border-radius: 24px; }
+.preview[data-view="iphone"] iframe { width: 393px; }
+.preview[data-view="galaxy"] .frame-wrap { max-width: 362px; border-radius: 20px; }
+.preview[data-view="galaxy"] iframe { width: 360px; }
+.view-note { margin-left: 10px; font-size: 12px; color: var(--fb-dimmed); }
 
 /* Section tabs (header): Docs · Components · Templates */
 .sections { display: flex; gap: 2px; }

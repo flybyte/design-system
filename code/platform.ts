@@ -35,7 +35,8 @@ export function usePlatform(): FlybytePlatform {
   return p;
 }
 
-/** True when the mobile layout should be used: in the Capacitor app, or in a browser narrower than 768px. */
+/** True when the phone layout should be used: on screens narrower than 768px, in the browser and in the Capacitor app.
+ *  Tablets (≥ 768px) get the desktop layout with touch sizes; the Electron app never gets the phone layout. */
 export function useMobileLayout(breakpoint = 768): boolean {
   const platform = usePlatform();
   const query = `(max-width: ${breakpoint - 0.02}px)`;
@@ -46,7 +47,7 @@ export function useMobileLayout(breakpoint = 768): boolean {
     on(); mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, [query]);
-  return platform === 'mobile' || (platform === 'web' && narrow);
+  return platform !== 'desktop' && narrow;
 }
 
 /* ------------------------------------------------------------------------------------------- density

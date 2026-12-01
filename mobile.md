@@ -13,7 +13,7 @@ import { applyPlatform, useMobileLayout } from './flybyte/platform';
 applyPlatform();
 
 function App() {
-  const mobile = useMobileLayout(); // Capacitor app, or a browser narrower than 768px
+  const mobile = useMobileLayout(); // phone layout below 768px (browser or Capacitor); tablets get the desktop layout
   return mobile ? <MobileApp /> : <DesktopApp />;
 }
 ```
@@ -21,6 +21,7 @@ function App() {
 - **Capacitor:** `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`; let the web view draw under the status bar (`StatusBar.setOverlaysWebView({ overlay: true })`) — the mobile components pad themselves with the safe areas. Use the Keyboard plugin's native resize, `@capacitor/haptics` for light feedback on confirmations, and handle the Android back button (`App.addListener('backButton', …)`) like the header's back button.
 - **Electron:** the desktop layout as is. With `titleBarStyle: 'hidden'` (or `'hiddenInset'` on macOS) mark the top bar `fb-drag-region`; buttons inside stay clickable. Use native menus for the app menu, not an in-page Menubar.
 - **Web:** the layout follows the viewport (`useMobileLayout`); touch sizing follows the pointer.
+- **Tablets** (iPad, Android tablets, 768px and wider): the desktop layout with touch sizing (44px targets), in the browser and in the Capacitor app. Components marked "not used" on mobile are fine there when they fit; test at 820px (the showcase's iPad view).
 
 ## 2. What the platform layer does (automatically)
 

@@ -186,7 +186,7 @@
 .mantine-Input-input:focus, .mantine-Input-input:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
 .mantine-Input-input[data-error] { border-color: var(--fb-err); }
 /* Input group (.fb-ig): one bordered field made of segments — addons (text / icon), inputs, selects, icon buttons */
-.fb-ig { display: flex; align-items: stretch; height: 36px; background: var(--fb-input); border: 1px solid var(--fb-border); border-radius: var(--mantine-radius-sm); overflow: hidden; }
+.fb-ig { display: flex; align-items: stretch; height: 36px; background: var(--fb-input); border: 1px solid var(--fb-input-border); border-radius: var(--mantine-radius-sm); overflow: hidden; }
 .fb-ig:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
 .fb-ig[data-error] { border-color: var(--fb-err); }
 .fb-ig > * { flex: none; }
@@ -459,20 +459,26 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-brand-ground--light { background: var(--fb-ground-light); }
 .fb-brand-ground--dark { background: var(--fb-ground-dark); }
 /* ===================================================================== Density
-   data-density on <html> (code/platform.ts): compact (default) | comfortable. Comfortable grows controls and rows
-   to 36–40px and adds space. Mantine sets the size variables inline, so these need !important. They come before the
-   platform layer and have the same specificity, so touch sizing (44px) on phones still wins. */
-/* only the small sizes grow; md and larger keep their size */
-:where([data-density="comfortable"]) .mantine-Button-root:where([data-size="xs"], [data-size="sm"]) { --button-height: 36px !important; --button-padding-x: 16px !important; --button-fz: 14px !important; }
-:where([data-density="comfortable"]) .mantine-Button-root:where([data-size="compact-xs"], [data-size="compact-sm"]) { --button-height: 30px !important; --button-padding-x: 10px !important; }
-:where([data-density="comfortable"]) .mantine-Input-wrapper:where([data-size="xs"], [data-size="sm"]) { --input-height: 40px !important; --input-fz: 14px !important; }
-:where([data-density="comfortable"]) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root) { min-width: 32px; min-height: 32px; }
-:where([data-density="comfortable"]) :is(.mantine-Checkbox-body, .mantine-Radio-body, .mantine-Switch-body) { min-height: 32px; align-items: center; }
-:where([data-density="comfortable"]) :is(.mantine-Tabs-tab, .mantine-NavLink-root, .mantine-Menu-item, .mantine-Combobox-option) { min-height: 40px; }
-:where([data-density="comfortable"]) .mantine-Table-table { --table-vertical-spacing: 12px !important; --table-horizontal-spacing: 14px !important; }
-:where([data-density="comfortable"]) .mantine-SegmentedControl-label { min-height: 32px; display: flex; align-items: center; justify-content: center; }
-:where([data-density="comfortable"]) :is(.fb-tool-head, .fb-plan-list li, .fb-setup-list li, .fb-ctx-row) { min-height: 40px; }
-:where([data-density="comfortable"]) :is(.fb-msg-text p, .fb-review) { font-size: 15px; }
+   data-density on <html> (code/platform.ts): compact (default) | comfortable.
+   Comfortable scales every Mantine component by 1.125 (sizes, text and spacing all derive from --mantine-scale), so
+   it covers every component, including ones added later. Flybyte's own fixed-size pieces follow below. These rules
+   come before the platform layer, so touch sizing (44px) on phones still wins. */
+:root[data-density="comfortable"] { --mantine-scale: 1.125; }
+:where([data-density="comfortable"]) :is(.fb-grid-filterinput, .fb-grid-input) .mantine-Input-input { height: 34px; min-height: 34px; font-size: 14px; }
+:where([data-density="comfortable"]) .fb-grid-editable { min-height: 32px; }
+:where([data-density="comfortable"]) :is(.fb-grid-sort, .fb-crumb, .fb-chat-reasoning-toggle, .fb-pf-toggle, .fb-view, .fb-perm) { min-height: 32px; }
+:where([data-density="comfortable"]) .fb-filter-chip { height: 32px; border-radius: 16px; font-size: 14px; }
+:where([data-density="comfortable"]) :is(.fb-tool-head, .fb-plan-list li, .fb-setup-list li, .fb-ctx-row, .fb-term-head) { min-height: 40px; }
+:where([data-density="comfortable"]) :is(.fb-msg-text p, .fb-review, .fb-msg-content) { font-size: 15px; }
+:where([data-density="comfortable"]) .fb-cite { min-width: 20px; height: 20px; font-size: 12px; }
+:where([data-density="comfortable"]) .fb-att-name { font-size: 14px; }
+:where([data-density="comfortable"]) .fb-side-label { height: 32px; }
+:where([data-density="comfortable"]) .fb-sidebar .fb-side-link { min-height: 38px; }
+:where([data-density="comfortable"]) .fb-ig { height: 42px; }
+:where([data-density="comfortable"]) .fb-ig .mantine-Input-input { height: 40px; min-height: 40px; }
+:where([data-density="comfortable"]) .fb-ig > .mantine-Button-root { height: auto; }
+:where([data-density="comfortable"]) .mantine-SegmentedControl-label { min-height: 28px; display: flex; align-items: center; justify-content: center; }
+
 /* ===================================================================== Platform layer
    data-platform on <html> (code/platform.ts): web | desktop (Electron) | mobile (Capacitor).
    Touch sizing applies in the mobile app and on touch-first devices (data-pointer="coarse"); PhoneFrame sets it for previews. */

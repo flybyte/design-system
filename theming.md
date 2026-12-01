@@ -65,7 +65,7 @@ The Design settings page is the reference implementation: Accent colour, Glow ef
 
 ## Density
 
-Two densities, chosen by each user: **Compact** (default; dense desktop layout) and **Comfortable** (36px buttons, 40px inputs, rows and menu items, 32px icon buttons, more table padding, 15px reading text in AI messages; only the small and default sizes grow, larger ones stay). Comfortable is the easy accessibility setting for people who find small targets hard to hit or dense screens hard to read.
+Two densities, chosen by each user: **Compact** (default; dense desktop layout) and **Comfortable**: every Mantine component is 12.5% larger (controls, text and spacing all follow `--mantine-scale`), and Flybyte's own fixed-size pieces (grid filters and cells, sidebar links, input groups, AI blocks) grow with them. Comfortable is the easy accessibility setting for people who find small targets hard to hit or dense screens hard to read. A test checks that every control in every preview grows.
 
 ```ts
 import { applyPlatform, applyDensity, useDensity } from './platform';

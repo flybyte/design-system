@@ -164,11 +164,23 @@ test('showcase: platform badges, mobile note with link, mobile preview switch', 
   await expect(page).toHaveURL(/components\/ActionSheet\.html$/);
   await expect(page.locator('.plat-note[data-s="no"]')).toContainText('Desktop');
 
+  // components not used in the mobile app have no phone views
+  await openSite(page, '/components/DataGrid.html');
+  await expect(page.getByRole('group', { name: 'Preview viewport' }).getByRole('button')).toHaveText(['Desktop', 'iPad · 820']);
+
   await openSite(page, '/components/Button.html');
-  await page.getByRole('button', { name: 'Mobile · 390px' }).click();
+  const views = page.getByRole('group', { name: 'Preview viewport' });
+  await expect(views.getByRole('button')).toHaveText(['Desktop', 'iPad · 820', 'iPhone · 393', 'Galaxy · 360']);
   const frame = page.locator('iframe#p-main');
+  await views.getByRole('button', { name: 'iPad · 820' }).click();
+  await expect(frame).toHaveAttribute('src', /pointer=coarse/);
+  expect(Math.round((await frame.boundingBox())!.width)).toBe(820);
+  await views.getByRole('button', { name: 'Galaxy · 360' }).click();
   await expect(frame).toHaveAttribute('src', /platform=mobile/);
-  expect((await frame.boundingBox())!.width).toBeLessThanOrEqual(392);
+  expect(Math.round((await frame.boundingBox())!.width)).toBe(360);
+  await views.getByRole('button', { name: 'iPhone · 393' }).click();
+  await expect(frame).toHaveAttribute('src', /platform=mobile/);
+  expect(Math.round((await frame.boundingBox())!.width)).toBe(393);
   const h = await page.frameLocator('iframe#p-main').locator('.mantine-Button-root').first().evaluate((el) => el.getBoundingClientRect().height);
   expect(h).toBeGreaterThanOrEqual(44);
 });
