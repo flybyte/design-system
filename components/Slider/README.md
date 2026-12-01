@@ -3,7 +3,7 @@
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Larger thumb and track (`size="lg"`); always show the value as text. AngleSlider is desktop only.
+**On mobile:** Automatic: bigger track and thumb. Always show the value as text. AngleSlider is desktop only.
 
 **Covers:** Slider, RangeSlider, AngleSlider. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

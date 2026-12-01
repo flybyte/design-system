@@ -13,7 +13,7 @@ Picking periods and moments: `DatePickerInput type="range"` with presets, `DateT
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Presets as Chips first; the range calendar opens as a modal.
+**On mobile:** Presets as Chips first. Automatic: the range calendar opens as a bottom sheet.
 
 **Covers:** Date range, date and time, time inputs. Source: `code/extras.tsx`.
 <!-- /generated:platforms -->

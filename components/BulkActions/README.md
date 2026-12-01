@@ -24,7 +24,7 @@ Act on many rows at once (`BulkActionBar` in `code/workflows.tsx`).
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Long-press starts selection; the bar sits at the bottom above the tab bar. See **MobileList**.
+**On mobile:** Automatic: the bar sits at the bottom, full width, above the home indicator. Long-press starts selection in a MobileList. See **MobileList**.
 
 **Covers:** Select rows, select all across pages, act on the selection, undo. Source: `code/workflows.tsx`.
 

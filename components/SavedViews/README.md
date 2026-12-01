@@ -23,7 +23,7 @@ Named filter sets people switch between (`SavedViews` in `code/workflows.tsx`).
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Views become a Select at the top; saving moves into the filter BottomSheet. See **BottomSheet**.
+**On mobile:** Built in: the views are a Select; saving, renaming and deleting are in the options menu (a bottom sheet). See **BottomSheet**.
 
 **Covers:** Named filter sets: switch, save changes, save as new, default view. Source: `code/workflows.tsx`.
 

@@ -7,7 +7,7 @@ Primary action plus a dropdown of related alternatives, joined into one control 
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Keep the main action; the arrow opens an ActionSheet instead of a dropdown. See **ActionSheet**.
+**On mobile:** Automatic: the arrow’s menu opens as a bottom sheet (full width, 48px rows). Keep the main action as the button. See **ActionSheet**.
 
 **Covers:** Split button. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

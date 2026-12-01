@@ -3,7 +3,7 @@ Tables for comparable records: bordered frame (`fb-table-frame`), head row on `f
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Only for up to 3 short columns. Anything wider becomes a MobileList. See **MobileList**.
+**On mobile:** Automatic: a table wider than the screen scrolls inside its own frame. Keep tables to 3 short columns; anything wider becomes a MobileList. See **MobileList**.
 
 **Covers:** Table. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

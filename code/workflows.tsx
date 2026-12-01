@@ -26,6 +26,7 @@ import {
 } from '@tabler/icons-react';
 import { TaskProgress } from './ai';
 import { undoable } from './patterns';
+import { useMobileLayout } from './platform';
 
 const I = (C: any, s = 16, color?: string) => <C size={s} stroke={1.75} color={color} aria-hidden />;
 
@@ -74,7 +75,27 @@ export function SavedViews<F>({ views, activeId, modified = false, onSelect, onS
 }) {
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState('');
+  const phone = useMobileLayout();
   const active = views.find((v) => v.id === activeId);
+  if (phone) {
+    // phones: the views are a select; saving lives in the options menu (a bottom sheet on phones)
+    return (
+      <Group gap={6} className="fb-views" wrap="nowrap">
+        <Select aria-label="Saved view" style={{ flex: 1 }} allowDeselect={false} value={activeId} onChange={(v) => v && onSelect(v)}
+          data={views.map((v) => ({ value: v.id, label: `${v.name}${v.id === activeId && modified ? ' (modified)' : ''}` }))} />
+        <Menu position="bottom-end" withinPortal={false}>
+          <Menu.Target><ActionIcon variant="default" size="lg" aria-label="View options">{I(IconDots)}</ActionIcon></Menu.Target>
+          <Menu.Dropdown>
+            {modified && onSave && active && !active.shared && <Menu.Item leftSection={I(IconCheck, 14)} onClick={onSave}>Save changes to “{active.name}”</Menu.Item>}
+            {modified && onSaveAs && <Menu.Item leftSection={I(IconPlus, 14)} onClick={() => { const n = window.prompt('Name of the new view'); if (n?.trim()) onSaveAs(n.trim()); }}>Save as new view…</Menu.Item>}
+            {onRename && active && <Menu.Item leftSection={I(IconEdit, 14)} onClick={() => { const n = window.prompt('Rename view', active.name); if (n) onRename(active.id, n); }}>Rename…</Menu.Item>}
+            {onSetDefault && active && !active.isDefault && <Menu.Item leftSection={I(IconStar, 14)} onClick={() => onSetDefault(active.id)}>Make default</Menu.Item>}
+            {onDelete && active && <Menu.Item leftSection={I(IconTrash, 14)} color="fbErr" onClick={() => onDelete(active.id)}>Delete view</Menu.Item>}
+          </Menu.Dropdown>
+        </Menu>
+      </Group>
+    );
+  }
   return (
     <Group gap={6} className="fb-views" wrap="wrap">
       <nav aria-label="Saved views"><Group gap={4} wrap="wrap">
@@ -249,6 +270,7 @@ export function MultiStepForm({ steps, onSubmit, submitLabel = 'Submit', draftSa
   const [active, setActive] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [visited, setVisited] = useState(0);
+  const phone = useMobileLayout();
   const last = active === steps.length - 1;
   const next = () => {
     const err = steps[active].validate?.() ?? null;
@@ -258,14 +280,22 @@ export function MultiStepForm({ steps, onSubmit, submitLabel = 'Submit', draftSa
   };
   return (
     <div className="fb-wizard">
-      <Stepper active={active} onStepClick={(i) => { if (i <= visited) { setActive(i); setError(null); } }} size="sm" allowNextStepsSelect={false}>
-        {steps.map((s) => <Stepper.Step key={s.label} label={s.label} description={s.description} />)}
-      </Stepper>
+      {phone ? (
+        <div className="fb-wizard-phone">
+          <Text size="xs" c="dimmed">Step {active + 1} of {steps.length}</Text>
+          <Text fw={700} size="lg">{steps[active].label}</Text>
+          <Progress value={((active + 1) / steps.length) * 100} size="sm" mt={6} aria-label={`Step ${active + 1} of ${steps.length}`} />
+        </div>
+      ) : (
+        <Stepper active={active} onStepClick={(i) => { if (i <= visited) { setActive(i); setError(null); } }} size="sm" allowNextStepsSelect={false}>
+          {steps.map((s) => <Stepper.Step key={s.label} label={s.label} description={s.description} />)}
+        </Stepper>
+      )}
       <Box mt="lg" component="section" aria-label={steps[active].label}>{steps[active].content}</Box>
       {error && <Text size="sm" c="var(--fb-err)" mt="sm" role="alert">{error}</Text>}
-      <Group justify="space-between" mt="lg">
-        <Text size="xs" c="dimmed">{draftSavedAt ? `Draft saved ${draftSavedAt}` : `Step ${active + 1} of ${steps.length}`}</Text>
-        <Group gap="xs">
+      <Group justify="space-between" mt="lg" className={phone ? 'fb-wizard-actions' : undefined}>
+        <Text size="xs" c="dimmed">{draftSavedAt ? `Draft saved ${draftSavedAt}` : phone ? '' : `Step ${active + 1} of ${steps.length}`}</Text>
+        <Group gap="xs" grow={phone} style={phone ? { flex: 1 } : undefined}>
           {active > 0 && <Button variant="subtle" onClick={() => { setActive(active - 1); setError(null); }}>Back</Button>}
           <Button variant="filled" onClick={next} loading={submitting}>{last ? submitLabel : 'Next'}</Button>
         </Group>

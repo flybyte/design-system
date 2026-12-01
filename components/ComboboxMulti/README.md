@@ -7,7 +7,7 @@ Multi-select variant of the Flybyte combobox. Trigger is an input-styled field (
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Show the options as a checkbox MobileList in a BottomSheet with a full-width "Apply". See **BottomSheet**, **MobileList**.
+**On mobile:** Automatic: the options open as a bottom sheet; chosen values stay as chips in the field. See **BottomSheet**, **MobileList**.
 
 **Covers:** Combobox · multiple selection. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

@@ -10,7 +10,7 @@ One field built from segments (class `fb-ig` inside `Input.Wrapper`, which carri
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Use NativeSelect for the currency or country addon; long groups stack vertically.
+**On mobile:** Automatic: long groups wrap, a text input takes its own row. Use NativeSelect for the currency or country addon.
 
 **Covers:** Input groups: addons, currency, email, URL, phone. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

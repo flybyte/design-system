@@ -19,7 +19,7 @@ One way to search and filter lists everywhere. Use `FilterBar` from `code/patter
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways. See **BottomSheet**.
+**On mobile:** Built in: search full width with the result count under it; "Add filter" opens a bottom sheet; active filter chips scroll sideways. See **BottomSheet**.
 
 **Covers:** Search, active filter chips, add filter, result count, empty result. Source: `code/patterns.tsx`.
 

@@ -503,6 +503,65 @@ html[data-platform="mobile"] .mantine-Tooltip-tooltip, [data-platform="mobile"] 
 .fb-drag-region { -webkit-app-region: drag; user-select: none; }
 .fb-drag-region :is(button, a, input, select, textarea, [role="button"]) { -webkit-app-region: no-drag; }
 
+/* ===================================================================== Phone layout (automatic)
+   The same condition as useMobileLayout(): a screen narrower than 768px, in the browser or the Capacitor app
+   (never Electron). Tablets keep the desktop layout with touch sizes. Everything below needs no code in the app. */
+@media (max-width: 767.98px) {
+  /* Dropdowns, menus, date pickers and popovers open as bottom sheets with a scrim (Select, Combobox, Menu,
+     SplitButton, DatePickerInput, ColorInput, Appearance popover). Floating-ui positions them inline: hence !important. */
+  html:not([data-platform="desktop"]) :is(.mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-ColorInput-dropdown):not(.mantine-HoverCard-dropdown) {
+    position: fixed !important; inset: auto 0 0 0 !important; width: auto !important; max-width: none !important; min-width: 0 !important;
+    max-height: 72dvh; overflow-y: auto; border-radius: 16px 16px 0 0 !important; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 0 0 100vmax var(--fb-scrim) !important; z-index: 400 !important;
+  }
+  html:not([data-platform="desktop"]) :is(.mantine-Popover-arrow, .mantine-Menu-arrow) { display: none; }
+  html:not([data-platform="desktop"]) .mantine-Menu-item { min-height: 48px; font-size: 16px; }
+  html:not([data-platform="desktop"]) .mantine-Combobox-options { max-height: none !important; }
+  /* Modals are sheets from the bottom; their buttons stack full width with the main action on top. */
+  html:not([data-platform="desktop"]) .mantine-Modal-inner:not(:has([data-full-screen])) { align-items: flex-end !important; padding: 0 !important; }
+  html:not([data-platform="desktop"]) .mantine-Modal-content:not([data-full-screen]) { flex: 0 0 100% !important; max-width: 100% !important; max-height: 92dvh !important; border-radius: 16px 16px 0 0 !important; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html:not([data-platform="desktop"]) .mantine-Modal-body .mantine-Group-root:last-child:has(> .mantine-Button-root) { flex-direction: column-reverse; align-items: stretch; }
+  html:not([data-platform="desktop"]) .mantine-Modal-body .mantine-Group-root:last-child:has(> .mantine-Button-root) > .mantine-Button-root { width: 100%; }
+  /* Spotlight: full-screen search page. */
+  html:not([data-platform="desktop"]) .mantine-Spotlight-inner { align-items: stretch !important; padding: 0 !important; }
+  html:not([data-platform="desktop"]) .mantine-Spotlight-content { flex: 0 0 100% !important; max-width: 100% !important; height: 100dvh; max-height: 100dvh !important; border-radius: 0 !important; }
+  /* Side drawers take the whole width. */
+  html:not([data-platform="desktop"]) .mantine-Drawer-inner:not(.fb-sheet) .mantine-Drawer-content { flex: 0 0 100% !important; max-width: 100% !important; }
+  /* Dialog: anchored at the bottom, full width, above the home indicator. */
+  html:not([data-platform="desktop"]) .mantine-Dialog-root { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important; }
+  /* Toasts: at the top, below the status bar, full width. */
+  html:not([data-platform="desktop"]) .mantine-Notifications-root { top: calc(8px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; left: 8px !important; right: 8px !important; width: auto !important; max-width: none !important; transform: none !important; }
+  /* Tabs scroll sideways instead of wrapping; no closeable tabs. */
+  html:not([data-platform="desktop"]) .mantine-Tabs-list:not([data-orientation="vertical"]) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html:not([data-platform="desktop"]) .mantine-Tabs-tab { flex: none; }
+  html:not([data-platform="desktop"]) .fb-tab-close, html:not([data-platform="desktop"]) .fb-tabs-row > .mantine-ActionIcon-root { display: none; }
+  /* Stepper: icons only (the step name is in the content); NumberInput: keypad instead of the up/down controls. */
+  html:not([data-platform="desktop"]) .mantine-Stepper-stepBody { display: none; }
+  html:not([data-platform="desktop"]) .mantine-Stepper-steps { flex-wrap: nowrap; }
+  html:not([data-platform="desktop"]) .mantine-NumberInput-controls { display: none; }
+  /* No keyboard on phones: keyboard hints go. */
+  html:not([data-platform="desktop"]) :is(.mantine-Kbd-root, .fb-kbd-hint) { display: none; }
+  /* Slider: bigger track and thumb. */
+  html:not([data-platform="desktop"]) .mantine-Slider-root { --slider-size: 8px !important; --slider-thumb-size: 26px !important; }
+  /* Calendars use the full width. */
+  html:not([data-platform="desktop"]) :is(.mantine-DatePicker-levelsGroup, .mantine-Calendar-levelsGroup) { flex-direction: column; }
+  /* Long text wraps instead of scrolling the page sideways. */
+  html:not([data-platform="desktop"]) .fb-log-line { grid-template-columns: 1fr; gap: 0; padding-block: 3px; }
+  html:not([data-platform="desktop"]) .fb-log-line + .fb-log-line { border-top: 1px solid var(--fb-divider); }
+  html:not([data-platform="desktop"]) :is(.mantine-Code-root[data-block], .fb-tool-pre) { overflow-x: auto; max-width: 100%; }
+  /* Active filter chips and saved views scroll sideways in one row. */
+  html:not([data-platform="desktop"]) .fb-filterbar [aria-label="Active filters"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html:not([data-platform="desktop"]) .fb-filter-chip { flex: none; }
+  /* Input groups: long groups stack. */
+  html:not([data-platform="desktop"]) .fb-ig { flex-wrap: wrap; height: auto; }
+  html:not([data-platform="desktop"]) .fb-ig > .mantine-TextInput-root { flex-basis: 100%; }
+  /* Bars sit at the bottom, full width, above the home indicator. */
+  html:not([data-platform="desktop"]) .fb-bulkbar { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 300; box-shadow: var(--shadow-lg); flex-wrap: wrap; }
+  html:not([data-platform="desktop"]) .fb-savebar { position: sticky; bottom: 0; flex-wrap: wrap; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  /* Tables wider than the screen scroll inside their own frame. */
+  html:not([data-platform="desktop"]) .mantine-Table-table { display: block; overflow-x: auto; }
+}
+
 /* ===================================================================== Mobile components */
 .fb-phone { --fb-safe-top: 44px; --fb-safe-bottom: 22px; position: relative; display: flex; flex-direction: column; width: 360px; overflow: hidden; border: 1px solid var(--fb-border-strong); border-radius: 34px; background: var(--fb-body); box-shadow: 0 12px 32px -12px var(--fb-device-shade); transform: translateZ(0); isolation: isolate; color: var(--fb-text); }
 .fb-phone:not([data-statusbar]) { --fb-safe-top: 0px; border-top-left-radius: 12px; border-top-right-radius: 12px; }
@@ -832,6 +891,7 @@ button.fb-tool-head:hover { background: var(--fb-row-hover); }
   .fb-run-body { flex-direction: column; }
   .fb-run-side { width: auto; border-right: 0; border-bottom: 1px solid var(--fb-border); }
   .fb-run-head { flex-wrap: wrap; }
+  .fb-run-head > div:nth-child(2) { flex: 1 1 calc(100% - 50px) !important; }
 }
 /* streaming caret at the end of the last paragraph (or of the content when it has no MessageText) */
 .fb-msg[data-status="streaming"] .fb-msg-text:last-child > p:last-child::after,

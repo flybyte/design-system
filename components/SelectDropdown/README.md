@@ -3,7 +3,7 @@ The open state of a searchable select: filter field on top, check icon on the se
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Dropdowns are hard to hit on phones: use NativeSelect or a BottomSheet list. See **BottomSheet**.
+**On mobile:** Automatic: the dropdown opens as a bottom sheet with 44px rows. See **BottomSheet**.
 
 **Covers:** Select (open). Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

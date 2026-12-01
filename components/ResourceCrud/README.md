@@ -27,7 +27,7 @@ Create, read, update and delete records the same way everywhere (`code/workflows
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Create and edit open full screen (BottomSheet or a page) instead of a side drawer; row actions open an ActionSheet. See **BottomSheet**, **ActionSheet**.
+**On mobile:** Automatic: the create and edit drawer takes the full width; row menus open as bottom sheets. See **BottomSheet**, **ActionSheet**.
 
 **Covers:** Create, edit, duplicate, archive with undo, delete with type-to-confirm. Source: `code/workflows.tsx`.
 

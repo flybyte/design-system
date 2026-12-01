@@ -3,7 +3,7 @@ Example: a wiki article — page tree with search, breadcrumbs, share/edit actio
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Reading column full width; the page tree opens in a BottomSheet. See **BottomSheet**.
+**On mobile:** Built in: the page fills the screen; the page tree opens in a BottomSheet from the header. See **BottomSheet**.
 
 **Covers:** Wiki page. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

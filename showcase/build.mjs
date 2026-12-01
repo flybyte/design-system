@@ -248,10 +248,17 @@ const tokens = JSON.parse(read('tokens.json'));
 const sw = (v) => `<span class="sw" style="background:${esc(v)}"></span><code>${esc(v)}</code>`;
 // a token with one value is the same in both schemes
 const rows = tokens.color.tokens.map((t) => `<tr><td><code>--${esc(t.name)}</code></td><td>${sw(t.value.dark ?? t.value)}</td><td>${sw(t.value.light ?? t.value)}</td><td>${esc(t.usage || '')}</td></tr>`).join('');
-const other = Object.entries(tokens).filter(([k]) => !['name', 'version', 'color'].includes(k))
+// Typography: font families with a sample, then every text style rendered in its own size and weight
+const T = tokens.type;
+const typeHtml = `<h2 id="typography">Typography</h2>
+<p>Fonts: <b>Inter</b> for interface and reading text, <b>JetBrains Mono</b> for code and machine text. Both load from Google Fonts at the top of <code>code/flybyte.css</code>; system fonts are the fallback. In Mantine use <code>Title</code> / <code>Text</code> sizes (see Typography); in CSS use the families below.</p>
+<div class="table-wrap"><table class="tokens"><thead><tr><th>Family</th><th>Stack</th><th>Sample</th></tr></thead><tbody>${Object.entries(T.families).map(([k, v]) => `<tr><td><code>font-${esc(k)}</code></td><td><code>${esc(v)}</code></td><td style="font-family:${esc(v)};font-size:15px">The quick brown fox · 0123456789</td></tr>`).join('')}</tbody></table></div>
+${T.groups.map((g) => `<h3>${esc(g.name)}</h3><div class="table-wrap"><table class="tokens type-specimen"><thead><tr><th>Style</th><th>Size / line height / weight</th><th>Sample</th><th>Usage</th></tr></thead><tbody>${g.styles.map((st) => `<tr><td><code>${esc(st.name)}</code></td><td><code>${esc(st.fontSize)} / ${st.lineHeight} / ${st.fontWeight}${st.letterSpacing ? ` · ${esc(st.letterSpacing)}` : ''}</code></td><td style="font-family:${esc(T.families[st.family || g.family] || T.families.ui)};font-size:${esc(st.fontSize)};line-height:${st.lineHeight};font-weight:${st.fontWeight};${st.letterSpacing ? `letter-spacing:${esc(st.letterSpacing)};` : ''}${st.textTransform ? `text-transform:${esc(st.textTransform)};` : ''}">${esc(st.sample || st.name)}</td><td>${esc(st.usage || '')}</td></tr>`).join('')}</tbody></table></div>`).join('')}`;
+const other = Object.entries(tokens).filter(([k]) => !['name', 'version', 'color', 'type'].includes(k))
   .map(([k, v]) => `<h2>${esc(k[0].toUpperCase() + k.slice(1))}</h2><pre><code>${esc(JSON.stringify(v, null, 2))}</code></pre>`).join('');
 write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>tokens.json</code> and <code>tokens.css</code>. Colours per scheme; use them as <code>var(--fb-*)</code>.</p>
-<h2>Colour</h2><div class="table-wrap"><table class="tokens"><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Usage</th></tr></thead><tbody>${rows}</tbody></table></div>${other}`));
+<p>On this page: <a href="#colour">Colour</a> · <a href="#typography">Typography</a> · spacing, radius, sizes and shadows below.</p>
+<h2 id="colour">Colour</h2><div class="table-wrap"><table class="tokens"><thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Usage</th></tr></thead><tbody>${rows}</tbody></table></div>${typeHtml}${other}`));
 
 // Section overviews: components.html and templates.html
 const PLAT_SHORT = (c) => (c.platforms.desktop === 'no' ? 'Mobile only' : c.platforms.mobile === 'no' ? 'Not on mobile' : c.platforms.mobile === 'adapt' ? 'Adapts on mobile' : '');

@@ -3,7 +3,7 @@
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Kbd is desktop only: there are no keyboard shortcuts on phones.
+**On mobile:** Automatic: Kbd is hidden on phones.
 
 **Covers:** ThemeIcon, Kbd, ColorSwatch. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

@@ -3,7 +3,7 @@ Confirm destructive or irreversible steps. Title is a question naming the conseq
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Keep the centred dialog with full-width stacked buttons; for a choice between several actions use an ActionSheet. See **ActionSheet**.
+**On mobile:** Automatic: opens as a sheet from the bottom with full-width stacked buttons (main action on top). For a choice between several actions use an ActionSheet. See **ActionSheet**.
 
 **Covers:** modals.openConfirmModal. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

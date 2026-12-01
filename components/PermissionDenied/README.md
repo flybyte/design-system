@@ -17,7 +17,7 @@ What people may not do should never look broken. Use `AccessDenied` and `Permiss
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** No tooltips on phones: show the reason as visible text under the disabled control.
+**On mobile:** Built in: no tooltips on phones, so the reason is shown as text under the disabled control.
 
 **Covers:** Access denied (403) and controls that say why they are disabled. Source: `code/patterns.tsx`.
 

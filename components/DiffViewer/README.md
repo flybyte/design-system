@@ -10,7 +10,7 @@ Changes between two versions of text or code: reviews, config history, migration
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Unified view only; side by side is desktop only.
+**On mobile:** Built in: unified view only; side by side is desktop only.
 
 **Covers:** DiffViewer (unified and side by side). Source: `code/extras.tsx`.
 <!-- /generated:platforms -->

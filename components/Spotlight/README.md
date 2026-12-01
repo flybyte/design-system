@@ -3,7 +3,7 @@ Command palette on `⌘K`: search field with icon, grouped actions with 18px ico
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Open as a full-screen search page (`fullScreen`), the search field focused.
+**On mobile:** Automatic: opens as a full-screen search page.
 
 **Covers:** Spotlight (@mantine/spotlight). Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

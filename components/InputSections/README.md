@@ -10,7 +10,7 @@ Things *inside* a single input via `leftSection` / `rightSection` (no extra bord
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Hide keyboard hints (`Kbd`): there is no keyboard shortcut on phones.
+**On mobile:** Automatic: keyboard hints (`Kbd`) are hidden: there are no shortcuts on phones.
 
 **Covers:** Input sections: icons, Kbd, loader, clear, units. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

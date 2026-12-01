@@ -3,7 +3,7 @@ Dialogs over a dimmed, slightly blurred page (`fb-overlay`, blur 1.5). Sizes: 37
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Short tasks: BottomSheet. Long forms: `fullScreen` with a MobileHeader (Close left, Save right). See **BottomSheet**.
+**On mobile:** Automatic: modals open as sheets from the bottom (full width, up to 92% of the height) and their buttons stack full width with the main action on top. For long forms use `fullScreen` with a MobileHeader. See **BottomSheet**.
 
 **Covers:** Modal, modals manager. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

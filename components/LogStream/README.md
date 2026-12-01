@@ -13,7 +13,7 @@ Live output of builds, deploys and services (CI/CD, mission control). Mono lines
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Lines wrap; filters move into a BottomSheet. See **BottomSheet**.
+**On mobile:** Automatic: each line wraps and its time, level and source sit above the message. Put filters in a BottomSheet. See **BottomSheet**.
 
 **Covers:** LogStream (live logs). Source: `code/extras.tsx`.
 <!-- /generated:platforms -->

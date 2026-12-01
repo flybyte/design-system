@@ -7,6 +7,7 @@ import { CARDS, openPreview, openSite } from './helpers';
  * Visual regression: each screenshot is compared with its baseline in tests/__screenshots__/<project>/.
  * - visual-desktop: every component preview in light and dark, plus the showcase pages.
  * - visual-tablet / visual-mobile: the showcase pages (the responsive layouts).
+ * - visual-mobile also: every component that adapts on phones (mobile "adapt"), in the mobile app at 393px, light.
  * Baselines are made by the "Update visual baselines" workflow (or `npm run test:docker:update`), inside the
  * same Playwright Docker image that CI compares in. Without baselines for a project the tests are skipped.
  */
@@ -60,3 +61,18 @@ for (const theme of ['light', 'dark'] as const) {
     }
   });
 }
+
+// Phone variants: components that change on phones, rendered as the mobile app at iPhone width.
+test.describe('components on phones (light)', () => {
+  for (const card of CARDS.filter((c) => c.platforms.mobile === 'adapt')) {
+    test(card.name, async ({ page }, info) => {
+      test.skip(info.project.name !== 'visual-mobile', 'Phone variants are compared at phone size only.');
+      await page.setViewportSize({ width: 393, height: Math.max(card.preview.height + 40, 600) });
+      await openPreview(page, card.name, 'light', undefined, 'mobile');
+      await page.waitForTimeout(300);
+      const file = `phone-${card.name}.png`;
+      test.skip(info.config.updateSnapshots === 'none' && !fs.existsSync(path.join(process.cwd(), 'tests', '__screenshots__', info.project.name, file)), `No baseline for ${file} yet`);
+      await expect(page).toHaveScreenshot(file, { fullPage: true });
+    });
+  }
+});

@@ -38,11 +38,11 @@ import {
 } from '@tabler/icons-react';
 import { DataGrid } from './datagrid';
 import { DEMOS2 } from './extras';
-import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem } from './mobile';
+import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem, MobileTabBar, BottomSheet } from './mobile';
 import { DEMOS4 } from './patterns';
 import { DEMOS_AI } from './ai';
 import { DEMOS_WF } from './workflows';
-import { useDensity } from './platform';
+import { useDensity, useMobileLayout } from './platform';
 import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, SchemeToggle, type SchemeChoice } from './appearance';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
@@ -1406,7 +1406,7 @@ function KanbanDemo() {
 }
 function StatCardsDemo() {
   return (
-    <SimpleGrid cols={4} spacing="sm">
+    <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
       {[['Revenue', "CHF 48'210", '+12 %', true], ['Active users', '1,284', '+4 %', true], ['Open tickets', '37', '−8 %', false], ['Avg. response', '2h 14m', 'not counted on weekends', null]].map(([l, v, d, up]: any) => (
         <Paper key={l} className="fb-stat"><div className="fb-stat-label">{l}</div><div className="fb-stat-value">{v}</div>{up === null ? <div className="fb-stat-label">{d}</div> : <Group gap={4} c={up ? 'var(--fb-ok)' : 'var(--fb-err)'}>{up ? I(IconArrowUpRight, 13) : I(IconArrowDownRight, 13)}<Text size="xs" fw={600}>{d}</Text></Group>}</Paper>))}
     </SimpleGrid>
@@ -1500,7 +1500,27 @@ function AccentOverviewDemo() {
 
 /* =========================================================== EXAMPLE SCREENS */
 function Frame({ children, h = 760 }: any) { return <Box className="fb-app" h={h} style={{ display: 'flex', overflow: 'hidden', border: '1px solid var(--fb-border)', borderRadius: 4 }}>{children}</Box>; }
+const PHONE_TABS = [{ value: 'home', label: 'Overview', icon: IconLayoutDashboard }, { value: 'reports', label: 'Reports', icon: IconChartBar }, { value: 'alerts', label: 'Alerts', icon: IconBell, badge: 2 }, { value: 'more', label: 'More', icon: IconDots }];
+/** Phone version of a screen: header, scrolling content, tab bar; same height as the desktop frame. */
+function PhoneScreen({ header, children, tab = 'home' }: { header: React.ReactNode; children: React.ReactNode; tab?: string }) {
+  const [t, setT] = React.useState(tab);
+  return <Frame><MobileLayout header={header} tabBar={<MobileTabBar items={PHONE_TABS} value={t} onChange={setT} />}>{children}</MobileLayout></Frame>;
+}
+function DashboardPhone() {
+  return (
+    <PhoneScreen header={<MobileHeader large title="Overview" actions={<ActionIcon variant="subtle" aria-label="Export">{I(IconDownload, 20)}</ActionIcon>}><Text size="sm" c="dimmed">Acme Corp · last 30 days</Text></MobileHeader>}>
+      <Stack gap="md" p="md">
+        <SegmentedControl fullWidth aria-label="Period" data={['7d', '30d', '90d']} defaultValue="30d" />
+        <StatCardsDemo />
+        <Paper p="md"><Group justify="space-between" mb="sm"><Title order={3}>Traffic and sign-ups</Title><Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Live</Badge></Group><AreaChart h={180} data={months} dataKey="month" series={[{ name: 'visits', color: 'fbGray.4' }, { name: 'signups', color: 'fbBlue.4' }]} curveType="monotone" withLegend /></Paper>
+        <Paper p="md"><Title order={3} mb="sm">Top pages</Title><BarsList data={[{ name: '/pricing', value: 4210 }, { name: '/docs/getting-started', value: 3120 }, { name: '/blog/release-2-4', value: 1840 }]} /></Paper>
+        <div><Group justify="space-between" mb="sm"><Title order={3}>Needs attention</Title><Anchor href="#" size="sm">View all</Anchor></Group><ListRows /></div>
+      </Stack>
+    </PhoneScreen>
+  );
+}
 function DashboardScreen() {
+  if (useMobileLayout()) return <DashboardPhone />;
   return (
     <Frame>
       <RailMini active={1} />
@@ -1520,8 +1540,32 @@ function DashboardScreen() {
     </Frame>
   );
 }
+function WikiPhone() {
+  const tree = useTree({ initialExpandedState: WIKI_EXPANDED });
+  const [pages, setPages] = React.useState(false);
+  return (
+    <PhoneScreen tab="more" header={<MobileHeader title="Deploying" back={{ label: 'Engineering', onClick: () => setPages(true) }}
+      actions={<><ActionIcon variant="subtle" aria-label="Pages" onClick={() => setPages(true)}>{I(IconFolder, 20)}</ActionIcon><ActionIcon variant="subtle" aria-label="Share">{I(IconShare, 20)}</ActionIcon></>} />}>
+      <Box p="md">
+        <Group gap={6} mb="xs"><Badge color="fbOk" leftSection={<span className="fb-grid-dot" />}>Verified</Badge><Text size="xs" c="dimmed">Mia Keller · 3 days ago</Text></Group>
+        <Typography className="fb-reading">
+          <h1>Deploying to production</h1>
+          <p className="fb-lead">Every change reaches production through the release pipeline.</p>
+          <h2>Before you deploy</h2>
+          <ul><li>The pull request has one approval.</li><li>All checks are green on the release branch.</li></ul>
+          <h2>Run the release</h2>
+        </Typography>
+        <Code block>flybyte release create --env production</Code>
+      </Box>
+      <BottomSheet opened={pages} onClose={() => setPages(false)} title="Marketing space">
+        <Tree data={WIKI_TREE} tree={tree} levelOffset={16} renderNode={({ node, hasChildren, elementProps }) => <Group gap={6} {...elementProps} className={`${elementProps.className} fb-tree-node`} data-selected={node.value === 'deploy' || undefined}>{hasChildren ? I(IconFolder, 16) : I(IconFile, 16)}<Text size="md">{node.label}</Text></Group>} />
+      </BottomSheet>
+    </PhoneScreen>
+  );
+}
 function WikiScreen() {
   const tree = useTree({ initialExpandedState: WIKI_EXPANDED });
+  if (useMobileLayout()) return <WikiPhone />;
   return (
     <Frame>
       <RailMini active={0} />

@@ -3,7 +3,7 @@ Toasts via `@mantine/notifications` (`position="top-right"`, auto-close 4 s; err
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Toasts appear at the top below the safe area, one at a time, short text, with an action at most.
+**On mobile:** Automatic: toasts appear at the top below the status bar, full width. One at a time, short text, one action at most.
 
 **Covers:** Notification, Notifications (toasts). Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

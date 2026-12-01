@@ -3,7 +3,7 @@ Build custom pickers with `Combobox` when Select is not enough. Flybyte recipe: 
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Open the options in a BottomSheet with the search field at the top. See **BottomSheet**.
+**On mobile:** Automatic: the options open as a bottom sheet; the search field stays in the input. See **BottomSheet**.
 
 **Covers:** Combobox. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

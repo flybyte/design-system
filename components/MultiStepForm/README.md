@@ -24,7 +24,7 @@ A long form split into steps (`MultiStepForm` in `code/workflows.tsx`).
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** One step per screen; the stepper becomes “Step 2 of 3” in the header. See **MobileHeader**.
+**On mobile:** Built in: "Step 2 of 3", the step name and a progress bar instead of the stepper; Back and Next full width. See **MobileHeader**.
 
 **Covers:** Wizard: per-step validation, Back keeps entries, review step, draft saved. Source: `code/workflows.tsx`.
 

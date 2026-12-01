@@ -3,7 +3,7 @@ Multi-step flows (onboarding, wizards). Completed and active steps use the accen
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Show "Step 2 of 4" with a Progress bar instead of all step labels.
+**On mobile:** Automatic: icons only, labels hidden. Show the step name and "Step 2 of 4" in the content (MultiStepForm does).
 
 **Covers:** Stepper. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

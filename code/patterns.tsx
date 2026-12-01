@@ -122,7 +122,15 @@ export function AccessDenied({ what, owner, requested = false, onRequest }: { wh
  *  Hide controls the user can never use; show this when knowing it exists helps ("Only admins can delete"). */
 export function PermissionHint({ allowed, reason, children }: { allowed: boolean; reason: string; children: React.ReactElement<any> }) {
   const id = React.useId();
+  const phone = useMobileLayout();
   if (allowed) return children;
+  // no hover on phones: the reason is visible text under the control
+  if (phone) return (
+    <span className="fb-perm" data-phone>
+      {React.cloneElement(children, { disabled: true, 'aria-disabled': true, 'aria-describedby': id })}
+      <Text id={id} size="sm" c="dimmed" mt={4}>{reason}</Text>
+    </span>
+  );
   return (
     <Tooltip label={reason} openDelay={0}>
       <span className="fb-perm" tabIndex={0} aria-describedby={id}>
@@ -140,12 +148,13 @@ export type FilterDef = { key: string; label: string; options: string[] };
 export function FilterBar({ query, onQuery, defs, value, onChange, count, placeholder = 'Search' }: {
   query: string; onQuery: (q: string) => void; defs: FilterDef[]; value: Record<string, string>; onChange: (v: Record<string, string>) => void; count: number; placeholder?: string;
 }) {
+  const phone = useMobileLayout();
   const unset = defs.filter((d) => !value[d.key]);
   const active = defs.filter((d) => value[d.key]);
   return (
     <Stack gap="xs" className="fb-filterbar">
       <Group gap="xs" wrap="wrap">
-        <TextInput aria-label={placeholder} placeholder={placeholder} leftSection={I(IconSearch, 14)} value={query} onChange={(e) => onQuery(e.currentTarget.value)} w={240}
+        <TextInput aria-label={placeholder} placeholder={placeholder} leftSection={I(IconSearch, 14)} value={query} onChange={(e) => onQuery(e.currentTarget.value)} w={phone ? undefined : 240} style={phone ? { flex: 1, minWidth: 0 } : undefined}
           rightSection={query ? <ActionIcon variant="subtle" size={24} aria-label="Clear search" onClick={() => onQuery('')}>{I(IconX, 12)}</ActionIcon> : null} />
         <Menu position="bottom-start" width={220}>
           <Menu.Target><Button leftSection={I(IconFilter, 14)} disabled={!unset.length}>Add filter</Button></Menu.Target>
@@ -158,11 +167,12 @@ export function FilterBar({ query, onQuery, defs, value, onChange, count, placeh
             ))}
           </Menu.Dropdown>
         </Menu>
-        <Box style={{ flex: 1 }} />
-        <Text size="sm" c="dimmed" role="status" aria-live="polite">{count} {count === 1 ? 'result' : 'results'}</Text>
+        {!phone && <Box style={{ flex: 1 }} />}
+        {!phone && <Text size="sm" c="dimmed" role="status" aria-live="polite">{count} {count === 1 ? 'result' : 'results'}</Text>}
       </Group>
+      {phone && <Text size="sm" c="dimmed" role="status" aria-live="polite">{count} {count === 1 ? 'result' : 'results'}</Text>}
       {active.length > 0 && (
-        <Group gap={6} aria-label="Active filters" role="group">
+        <Group gap={6} aria-label="Active filters" role="group" wrap={phone ? 'nowrap' : 'wrap'}>
           {active.map((d) => (
             // A chip with a real, focusable remove button (Mantine's Pill remove button is hidden from keyboard and screen readers).
             <span key={d.key} className="fb-filter-chip">

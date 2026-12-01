@@ -7,6 +7,8 @@ import {
   NavLink, PasswordInput, Paper, ScrollArea, SegmentedControl, Select, SimpleGrid, Stack, Switch, TagsInput, Text,
   Textarea, TextInput, Title, Tooltip, UnstyledButton,
 } from '@mantine/core';
+import { useMobileLayout } from './platform';
+import { MobileLayout, MobileHeader, MobileList, MobileListSection, MobileListItem } from './mobile';
 import { DatePickerInput, DateTimePicker, TimePicker } from '@mantine/dates';
 import {
   IconAlertTriangle, IconArrowUp, IconCalendar, IconBell, IconBrain, IconCheck, IconChevronRight, IconCircleCheck, IconCopy, IconCreditCard,
@@ -490,7 +492,9 @@ function diffLines(a: string[], b: string[]): DiffRow[] {
   return out;
 }
 function DiffViewerDemo() {
-  const [mode, setMode] = useState('unified');
+  const [chosen, setMode] = useState('unified');
+  const phone = useMobileLayout();
+  const mode = phone ? 'unified' : chosen; // side by side doesn't fit a phone
   const rows = useMemo(() => diffLines(OLD_SRC.split('\n'), NEW_SRC.split('\n')), []);
   const adds = rows.filter((r) => r.kind === 'add').length, dels = rows.filter((r) => r.kind === 'del').length;
   const sign = (k: DiffRow['kind']) => (k === 'add' ? '+' : k === 'del' ? '−' : ' ');
@@ -509,7 +513,7 @@ function DiffViewerDemo() {
       <Group className="fb-diff-bar" justify="space-between">
         <Group gap="xs"><IconFile size={15} /><Text size="sm" ff="monospace">migrations/0042_add_invoice_currency.ts</Text>
           <Text size="xs" className="fb-diff-stat" data-kind="add">+{adds}</Text><Text size="xs" className="fb-diff-stat" data-kind="del">−{dels}</Text></Group>
-        <SegmentedControl size="xs" aria-label="Diff view" value={mode} onChange={setMode} data={[{ value: 'unified', label: 'Unified' }, { value: 'split', label: 'Side by side' }]} />
+        {!phone && <SegmentedControl size="xs" aria-label="Diff view" value={mode} onChange={setMode} data={[{ value: 'unified', label: 'Unified' }, { value: 'split', label: 'Side by side' }]} />}
       </Group>
       {/* A diff is a code grid, not a data table: plain <table> without Table's hover and striping. */}
       {mode === 'unified' ? (
@@ -536,6 +540,23 @@ function DiffViewerDemo() {
 const CONVERSATIONS = ['Billing deploy failed', 'Q4 roadmap summary', 'Rotate API keys', 'Ticket FB-412 triage', 'Onboarding checklist'];
 function ChatScreen() {
   const [active, setActive] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
+  if (useMobileLayout()) {
+    // phones: the conversation list is its own page; a chat opens full screen with Back
+    return (
+      <div className="fb-screen" style={{ height: 720 }}>
+        {open ? (
+          <MobileLayout header={<MobileHeader title={active === null ? 'New chat' : CONVERSATIONS[active]} back={{ label: 'Chats', onClick: () => setOpen(false) }} />}>
+            <Box p="sm" style={{ height: '100%' }}>{active === null ? <ChatThread key="new" height={600} initial={[]} suggestions={['Why did last night’s deploy fail?', 'Summarise open P1 tickets']} /> : <ChatThread key={active} height={600} />}</Box>
+          </MobileLayout>
+        ) : (
+          <MobileLayout header={<MobileHeader large title="Chats" actions={<ActionIcon variant="subtle" aria-label="New chat" onClick={() => { setActive(null); setOpen(true); }}><IconPlus size={20} /></ActionIcon>} />}>
+            <MobileList><MobileListSection title="Recent">{CONVERSATIONS.map((c, i) => <MobileListItem key={c} title={c} chevron onClick={() => { setActive(i); setOpen(true); }} />)}</MobileListSection></MobileList>
+          </MobileLayout>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="fb-screen" style={{ display: 'flex', height: 720 }}>
       <nav className="fb-chat-side" aria-label="Conversations">
@@ -557,19 +578,10 @@ function ChatScreen() {
 }
 
 const SETTINGS_NAV = [{ key: 'profile', label: 'Profile', icon: IconUser }, { key: 'notifications', label: 'Notifications', icon: IconBell }, { key: 'security', label: 'Security', icon: IconLock }, { key: 'billing', label: 'Billing', icon: IconCreditCard }];
-function SettingsScreen() {
-  const [tab, setTab] = useState('profile');
-  const [dirty, setDirty] = useState(false);
-  const mark = () => setDirty(true);
+/** The form of one settings section; the same on desktop and phones. */
+function SettingsSection({ tab, mark }: { tab: string; mark: () => void }) {
   return (
-    <div className="fb-screen" style={{ display: 'flex', height: 720 }}>
-      <nav className="fb-settings-nav" aria-label="Settings">
-        <Text fw={700} size="lg" px={10} mb="sm">Settings</Text>
-        {SETTINGS_NAV.map((n) => <NavLink key={n.key} label={n.label} leftSection={I(n.icon, 16)} active={tab === n.key} onClick={() => setTab(n.key)} />)}
-      </nav>
-      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-        <ScrollArea style={{ flex: 1 }}>
-          <Stack maw={720} p="xl" gap="xl">
+    <>
             {tab === 'profile' && <>
               <div><Title order={2}>Profile</Title><Text size="sm" c="dimmed">How others see you across Flybyte apps.</Text></div>
               <Group gap="md"><Avatar size={56} radius="xl">MK</Avatar><Stack gap={4}><Group gap="xs"><Button>Upload photo</Button><Button variant="subtle">Remove</Button></Group><Text size="xs" c="dimmed">PNG or JPG, at least 256 × 256 px.</Text></Stack></Group>
@@ -595,6 +607,46 @@ function SettingsScreen() {
               <Paper withBorder p="md" radius="md"><Group justify="space-between"><div><Text fw={600}>Team plan</Text><Text size="sm" c="dimmed">12 seats · CHF 240.00 per month · renews 1 Jan 2027</Text></div><Button>Change plan</Button></Group></Paper>
               <Group justify="space-between" className="fb-setting-row"><Group gap="sm"><IconCreditCard size={18} /><Text size="sm">Visa ending in 4417 · expires 08/28</Text></Group><Button variant="subtle">Replace</Button></Group>
             </>}
+    </>
+  );
+}
+
+function SettingsScreen() {
+  const [tab, setTab] = useState('profile');
+  const [dirty, setDirty] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+  const mark = () => setDirty(true);
+  const phone = useMobileLayout();
+  if (phone && !section) {
+    return (
+      <div className="fb-screen" style={{ height: 720 }}>
+        <MobileLayout header={<MobileHeader large title="Settings" />}>
+          <MobileList><MobileListSection>{SETTINGS_NAV.map((n) => <MobileListItem key={n.key} leading={I(n.icon, 20)} title={n.label} chevron onClick={() => { setTab(n.key); setSection(n.key); }} />)}</MobileListSection></MobileList>
+        </MobileLayout>
+      </div>
+    );
+  }
+  if (phone) {
+    const label = SETTINGS_NAV.find((n) => n.key === tab)?.label ?? 'Settings';
+    return (
+      <div className="fb-screen" style={{ height: 720 }}>
+        <MobileLayout header={<MobileHeader title={label} back={{ label: 'Settings', onClick: () => setSection(null) }} />}
+          footer={dirty ? <Group grow gap="xs"><Button onClick={() => setDirty(false)}>Discard</Button><Button variant="filled" onClick={() => setDirty(false)}>Save</Button></Group> : undefined}>
+          <Stack p="md" gap="lg"><SettingsSection tab={tab} mark={mark} /></Stack>
+        </MobileLayout>
+      </div>
+    );
+  }
+  return (
+    <div className="fb-screen" style={{ display: 'flex', height: 720 }}>
+      <nav className="fb-settings-nav" aria-label="Settings">
+        <Text fw={700} size="lg" px={10} mb="sm">Settings</Text>
+        {SETTINGS_NAV.map((n) => <NavLink key={n.key} label={n.label} leftSection={I(n.icon, 16)} active={tab === n.key} onClick={() => setTab(n.key)} />)}
+      </nav>
+      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <ScrollArea style={{ flex: 1 }}>
+          <Stack maw={720} p="xl" gap="xl">
+            <SettingsSection tab={tab} mark={mark} />
           </Stack>
         </ScrollArea>
         {dirty && (

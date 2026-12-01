@@ -21,7 +21,7 @@ Wiring: `scheme` → `useMantineColorScheme().setColorScheme(scheme)`; `accent` 
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet). See **BottomSheet**.
+**On mobile:** Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet). The header popover opens as a bottom sheet automatically. See **BottomSheet**.
 
 **Covers:** Theme and accent switcher: header popover, account submenu, mobile sheet. Source: `code/appearance.tsx`.
 

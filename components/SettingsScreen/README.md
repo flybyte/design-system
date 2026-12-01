@@ -3,7 +3,7 @@ Template for account and workspace settings: section navigation on the left, one
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** The settings navigation is a MobileList page; each section opens full screen; the save bar sits above the keyboard. See **MobileList**.
+**On mobile:** Built in: the sections are a MobileList; each opens full screen with Back; Save and Discard sit at the bottom. See **MobileList**.
 
 **Covers:** Template: settings with sidebar. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

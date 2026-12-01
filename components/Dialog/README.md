@@ -3,7 +3,7 @@
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** Anchor at the bottom, full width, above the safe area.
+**On mobile:** Automatic: anchored at the bottom, full width, above the home indicator.
 
 **Covers:** Dialog, Overlay. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->

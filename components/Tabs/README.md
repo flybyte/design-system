@@ -7,7 +7,7 @@ Tabs under a page, panel or dialog header. Default variant: no indicator bar; ac
 <!-- generated:platforms -->
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: adapt.
 
-**On mobile:** At most 4 tabs, full width, or a horizontally scrolling tab list. No closeable tabs.
+**On mobile:** Automatic: the tab list scrolls sideways instead of wrapping; closeable tabs lose their close and + buttons. Keep it to ~4 tabs.
 
 **Covers:** Tabs: icons, disabled, closeable. Source: `code/examples.tsx`.
 <!-- /generated:platforms -->
