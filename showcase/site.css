@@ -194,7 +194,7 @@ blockquote p { margin: 0; }
 }
 .index-card:hover { border-color: var(--fb-border-strong); background: var(--fb-band); }
 .index-card b { font-size: 14px; }
-.index-card span { font-size: 12.5px; color: var(--fb-dimmed); }
+.index-card > span { font-size: 12.5px; color: var(--fb-dimmed); }
 .index-card small { font-size: 11px; color: var(--fb-label); }
 
 /* Narrow screens: the sidebar is hidden, so the header wraps and keeps the section tabs reachable */
