@@ -46,9 +46,9 @@ Work in this order: **search → component → write code → doctor**.
    - `yes`: use it as is.
    - `adapt`: use it, applying `mobileNote` (or `desktopNote`).
    - `no`: don't use it on that platform; use `mobileAlternatives` (or `desktopAlternatives`) instead.
-6. **Layouts:** desktop apps follow `patterns.md` (a draft, planned for Mission Control; other apps may differ). Mobile screens are `MobileLayout` = `MobileHeader` + content + `MobileTabBar`; see the **MobileScreen** template and `mobile.md`.
+6. **Layouts:** desktop apps follow the **Layout rules** in the guides of **AppShell** and the example screens (`components/<Name>/README.md`), plus `templates.md` for layouts that have no screen yet (a draft, planned for Mission Control; other apps may differ). Mobile screens are `MobileLayout` = `MobileHeader` + content + `MobileTabBar`; see the **MobileScreen** template and `mobile.md`.
 7. **Follow the guides:** `foundations.md` (states incl. AI-agent states, motion, elevation, icons, focus, RTL, writing), `theming.md` (accents, tokens), `mobile.md` (platforms and touch rules), `ACCESSIBILITY.md` (WCAG 2.2 AA), and the **Brand** component (logo vs mascot).
-8. **Use the behaviour patterns** instead of inventing your own (`patterns.md`):
+8. **Use the application patterns** instead of inventing your own. Each has a `rule` in `components/registry.json` (also from `flybyte patterns`): follow it.
    - `code/patterns.tsx`: MasterDetail, UnsavedChanges, ErrorRetry, PermissionDenied, SearchFilters, Shortcuts, OfflineUndo;
    - `code/workflows.tsx`: ResourceCrud, BulkActions, SavedViews, ImportExport, MultiStepForm, Autosave, InlineEdit, JobRun, ReadOnly, StaleData, Onboarding.
    - **AI interfaces** are built from `code/ai.tsx`: Message, PromptInput, ReasoningSummary, ToolExecution, ApprovalRequest, AgentPlan, TaskProgress, TerminalOutput, Citation, Artifact, Attachment, Checkpoint, ModelSelector (template: AgentRunScreen). They are provider-neutral: pass typed state, handle events; no SDK.

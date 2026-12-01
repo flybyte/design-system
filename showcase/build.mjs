@@ -97,12 +97,12 @@ const cards = REGISTRY.components.map((c) => ({ ...c, covers: c.summary, height:
 const groups = [...new Set(cards.map((c) => c.group))];
 const API = JSON.parse(read('components/api.json')).components;
 const groupsOf = (section) => groups.filter((g) => cards.some((c) => c.group === g && c.section === section));
-const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['patterns', 'App patterns', 'patterns.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
 // Wireframe of the Mission Control app shell (themed with the site tokens).
-const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
+const MOCK_APP_SHELL = (pre) => `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
 <div class="mock-shell">
   <div class="mock-rail" data-n="1">
-    <img class="mock-logo" src="assets/flybyte-icon.svg" alt=""><span class="mock-sep"></span>
+    <img class="mock-logo" src="${pre}assets/flybyte-icon.svg" alt=""><span class="mock-sep"></span>
     <span class="mock-tile">MK</span><span class="mock-tile is-active">AC<i>3</i></span><span class="mock-tile">FN</span><span class="mock-tile is-add">+</span>
   </div>
   <div class="mock-subnav" data-n="2">
@@ -127,10 +127,10 @@ const MOCK_APP_SHELL = `<figure class="mock" aria-label="App shell layout: works
   <span><b>4</b> Content · padding 18 / 36 / 36px</span>
 </figcaption>
 </figure>`;
-const md = (s) => marked.parse(s)
+const md = (s, pre = '') => marked.parse(s)
   .replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`)
   // layout mockups replace their placeholder comments
-  .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL)
+  .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL(pre))
   // wide code blocks scroll: make them reachable by keyboard
   .replace(/<pre>/g, '<pre tabindex="0">')
   // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
@@ -142,7 +142,7 @@ const SECTIONS = [
   { key: 'components', label: 'Components', href: 'components.html',
     intro: 'Building blocks: one Mantine component or a small Flybyte composition, with its props, states, platforms and usage guide.' },
   { key: 'templates', label: 'Templates', href: 'templates.html',
-    intro: 'Compositions of components: application patterns (how a feature behaves) and example screens (whole pages). Start a new screen from the closest one.' },
+    intro: 'Compositions of components: application patterns (how a feature behaves, with its key rule) and example screens (whole pages, with their layout rules in the guide). Start a new screen from the closest one.' },
 ];
 const sectionOf = (active) => (DOCS.some(([k]) => k === active) ? 'docs' : SECTIONS.some((x) => x.key === active) ? active : cards.find((c) => c.name === active)?.section ?? 'docs');
 const link = (href, label, isActive) => `<a href="${href}"${isActive ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
@@ -243,6 +243,9 @@ for (const [k, t, src] of DOCS) {
   write(`${k}.html`, page(t, k, body));
 }
 
+// The App patterns page moved to Templates: keep old links working.
+write('patterns.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · Flybyte UI</title><meta http-equiv="refresh" content="0; url=templates.html"><link rel="canonical" href="templates.html"></head><body><p>App patterns are now part of <a href="templates.html">Templates</a>.</p></body></html>`);
+
 // Tokens page
 const tokens = JSON.parse(read('tokens.json'));
 const sw = (v) => `<span class="sw" style="background:${esc(v)}"></span><code>${esc(v)}</code>`;
@@ -264,8 +267,10 @@ write('tokens.html', page('Tokens', 'tokens', `<h1>Tokens</h1><p>Source: <code>t
 const PLAT_SHORT = (c) => (c.platforms.desktop === 'no' ? 'Mobile only' : c.platforms.mobile === 'no' ? 'Not on mobile' : c.platforms.mobile === 'adapt' ? 'Adapts on mobile' : '');
 for (const sec of SECTIONS.filter((x) => x.key !== 'docs')) {
   const list = cards.filter((c) => c.section === sec.key);
+  // templates.md adds the layouts that have no example screen yet, below the cards.
+  const more = sec.key === 'templates' ? md(read('templates.md')) : '';
   const body = `<h1>${sec.label}</h1><p class="covers">${esc(sec.intro)} ${list.length} in total.</p>
-${groupsOf(sec.key).map((g) => `<h2>${esc(g)}</h2><ul class="index-grid">${cards.filter((c) => c.group === g).map((c) => `<li><a class="index-card" href="components/${c.name}.html"><b>${esc(c.name)}${c.status === 'beta' ? ' <span class="status-b" data-s="beta">Beta</span>' : ''}</b><span>${esc(c.covers)}</span>${PLAT_SHORT(c) ? `<small>${PLAT_SHORT(c)}</small>` : ''}</a></li>`).join('')}</ul>`).join('')}`;
+${groupsOf(sec.key).map((g) => `<h2>${esc(g)}</h2><ul class="index-grid">${cards.filter((c) => c.group === g).map((c) => `<li><a class="index-card" href="components/${c.name}.html"><b>${esc(c.name)}${c.status === 'beta' ? ' <span class="status-b" data-s="beta">Beta</span>' : ''}</b><span>${esc(c.covers)}</span>${c.rule ? `<span class="rule">${esc(c.rule)}</span>` : ''}${PLAT_SHORT(c) ? `<small>${PLAT_SHORT(c)}</small>` : ''}</a></li>`).join('')}</ul>`).join('')}${more}`;
   write(`${sec.href}`, page(sec.label, sec.key, body));
 }
 
@@ -307,7 +312,7 @@ function apiSection(c) {
 for (const c of cards) {
   const readmePath = `components/${c.name}/README.md`;
   // The platform paragraphs of the guide are shown as badges and a note at the top instead.
-  const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath).replace(/^\*\*(Platforms|On mobile|On desktop|Status|API):\*\*.*\n+/gm, '')) : '';
+  const readme = fs.existsSync(path.join(ROOT, readmePath)) ? md(read(readmePath).replace(/^\*\*(Platforms|On mobile|On desktop|Status|API):\*\*.*\n+/gm, ''), '../') : '';
   const mobileOnly = c.platforms.desktop === 'no';
   const src = `../preview.html?c=${encodeURIComponent(c.name)}&amp;id=p-main&amp;v=${V.js}`;
   // Viewports: the full width, a tablet (web app with touch), and two phones (the mobile app). Phones are left out for
@@ -318,7 +323,7 @@ for (const c of cards) {
 <div class="frame-wrap" tabindex="0" role="region" aria-label="${esc(c.name)} preview area"><iframe id="p-main" data-min="${c.height}" style="height:${c.height}px" title="${esc(c.name)} preview" src="${src}"></iframe></div></figure>`;
   const status = c.status && c.status !== 'stable' ? ` <span class="status-b" data-s="${c.status}">${c.status === 'beta' ? 'Beta' : 'Deprecated'}</span>` : '';
   write(`components/${c.name}.html`, page(c.name, c.name, `<p class="overline">${esc(c.group)}</p><h1>${esc(c.name)}${status}</h1><p class="covers">${esc(c.covers)}</p>
-${c.status === 'beta' ? '<p class="status-note">Beta: the API may still change. Feedback from real apps is welcome.</p>' : ''}${c.status === 'deprecated' ? `<p class="status-note" data-s="deprecated">Deprecated: use ${clink(c.replacedBy)} instead.</p>` : ''}
+${c.rule ? `<p class="key-rule"><b>Key rule:</b> ${esc(c.rule)}</p>` : ''}${c.status === 'beta' ? '<p class="status-note">Beta: the API may still change. Feedback from real apps is welcome.</p>' : ''}${c.status === 'deprecated' ? `<p class="status-note" data-s="deprecated">Deprecated: use ${clink(c.replacedBy)} instead.</p>` : ''}
 ${platformBlock(c)}
 ${frame}
 <section class="readme">${readme}</section>
@@ -331,7 +336,7 @@ const SITE_URL = 'https://flybyte.github.io/design-system/';
 const index = cards.map((c) => {
   const guidePath = `components/${c.name}/README.md`;
   const guide = fs.existsSync(path.join(ROOT, guidePath)) ? read(guidePath) : '';
-  return { name: c.name, section: c.section, group: c.group, status: c.status ?? 'stable', summary: c.covers, api: API[c.name]?.exports ?? undefined, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
+  return { name: c.name, section: c.section, group: c.group, status: c.status ?? 'stable', summary: c.covers, rule: c.rule, api: API[c.name]?.exports ?? undefined, page: `${SITE_URL}components/${c.name}.html`, preview: `${SITE_URL}preview.html?c=${encodeURIComponent(c.name)}`,
     guide: `${REPO_URL}/blob/main/${guidePath}`, source: `${REPO_URL}/blob/main/${c.source}`,
     platforms: c.platforms, mobileAlternatives: c.mobileAlternatives, mobileNote: c.mobileNote, desktopAlternatives: c.desktopAlternatives, desktopNote: c.desktopNote,
     hasDoDont: /\*\*Do\*\*|\*\*Don't\*\*/.test(guide), hasAccessibility: /\*\*Accessibility\*\*/.test(guide), guideText: guide };

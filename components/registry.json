@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`. `templateGroups` puts those groups under Templates on the showcase (composites: screens and application patterns); every other group is under Components.",
+  "$comment": "Single source for the component list: group, summary, source, preview size and platforms. Optional `rule` is the one key rule of an application pattern (shown on the Templates overview and the component page). Optional `jsx` lists the JSX names a platform restriction applies to (default: the names in `summary`). Edit here, then run `npm run generate`. `templateGroups` puts those groups under Templates on the showcase (composites: screens and application patterns); every other group is under Components.",
   "templateGroups": [
     "Application patterns",
     "Example screens"
@@ -2230,6 +2230,7 @@
       "name": "AgentRunScreen",
       "group": "Example screens",
       "summary": "Template: one agent run (plan, timeline, approval, outputs, composer)",
+      "rule": "Plan visible, every tool call shown, approval before side effects, Stop always available",
       "source": "code/ai.tsx",
       "preview": {
         "height": 760,
@@ -2406,6 +2407,7 @@
       "name": "MasterDetail",
       "group": "Application patterns",
       "summary": "List and detail: resizable split, list → detail on phones",
+      "rule": "Resizable split on desktop; the detail replaces the list on phones; selection in the URL",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 400,
@@ -2428,6 +2430,7 @@
       "name": "UnsavedChanges",
       "group": "Application patterns",
       "summary": "Unsaved changes: save bar, leave confirmation, browser warning",
+      "rule": "Save bar as soon as something changed; ask before changes are lost",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 360,
@@ -2450,6 +2453,7 @@
       "name": "ErrorRetry",
       "group": "Application patterns",
       "summary": "Error state with Retry and details; failed background save",
+      "rule": "Say what failed and what to do; Try again; details to copy; fail in place",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 330,
@@ -2472,6 +2476,7 @@
       "name": "PermissionDenied",
       "group": "Application patterns",
       "summary": "Access denied (403) and controls that say why they are disabled",
+      "rule": "403 page with Request access; disabled controls say why",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 320,
@@ -2495,6 +2500,7 @@
       "name": "SearchFilters",
       "group": "Application patterns",
       "summary": "Search, active filter chips, add filter, result count, empty result",
+      "rule": "Search, active filters as chips, result count, helpful empty result; state in the URL",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 330,
@@ -2519,6 +2525,7 @@
       "name": "Shortcuts",
       "group": "Application patterns",
       "summary": "Keyboard shortcuts: conventions, ? list, keys shown per platform",
+      "rule": "Shared keys (mod+k, /, ?, n, mod+s); never the only way to do something",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 380,
@@ -2542,6 +2549,7 @@
       "name": "OfflineUndo",
       "group": "Application patterns",
       "summary": "Offline and back online; optimistic action with Undo",
+      "rule": "Keep working offline; Undo instead of \"Are you sure?\" for reversible actions",
       "source": "code/patterns.tsx",
       "preview": {
         "height": 300,
@@ -2565,6 +2573,7 @@
       "name": "ResourceCrud",
       "group": "Application patterns",
       "summary": "Create, edit, duplicate, archive with undo, delete with type-to-confirm",
+      "rule": "Same verbs everywhere (New, Edit, Duplicate, Archive, Delete); archive with Undo; type the name for big deletes",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 360,
@@ -2591,6 +2600,7 @@
       "name": "BulkActions",
       "group": "Application patterns",
       "summary": "Select rows, select all across pages, act on the selection, undo",
+      "rule": "Count and noun in the bar; select all across pages; Undo after reversible actions",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 420,
@@ -2616,6 +2626,7 @@
       "name": "SavedViews",
       "group": "Application patterns",
       "summary": "Named filter sets: switch, save changes, save as new, default view",
+      "rule": "Mark modified views; Save or Save as new view; never save automatically",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 220,
@@ -2641,6 +2652,7 @@
       "name": "ImportExport",
       "group": "Application patterns",
       "summary": "Import: upload, map columns, review row errors, import; export with scope and format",
+      "rule": "Map columns, review row errors before writing anything; export with scope and format",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 520,
@@ -2665,6 +2677,7 @@
       "name": "MultiStepForm",
       "group": "Application patterns",
       "summary": "Wizard: per-step validation, Back keeps entries, review step, draft saved",
+      "rule": "Validate on Next; Back keeps entries; review step; keep a draft",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 420,
@@ -2690,6 +2703,7 @@
       "name": "Autosave",
       "group": "Application patterns",
       "summary": "Save after a pause: Saving…, All changes saved, Couldn’t save · Retry",
+      "rule": "Save after a pause; Saving… / Saved / Couldn't save · Retry; never lose text",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 260,
@@ -2714,6 +2728,7 @@
       "name": "InlineEdit",
       "group": "Application patterns",
       "summary": "Edit one value in place: Enter saves, Escape cancels, errors inline",
+      "rule": "Visible edit button; Enter saves, Escape cancels; errors keep the editor open",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 260,
@@ -2737,6 +2752,7 @@
       "name": "JobRun",
       "group": "Application patterns",
       "summary": "Run a batch job: progress, cancel with confirmation, partial failure, retry failed",
+      "rule": "Progress and Cancel; \"8 of 10 done, 2 failed\" with reasons; Retry failed only",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 300,
@@ -2760,6 +2776,7 @@
       "name": "ReadOnly",
       "group": "Application patterns",
       "summary": "Read-only record: why, how to get edit access; readable, copyable fields",
+      "rule": "Say why and who can edit; read-only fields, not disabled ones",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 320,
@@ -2783,6 +2800,7 @@
       "name": "StaleData",
       "group": "Application patterns",
       "summary": "Data age and refresh; connection lost, reconnecting, restored",
+      "rule": "Show the data's age; keep old data while reconnecting; say when live updates are back",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 260,
@@ -2807,6 +2825,7 @@
       "name": "Onboarding",
       "group": "Application patterns",
       "summary": "First-run setup checklist: progress, next step, dismiss",
+      "rule": "Short checklist, next step highlighted, can be hidden",
       "source": "code/workflows.tsx",
       "preview": {
         "height": 420,

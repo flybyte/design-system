@@ -30,7 +30,7 @@ const guide = (name) => {
 /** Every component and template, optionally filtered. */
 export function list({ section, group, platform } = {}) {
   return data().components.filter((c) => (!section || c.section === section) && (!group || c.group.toLowerCase() === group.toLowerCase()) && (!platform || c.platforms[platform] !== 'no'))
-    .map(({ name, section: s, group: g, summary, status, platforms }) => ({ name, section: s, group: g, summary, status, platforms }));
+    .map(({ name, section: s, group: g, summary, rule, status, platforms }) => ({ name, section: s, group: g, summary, rule, status, platforms }));
 }
 
 /** Ranked search over names, groups, summaries and guides. With a platform, components that are not used there are
@@ -78,7 +78,7 @@ export function component(name, { platform } = {}) {
     return { error: `No component named "${name}".`, didYouMean: near };
   }
   const res = {
-    name: c.name, section: c.section, group: c.group, status: c.status, summary: c.summary, source: c.source,
+    name: c.name, section: c.section, group: c.group, status: c.status, summary: c.summary, rule: c.rule, source: c.source,
     platforms: c.platforms, mobileNote: c.mobileNote || undefined, mobileAlternatives: c.mobileAlternatives, desktopNote: c.desktopNote || undefined, desktopAlternatives: c.desktopAlternatives,
     api: data().api[c.name]?.exports, guide: guide(c.name),
     page: `https://flybyte.github.io/design-system/components/${c.name}.html`,
@@ -130,7 +130,7 @@ export const md = {
   list(items) {
     if (!items.length) return 'Nothing found.';
     const groups = [...new Set(items.map((i) => `${i.section}|${i.group}`))];
-    return groups.map((g) => { const [s, name] = g.split('|'); return `### ${name} (${s})\n${items.filter((i) => `${i.section}|${i.group}` === g).map((i) => `- **${i.name}**${i.status !== 'stable' ? ` _${i.status}_` : ''}: ${i.summary}`).join('\n')}`; }).join('\n\n');
+    return groups.map((g) => { const [s, name] = g.split('|'); return `### ${name} (${s})\n${items.filter((i) => `${i.section}|${i.group}` === g).map((i) => `- **${i.name}**${i.status !== 'stable' ? ` _${i.status}_` : ''}: ${i.summary}${i.rule ? `\n  Key rule: ${i.rule}` : ''}`).join('\n')}`; }).join('\n\n');
   },
   search(items, q) {
     if (!items.length) return `No match for "${q}". Try fewer or other words, or \`flybyte list\`.`;
@@ -138,7 +138,7 @@ export const md = {
   },
   component(c) {
     if (c.error) return `${c.error}${c.didYouMean?.length ? ` Did you mean: ${c.didYouMean.join(', ')}?` : ''}`;
-    const L = [`# ${c.name}${c.status !== 'stable' ? ` (${c.status})` : ''}`, '', `${c.summary}. ${c.section === 'templates' ? 'Template' : 'Component'} in “${c.group}”. Source: \`${c.source}\`. Page: ${c.page}`, '', `**Platforms:** ${platLine(c.platforms)}`];
+    const L = [`# ${c.name}${c.status !== 'stable' ? ` (${c.status})` : ''}`, '', `${c.summary}. ${c.section === 'templates' ? 'Template' : 'Component'} in “${c.group}”. Source: \`${c.source}\`. Page: ${c.page}`, '', ...(c.rule ? [`**Key rule:** ${c.rule}`, ''] : []), `**Platforms:** ${platLine(c.platforms)}`];
     if (c.mobileNote) L.push(`**On mobile:** ${c.mobileNote}${c.mobileAlternatives.length ? ` Alternatives: ${c.mobileAlternatives.join(', ')}.` : ''}`);
     if (c.desktopNote || c.desktopAlternatives.length) L.push(`**On desktop:** ${c.desktopNote ?? ''} ${c.desktopAlternatives.length ? `Alternatives: ${c.desktopAlternatives.join(', ')}.` : ''}`.trim());
     if (c.onPlatform) L.push(`**For ${c.onPlatform.platform}:** ${c.onPlatform.rule}`);
