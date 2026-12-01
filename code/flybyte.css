@@ -552,9 +552,9 @@ html[data-platform="mobile"] .mantine-Tooltip-tooltip, [data-platform="mobile"] 
   /* Active filter chips and saved views scroll sideways in one row. */
   html:not([data-platform="desktop"]) .fb-filterbar [aria-label="Active filters"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   html:not([data-platform="desktop"]) .fb-filter-chip { flex: none; }
-  /* Input groups: long groups stack. */
-  html:not([data-platform="desktop"]) .fb-ig { flex-wrap: wrap; height: auto; }
-  html:not([data-platform="desktop"]) .fb-ig > .mantine-TextInput-root { flex-basis: 100%; }
+  /* Grids collapse to one column (two with data-phone-cols="2", e.g. stat cards). */
+  html:not([data-platform="desktop"]) .mantine-SimpleGrid-root:not([data-phone-cols]) { --sg-cols: 1 !important; }
+  html:not([data-platform="desktop"]) .mantine-SimpleGrid-root[data-phone-cols="2"] { --sg-cols: 2 !important; }
   /* Bars sit at the bottom, full width, above the home indicator. */
   html:not([data-platform="desktop"]) .fb-bulkbar { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 300; box-shadow: var(--shadow-lg); flex-wrap: wrap; }
   html:not([data-platform="desktop"]) .fb-savebar { position: sticky; bottom: 0; flex-wrap: wrap; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }

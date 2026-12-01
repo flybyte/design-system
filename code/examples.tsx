@@ -1406,7 +1406,7 @@ function KanbanDemo() {
 }
 function StatCardsDemo() {
   return (
-    <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="sm">
+    <SimpleGrid cols={4} spacing="sm" data-phone-cols="2">
       {[['Revenue', "CHF 48'210", '+12 %', true], ['Active users', '1,284', '+4 %', true], ['Open tickets', '37', '−8 %', false], ['Avg. response', '2h 14m', 'not counted on weekends', null]].map(([l, v, d, up]: any) => (
         <Paper key={l} className="fb-stat"><div className="fb-stat-label">{l}</div><div className="fb-stat-value">{v}</div>{up === null ? <div className="fb-stat-label">{d}</div> : <Group gap={4} c={up ? 'var(--fb-ok)' : 'var(--fb-err)'}>{up ? I(IconArrowUpRight, 13) : I(IconArrowDownRight, 13)}<Text size="xs" fw={600}>{d}</Text></Group>}</Paper>))}
     </SimpleGrid>
@@ -1443,6 +1443,10 @@ function AppearanceDemo() {
   };
   const [density, setDensity] = useDensity();
   const p = { scheme, onSchemeChange: setScheme, accent, onAccentChange: setAccent, density, onDensityChange: setDensity };
+  if (useMobileLayout()) {
+    // phones use the third placement only: a Settings row that opens the panel in a sheet
+    return <MobileList><MobileListSection title="General"><AppearanceSheet {...p} /></MobileListSection></MobileList>;
+  }
   return (
     <Stack gap="xl">
       <Group gap={40} align="flex-start" wrap="nowrap">

@@ -11,7 +11,7 @@
 //   undoable                optimistic action with an Undo button in a toast
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActionIcon, Anchor, Badge, Box, Button, CloseButton, Code, Collapse, CopyButton, Group, Kbd, Menu, Modal, NavLink, Paper, Select, Splitter, Stack, Switch,
+  ActionIcon, SimpleGrid, Anchor, Badge, Box, Button, CloseButton, Code, Collapse, CopyButton, Group, Kbd, Menu, Modal, NavLink, Paper, Select, Splitter, Stack, Switch,
   Table, Text, TextInput, ThemeIcon, Title, Tooltip, UnstyledButton,
 } from '@mantine/core';
 import { useDebouncedValue, useHotkeys, useNetwork } from '@mantine/hooks';
@@ -282,6 +282,10 @@ function MasterDetailDemo() {
   const [mSel, setMSel] = useState<string | null>(null);
   const list = (s: string | null, set: (id: string) => void) => <Stack gap={4}>{ITEMS.map((it) => <ItemRow key={it.id} it={it} selected={it.id === s} onSelect={() => set(it.id)} />)}</Stack>;
   const detail = (s: string | null) => { const it = ITEMS.find((x) => x.id === s); return it ? <Detail it={it} /> : <Stack align="center" gap={6} py="xl">{I(IconInbox, 28)}<Text size="sm" c="dimmed">Select a ticket to see its details.</Text></Stack>; };
+  if (useMobileLayout()) {
+    // on a phone only the phone behaviour: the detail replaces the list
+    return <Paper h={330} style={{ overflow: 'auto' }}><MasterDetail listLabel="Tickets" backLabel="Tickets" selected={!!mSel} onBack={() => setMSel(null)} list={list(mSel, setMSel)} detail={detail(mSel)} /></Paper>;
+  }
   return (
     <Group gap="xl" align="flex-start" wrap="nowrap">
       <Box style={{ flex: 1, minWidth: 0 }}>
@@ -355,7 +359,7 @@ function PermissionDemo() {
   const [requested, setRequested] = useState(false);
   const [admin, setAdmin] = useState(false);
   return (
-    <Group gap="xl" align="flex-start" grow>
+    <SimpleGrid cols={2} spacing="xl">
       <div>
         <L>Page the user can't open (403)</L>
         <Paper p="lg" mih={240}><AccessDenied what="Billing" owner="your workspace admin (Mia Keller)" requested={requested} onRequest={() => setRequested(true)} /></Paper>
@@ -373,7 +377,7 @@ function PermissionDemo() {
           </Stack>
         </Paper>
       </div>
-    </Group>
+    </SimpleGrid>
   );
 }
 
