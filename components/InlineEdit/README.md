@@ -24,4 +24,8 @@ Edit one value where it is shown (`InlineEdit` in `code/workflows.tsx`).
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Edit one value in place: Enter saves, Escape cancels, errors inline. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `InlineEdit` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

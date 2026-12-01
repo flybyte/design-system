@@ -27,4 +27,8 @@ One turn in a conversation: `Message` with `MessageText` inside (`code/ai.tsx`).
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** One conversation turn: user, assistant or system; streaming, error with Retry, stopped. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `Message`, `MessageText`, `CopyAction` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

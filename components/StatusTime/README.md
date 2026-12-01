@@ -19,4 +19,6 @@ Small pieces for "what state is it in" and "when".
 **On mobile:** Tap a Timestamp to see the exact time (no hover).
 
 **Covers:** StatusDot, Timestamp, Timer. Source: `code/extras.tsx`.
+
+**API:** `StatusDot`, `Timestamp`, `Timer` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

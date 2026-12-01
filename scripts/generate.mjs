@@ -3,9 +3,13 @@
 //   components/<Name>/README.md         the "Platforms" and "Covers" block at the end of each guide
 //   mobile.md                           the desktop → mobile table and the availability table
 //   tokens.css, code/flybyte.css        CSS variables from tokens.json (colour blocks in flybyte.css between markers)
+//   tokens.dtcg.json                    tokens.json in the W3C Design Tokens (DTCG) format, one group per colour scheme
+//   components/api.json                 props, types, defaults and doc comments of every export listed in a registry `api`,
+//                                       read from the TypeScript source (scripts/api.mjs)
 // Usage: `npm run generate` (writes) · `npm run check:generated` (fails when a file is out of date; runs in CI).
 import fs from 'node:fs';
 import path from 'node:path';
+import { extractApi } from './api.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CHECK = process.argv.includes('--check');
@@ -25,6 +29,17 @@ for (const c of components) {
   if (!fs.existsSync(path.join(ROOT, c.source))) errors.push(`${c.name}: source ${c.source} does not exist`);
   if (c.jsx && (!Array.isArray(c.jsx) || !c.jsx.every((n) => /^[A-Z]\w*(\.[A-Z]\w*)?$/.test(n)))) errors.push(`${c.name}: jsx must be a list of component names`);
   if (!fs.existsSync(path.join(ROOT, 'components', c.name, 'README.md'))) errors.push(`${c.name}: components/${c.name}/README.md is missing`);
+  if (c.status !== undefined && !['beta', 'stable', 'deprecated'].includes(c.status)) errors.push(`${c.name}: status must be beta | stable | deprecated`);
+  if (c.status === 'deprecated' && !c.replacedBy) errors.push(`${c.name}: deprecated needs replacedBy`);
+  if (c.api !== undefined && (!Array.isArray(c.api) || !c.api.every((n) => /^[A-Za-z]\w*$/.test(n)))) errors.push(`${c.name}: api must be a list of export names`);
+}
+// every name in `api` must be exported by the component's source
+const API = {};
+for (const c of components) {
+  if (!c.api || !fs.existsSync(path.join(ROOT, c.source))) continue;
+  const list = extractApi(read(c.source), c.api);
+  for (const e of list) if (e.kind === 'missing') errors.push(`${c.name}: api "${e.name}" is not exported by ${c.source}`);
+  API[c.name] = { source: c.source, exports: list };
 }
 if (names.size !== components.length) errors.push('registry has duplicate names');
 const usedGroups = new Set(components.map((c) => c.group));
@@ -41,6 +56,9 @@ function platformBlock(c) {
   else if (c.mobileNote) out.push(`**On mobile:** ${c.mobileNote}`);
   if (c.platforms.desktop === 'no') out.push(`**On desktop:** don't use. ${c.desktopNote} Use instead: ${bold(c.desktopAlternatives)}.`);
   out.push(`**Covers:** ${c.summary}. Source: \`${c.source}\`.`);
+  if (c.status === 'beta') out.push('**Status:** beta. The API may still change; feedback from real apps welcome.');
+  if (c.status === 'deprecated') out.push(`**Status:** deprecated. Use **${c.replacedBy}** instead.`);
+  if (c.api) out.push(`**API:** ${c.api.map((n) => `\`${n}\``).join(', ')} (props in \`components/api.json\` and on the showcase page).`);
   return out.join('\n\n');
 }
 
@@ -69,6 +87,10 @@ function fill(text, key, body, file) {
 }
 
 const outputs = new Map();
+outputs.set('components/api.json', JSON.stringify({
+  $comment: 'Generated from the TypeScript source of each export listed in components/registry.json (api) by scripts/generate.mjs. Do not edit.',
+  components: API,
+}, null, 1) + '\n');
 outputs.set('platforms.json', JSON.stringify({
   $comment: 'Generated from components/registry.json by scripts/generate.mjs. Do not edit.',
   statuses: { yes: 'use as is', adapt: 'use with the change in the note', no: "don't use; use the alternatives" },
@@ -112,6 +134,31 @@ const scheme = (t, s) => (typeof t.value === 'object' ? t.value[s] : t.value);
     css = css.replace(re, (_m, a, b) => `${a}\n${block(s)}\n${b}`);
   }
   outputs.set('code/flybyte.css', css);
+}
+
+// ---- tokens.dtcg.json: W3C Design Tokens Community Group format (for Figma Tokens Studio, Style Dictionary, …).
+// Colour schemes are two top-level groups (dark, light); everything else is scheme-independent.
+{
+  const dim = (v) => { const m = /^(-?\d+(?:\.\d+)?)(px|rem)$/.exec(v); return m ? { value: Number(m[1]), unit: m[2] } : v; };
+  const tok = (type, value, description) => ({ $type: type, $value: value, ...(description ? { $description: description } : {}) });
+  const colorGroup = (s) => Object.fromEntries(colours.map((t) => [t.name, tok('color', scheme(t, s), t.usage)]));
+  // shadows stay CSS strings (no $type): DTCG's shadow type needs the parts split, which tokens.json doesn't keep
+  const shadowGroup = (s) => Object.fromEntries(shadows.map((t) => [t.name, { $value: scheme(t, s), $description: t.usage }]));
+  const dtcg = {
+    $description: 'Flybyte UI tokens in the W3C DTCG format. Generated from tokens.json by scripts/generate.mjs. Do not edit.',
+    dark: { color: colorGroup('dark'), shadow: shadowGroup('dark') },
+    light: { color: colorGroup('light'), shadow: shadowGroup('light') },
+    spacing: Object.fromEntries(tokens.spacing.tokens.map((t) => [t.name, tok('dimension', dim(t.value), t.usage)])),
+    radius: Object.fromEntries(tokens.radius.tokens.map((t) => [t.name, tok('dimension', dim(t.value), t.usage)])),
+    size: Object.fromEntries(tokens.size.tokens.map((t) => [t.name, tok('dimension', dim(t.value), t.usage)])),
+    font: Object.fromEntries(Object.entries(tokens.type.families).map(([k, v]) => [k, tok('fontFamily', v.split(',').map((x) => x.trim().replace(/^'|'$/g, '')))])),
+    typography: Object.fromEntries(tokens.type.groups.flatMap((g) => g.styles.map((st) => [st.name, tok('typography', {
+      fontFamily: `{font.${st.family || g.family}}`, fontSize: dim(st.fontSize), fontWeight: st.fontWeight, lineHeight: st.lineHeight,
+      // DTCG dimensions are px or rem: em letter-spacing becomes px at the style's own font size
+      ...(st.letterSpacing ? { letterSpacing: st.letterSpacing.endsWith('em') && !st.letterSpacing.endsWith('rem') ? { value: Math.round(parseFloat(st.letterSpacing) * parseFloat(st.fontSize) * 100) / 100, unit: 'px' } : dim(st.letterSpacing) } : {}),
+    }, st.usage)]))),
+  };
+  outputs.set('tokens.dtcg.json', JSON.stringify(dtcg, null, 1) + '\n');
 }
 
 let stale = 0;

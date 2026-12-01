@@ -19,4 +19,6 @@ The workhorse of the mobile app: grouped sections of rows at least 56px tall wit
 **On desktop:** don't use. On desktop use ListRow, a DataGrid or NavLinks. Use instead: **ListRow**, **DataGrid**, **NavLink**.
 
 **Covers:** Mobile list: sections, rows, drill-down. Source: `code/mobile.tsx`.
+
+**API:** `MobileList`, `MobileListSection`, `MobileListItem` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

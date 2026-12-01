@@ -26,4 +26,8 @@ A decision the agent may not take alone (`ApprovalRequest` in `code/ai.tsx`): wh
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Human approval before an action with side effects: what, impact, risk, Approve / Deny. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `ApprovalRequest` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

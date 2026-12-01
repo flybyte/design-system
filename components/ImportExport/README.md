@@ -26,4 +26,8 @@ Bring records in from a file and take them out again (`ImportWizard`, `ExportBut
 **On mobile:** don't use. Import and export are desktop tasks; offer “Export” as a share action at most.
 
 **Covers:** Import: upload, map columns, review row errors, import; export with scope and format. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `ImportWizard`, `ExportButton` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

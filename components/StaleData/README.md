@@ -23,4 +23,8 @@ Tell people how fresh the data is and when live updates stop (`StaleIndicator`, 
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Data age and refresh; connection lost, reconnecting, restored. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `StaleIndicator`, `ReconnectBanner` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

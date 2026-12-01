@@ -22,4 +22,8 @@ The steps an agent intends to take (`AgentPlan` in `code/ai.tsx`), with the curr
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Steps an agent will take, current step, results; approve a plan before it runs. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `AgentPlan` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

@@ -23,4 +23,8 @@ A command and its output (`TerminalOutput` in `code/ai.tsx`), as an agent or a j
 **On mobile:** Lines wrap instead of scrolling sideways; keep the output height small.
 
 **Covers:** A command and its output, exit code, copy. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `TerminalOutput` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

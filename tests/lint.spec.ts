@@ -54,3 +54,9 @@ test('stylelint: colour literals only in token definitions', async () => {
   const good = await stylelint.lint({ code: ':root { --fb-x: #ff0000; } .x { color: var(--fb-x); }', configFile: 'stylelint.config.js' });
   expect(good.errored).toBe(false);
 });
+
+test('no-invalid-token: unknown --fb-* tokens fail with a suggestion; real and runtime tokens pass', async () => {
+  expect(await lint(`<Text c="var(--fb-dimed)">x</Text>`)).toEqual([expect.stringMatching(/no-invalid-token: Unknown token --fb-dimed\. Did you mean --fb-dimmed\?/)]);
+  expect(await lint(`<Box style={{ border: '1px solid var(--fb-border-strong)', color: 'var(--fb-primary-text)' }} />`)).toEqual([]);
+  expect(await lint('const c = (k: string) => `var(--fb-accent-text-${k})`;')).toEqual([]);
+});

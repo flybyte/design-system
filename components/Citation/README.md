@@ -22,4 +22,8 @@ Numbered source markers in text and the list of sources (`Citation` and `SourceL
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Numbered inline source markers and the list of sources. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `Citation`, `SourceList` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

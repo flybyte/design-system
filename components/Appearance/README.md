@@ -24,4 +24,6 @@ Wiring: `scheme` → `useMantineColorScheme().setColorScheme(scheme)`; `accent` 
 **On mobile:** Use the third placement: a Settings row that opens the panel in a BottomSheet (AppearanceSheet). See **BottomSheet**.
 
 **Covers:** Theme and accent switcher: header popover, account submenu, mobile sheet. Source: `code/appearance.tsx`.
+
+**API:** `AppearanceButton`, `AccountMenu`, `AppearancePanel`, `AppearanceSheet`, `SchemeControl`, `SchemeToggle`, `AccentSwatches`, `DensityControl` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

@@ -1,0 +1,1512 @@
+{
+ "$description": "Flybyte UI tokens in the W3C DTCG format. Generated from tokens.json by scripts/generate.mjs. Do not edit.",
+ "dark": {
+  "color": {
+   "fb-backdrop": {
+    "$type": "color",
+    "$value": "#1e2129",
+    "$description": "Ground behind a centred auth card or a windowed app frame. Never behind content."
+   },
+   "fb-body": {
+    "$type": "color",
+    "$value": "#1c2027",
+    "$description": "App background: main content area, sub-navigation column, modals, menus, auth card. Default ground for all text tokens."
+   },
+   "fb-sidebar": {
+    "$type": "color",
+    "$value": "#23272f",
+    "$description": "Workspace rail (the 70px app/workspace switcher column)."
+   },
+   "fb-surface": {
+    "$type": "color",
+    "$value": "#292c32",
+    "$description": "Raised containers on fb-body: section cards, list boxes, entity cards, swimlanes, stat cards, info panels."
+   },
+   "fb-surface-2": {
+    "$type": "color",
+    "$value": "#2f3239",
+    "$description": "Second level inside fb-surface: workspace tiles, icon tiles in headers."
+   },
+   "fb-band": {
+    "$type": "color",
+    "$value": "#34373d",
+    "$description": "Header band of a section card and table head row (holds an uppercase section label)."
+   },
+   "fb-well": {
+    "$type": "color",
+    "$value": "#34373d",
+    "$description": "Board column wells inside a swimlane; cards sit on it."
+   },
+   "fb-card": {
+    "$type": "color",
+    "$value": "#25292d",
+    "$description": "Ticket/kanban cards sitting on fb-well."
+   },
+   "fb-input": {
+    "$type": "color",
+    "$value": "#13171c",
+    "$description": "Field background: inputs, selects, textareas, segmented-control tracks, checkbox grids, code editor body."
+   },
+   "fb-code-bg": {
+    "$type": "color",
+    "$value": "#13171c",
+    "$description": "Code editor and file-list background. Same as fb-input today; kept separate so code can diverge."
+   },
+   "fb-border": {
+    "$type": "color",
+    "$value": "#373b43",
+    "$description": "Default 1px border of every container and field. Decorative: under 3:1 on purpose (source); fields rely on fb-focus when active."
+   },
+   "fb-border-strong": {
+    "$type": "color",
+    "$value": "#42464c",
+    "$description": "Stronger hairline: workspace tiles, dashed add-cards, account button, button borders on surfaces."
+   },
+   "fb-divider": {
+    "$type": "color",
+    "$value": "#3d4046",
+    "$description": "Row separators inside lists, sections and tables (inset, never full-bleed through padding)."
+   },
+   "fb-text": {
+    "$type": "color",
+    "$value": "#eceef1",
+    "$description": "Primary text and titles on fb-body, fb-surface, fb-card, fb-input. 14.2:1 / 15.6:1."
+   },
+   "fb-text-2": {
+    "$type": "color",
+    "$value": "#c9cdd3",
+    "$description": "Secondary text: list labels, field labels, menu items, inactive tabs. On fb-body and fb-surface."
+   },
+   "fb-dimmed": {
+    "$type": "color",
+    "$value": "#a3aab4",
+    "$description": "Descriptions, subtitles, timestamps, placeholders, meta lines. On fb-body and fb-surface (≥5:1)."
+   },
+   "fb-label": {
+    "$type": "color",
+    "$value": "#9aa1ab",
+    "$description": "Uppercase overline labels (INBOX, LIBRARY, AT THESE STEPS). On fb-body and fb-surface."
+   },
+   "fb-icon": {
+    "$type": "color",
+    "$value": "#b1b7c0",
+    "$description": "Line icons in lists and navigation (Tabler, stroke 1.5)."
+   },
+   "fb-primary": {
+    "$type": "color",
+    "$value": "#a3aab4",
+    "$description": "THE accent. Filled primary button, active toggle, switch on, slider fill, radio dot, progress bars, focus. Default Gray; swapped at runtime by an accent preset (see Themes & accents)."
+   },
+   "fb-on-primary": {
+    "$type": "color",
+    "$value": "#1b1e26",
+    "$description": "Text and icons on fb-primary."
+   },
+   "fb-focus": {
+    "$type": "color",
+    "$value": "#7d828b",
+    "$description": "Focus ring and focused-field border (2px ring, 1px border). ≥3:1 on fb-body, fb-surface and fb-input in both themes. Follows the accent when one is chosen."
+   },
+   "fb-selection": {
+    "$type": "color",
+    "$value": "rgba(163, 170, 180, 0.35)",
+    "$description": "Text selection highlight (e.g. the preselected stem of a file name)."
+   },
+   "fb-btn": {
+    "$type": "color",
+    "$value": "#34373d",
+    "$description": "Default (secondary) button and icon-button fill."
+   },
+   "fb-btn-hover": {
+    "$type": "color",
+    "$value": "#3c3f46",
+    "$description": "Default button hover; pressed state of toggle buttons."
+   },
+   "fb-btn-border": {
+    "$type": "color",
+    "$value": "#42464c",
+    "$description": "Default button border, small icon-button border."
+   },
+   "fb-badge": {
+    "$type": "color",
+    "$value": "#3c3f45",
+    "$description": "Neutral count badge and neutral pill fill; selected option row."
+   },
+   "fb-on-badge": {
+    "$type": "color",
+    "$value": "#c9cdd3",
+    "$description": "Text on fb-badge."
+   },
+   "fb-chip": {
+    "$type": "color",
+    "$value": "#3c3f45",
+    "$description": "Tiny code tags (RE, TI, CL) and monogram tiles."
+   },
+   "fb-switch-track": {
+    "$type": "color",
+    "$value": "#3d4046",
+    "$description": "Unchecked switch track; unfilled part of sliders and meters."
+   },
+   "fb-check-border": {
+    "$type": "color",
+    "$value": "#6b717a",
+    "$description": "Unchecked checkbox and radio border (≥3:1 on fb-input)."
+   },
+   "fb-input-border": {
+    "$type": "color",
+    "$value": "#747a83",
+    "$description": "Border of text inputs, selects, textareas and the prompt composer: at least 3:1 against fb-body, fb-input, fb-surface and fb-card, so fields are recognisable (WCAG 1.4.11)."
+   },
+   "fb-disabled": {
+    "$type": "color",
+    "$value": "#32343a",
+    "$description": "Disabled button fill."
+   },
+   "fb-on-disabled": {
+    "$type": "color",
+    "$value": "#6f767f",
+    "$description": "Disabled button text. Intentionally low contrast (disabled)."
+   },
+   "fb-scroll-thumb": {
+    "$type": "color",
+    "$value": "#6b6b6b",
+    "$description": "Scrollbar thumb (thin, 8px)."
+   },
+   "fb-nav-hover": {
+    "$type": "color",
+    "$value": "#32343a",
+    "$description": "Hover fill of navigation items and menu items."
+   },
+   "fb-nav-active-from": {
+    "$type": "color",
+    "$value": "#43464e",
+    "$description": "Active navigation item: gradient start (left). With an accent: accent at 24% over fb-body."
+   },
+   "fb-nav-active-to": {
+    "$type": "color",
+    "$value": "#30343b",
+    "$description": "Active navigation item: gradient end (right)."
+   },
+   "fb-nav-active-border": {
+    "$type": "color",
+    "$value": "#5a5e66",
+    "$description": "Active navigation item 1px border. With an accent: accent at 55%."
+   },
+   "fb-tile-active": {
+    "$type": "color",
+    "$value": "#3d434a",
+    "$description": "Active workspace tile in the rail."
+   },
+   "fb-row-hover": {
+    "$type": "color",
+    "$value": "#32353b",
+    "$description": "Hover fill of list rows, table rows and dropdown options."
+   },
+   "fb-tooltip": {
+    "$type": "color",
+    "$value": "#15181d",
+    "$description": "Tooltip fill."
+   },
+   "fb-on-tooltip": {
+    "$type": "color",
+    "$value": "#eceef1",
+    "$description": "Tooltip text."
+   },
+   "fb-overlay": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, 0.55)",
+    "$description": "Modal overlay (with 1.5px backdrop blur)."
+   },
+   "fb-hint": {
+    "$type": "color",
+    "$value": "#f5a623",
+    "$description": "NEEDS YOU. Hint orange: count badges on workspace tiles and For You, the border + 3px inner left bar of items waiting on the user, unsaved-change dots. Never decorative, never for errors. As a border on light surfaces it is 1.8:1 (source value): always pair it with the fb-hint badge or dot that carries the same meaning."
+   },
+   "fb-on-hint": {
+    "$type": "color",
+    "$value": "#1b1e26",
+    "$description": "Text on fb-hint (8.9:1)."
+   },
+   "fb-hint-soft": {
+    "$type": "color",
+    "$value": "#4a3b22",
+    "$description": "Soft attention fill (light Badge/Alert in the hint colour)."
+   },
+   "fb-hint-text": {
+    "$type": "color",
+    "$value": "#f5b54a",
+    "$description": "Hint colour as text on fb-hint-soft, fb-body and fb-surface."
+   },
+   "fb-on-status": {
+    "$type": "color",
+    "$value": "#1b1e26",
+    "$description": "Text on a filled status colour (fb-ok, fb-warn, fb-err, fb-info)."
+   },
+   "fb-ok": {
+    "$type": "color",
+    "$value": "#4cc38a",
+    "$description": "Success / allow / done: status icons, Allow values, Done badges. On fb-ok-soft and fb-surface."
+   },
+   "fb-ok-soft": {
+    "$type": "color",
+    "$value": "#2e4741",
+    "$description": "Success soft fill behind fb-ok (status tiles, badges)."
+   },
+   "fb-warn": {
+    "$type": "color",
+    "$value": "#ffb347",
+    "$description": "Warning / ask: warning icons, Ask me values, waiting steps. On fb-warn-soft, fb-warn-alert, fb-surface."
+   },
+   "fb-warn-soft": {
+    "$type": "color",
+    "$value": "#4d4236",
+    "$description": "Warning soft fill (status tiles, badges)."
+   },
+   "fb-warn-alert": {
+    "$type": "color",
+    "$value": "#3e332d",
+    "$description": "Warning alert box fill."
+   },
+   "fb-warn-border": {
+    "$type": "color",
+    "$value": "#6b5232",
+    "$description": "Warning alert box border."
+   },
+   "fb-err": {
+    "$type": "color",
+    "$value": "#ff8787",
+    "$description": "Error / deny / destructive text: error icons, Deny values, outline destructive buttons, Sign out. On fb-err-soft and fb-surface."
+   },
+   "fb-err-soft": {
+    "$type": "color",
+    "$value": "#4c3b40",
+    "$description": "Error soft fill (status tiles, Permanent badge, destructive hover)."
+   },
+   "fb-danger": {
+    "$type": "color",
+    "$value": "#e03131",
+    "$description": "Filled destructive button (the primary action of a confirm-to-destroy dialog). Replaces fb-primary there."
+   },
+   "fb-on-danger": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Text on fb-danger."
+   },
+   "fb-info": {
+    "$type": "color",
+    "$value": "#9db4f5",
+    "$description": "Info: info icons, In-progress badges, links inside info boxes. On fb-info-soft and fb-surface."
+   },
+   "fb-info-soft": {
+    "$type": "color",
+    "$value": "#353f54",
+    "$description": "Info soft fill (badges, status tiles, info alert box)."
+   },
+   "fb-info-border": {
+    "$type": "color",
+    "$value": "#46557d",
+    "$description": "Info alert box border."
+   },
+   "fb-cat-cyan": {
+    "$type": "color",
+    "$value": "#15aabf",
+    "$description": "Category hue 1 (e.g. Inbox): 44px header icon tile border + glyph."
+   },
+   "fb-cat-cyan-soft": {
+    "$type": "color",
+    "$value": "#2c4c53",
+    "$description": "Category hue 1 tile fill."
+   },
+   "fb-cat-red": {
+    "$type": "color",
+    "$value": "#fa5252",
+    "$description": "Category hue 2 (e.g. Library)."
+   },
+   "fb-cat-red-soft": {
+    "$type": "color",
+    "$value": "#523839",
+    "$description": "Category hue 2 tile fill."
+   },
+   "fb-cat-violet": {
+    "$type": "color",
+    "$value": "#9b87ff",
+    "$description": "Category hue 3 (e.g. Settings)."
+   },
+   "fb-cat-violet-soft": {
+    "$type": "color",
+    "$value": "#383559",
+    "$description": "Category hue 3 tile fill."
+   },
+   "fb-code-gutter": {
+    "$type": "color",
+    "$value": "#2a2d32",
+    "$description": "Code editor gutter border."
+   },
+   "fb-code-lnum": {
+    "$type": "color",
+    "$value": "#7f868f",
+    "$description": "Line numbers."
+   },
+   "fb-syn-punct": {
+    "$type": "color",
+    "$value": "#8b919a",
+    "$description": "Syntax: punctuation, front-matter fences."
+   },
+   "fb-syn-key": {
+    "$type": "color",
+    "$value": "#66c4d4",
+    "$description": "Syntax: keys, properties."
+   },
+   "fb-syn-string": {
+    "$type": "color",
+    "$value": "#a3d08a",
+    "$description": "Syntax: strings, values."
+   },
+   "fb-syn-heading": {
+    "$type": "color",
+    "$value": "#f0b84d",
+    "$description": "Syntax: markdown headings (bold)."
+   },
+   "accent-blue": {
+    "$type": "color",
+    "$value": "#4380ff",
+    "$description": "#6. Accent preset Blue. Fill in both schemes; text on it ink (4.6:1). As text: #2b52a3 on light, #7ba6ff on dark."
+   },
+   "accent-green": {
+    "$type": "color",
+    "$value": "#2ec56b",
+    "$description": "#4. Accent preset Green. Fill in both schemes; text on it ink (7.4:1). As text: #1d7e44 on light, #6dd697 on dark."
+   },
+   "accent-yellow": {
+    "$type": "color",
+    "$value": "#f5c518",
+    "$description": "#3. Accent preset Yellow. Fill in both schemes; text on it ink (10.2:1). As text: #715b0b on light, #f8d65d on dark."
+   },
+   "accent-orange": {
+    "$type": "color",
+    "$value": "#ff8a20",
+    "$description": "#2. Accent preset Orange. Fill in both schemes; text on it ink (7.1:1). As text: #a35814 on light, #ffad63 on dark."
+   },
+   "accent-red": {
+    "$type": "color",
+    "$value": "#db3633",
+    "$description": "#1. Accent preset Red. Fill in both schemes; text on it white (4.6:1). As text: #8c2321 on light, #e67270 on dark."
+   },
+   "accent-pink": {
+    "$type": "color",
+    "$value": "#d14bff",
+    "$description": "#8. Accent preset Pink. Fill in both schemes; text on it ink (4.9:1). As text: #8630a3 on light, #df81ff on dark."
+   },
+   "accent-violet": {
+    "$type": "color",
+    "$value": "#7859f7",
+    "$description": "#7. Accent preset Violet. Fill in both schemes; text on it white (4.6:1). As text: #4d399e on light, #a08bf9 on dark."
+   },
+   "accent-cyan": {
+    "$type": "color",
+    "$value": "#19d3e6",
+    "$description": "#5. Accent preset Cyan. Fill in both schemes; text on it ink (9.1:1). As text: #0c6771 on light, #5ee0ee on dark."
+   },
+   "accent-gray": {
+    "$type": "color",
+    "$value": "#a3aab4",
+    "$description": "#9. Accent preset Gray. Fill in both schemes; text on it ink (7.1:1). As text: #5c636d on light, #bcc1c8 on dark."
+   },
+   "accent-blue-deep": {
+    "$type": "color",
+    "$value": "#305cb8",
+    "$description": "#16. Accent preset Blue deep — deeper variant of #6. Fill in both schemes; text on it white (6.3:1). As text: #1f3b76 on light, #6e8dcd on dark."
+   },
+   "accent-green-deep": {
+    "$type": "color",
+    "$value": "#1f8649",
+    "$description": "#14. Accent preset Green deep — deeper variant of #4. Fill in both schemes; text on it white (4.6:1). As text: #14562f on light, #62aa80 on dark."
+   },
+   "accent-yellow-deep": {
+    "$type": "color",
+    "$value": "#b08e11",
+    "$description": "#13. Accent preset Yellow deep — deeper variant of #3. Fill in both schemes; text on it ink (5.3:1). As text: #715b0b on light, #c8b058 on dark."
+   },
+   "accent-orange-deep": {
+    "$type": "color",
+    "$value": "#b26016",
+    "$description": "#12. Accent preset Orange deep — deeper variant of #2. Fill in both schemes; text on it white (4.6:1). As text: #723d0e on light, #c9905c on dark."
+   },
+   "accent-red-deep": {
+    "$type": "color",
+    "$value": "#9e2725",
+    "$description": "#11. Accent preset Red deep — deeper variant of #1. Fill in both schemes; text on it white (7.6:1). As text: #651918 on light, #d39e9d on dark."
+   },
+   "accent-pink-deep": {
+    "$type": "color",
+    "$value": "#9636b8",
+    "$description": "#18. Accent preset Pink deep — deeper variant of #8. Fill in both schemes; text on it white (6.0:1). As text: #602376 on light, #b572cd on dark."
+   },
+   "accent-violet-deep": {
+    "$type": "color",
+    "$value": "#5640b2",
+    "$description": "#17. Accent preset Violet deep — deeper variant of #7. Fill in both schemes; text on it white (7.6:1). As text: #372972 on light, #b3a9dc on dark."
+   },
+   "accent-cyan-deep": {
+    "$type": "color",
+    "$value": "#1298a6",
+    "$description": "#15. Accent preset Cyan deep — deeper variant of #5. Fill in both schemes; text on it ink (4.8:1). As text: #0c616a on light, #59b7c1 on dark."
+   },
+   "accent-gray-deep": {
+    "$type": "color",
+    "$value": "#6f767f",
+    "$description": "#19. Accent preset Gray deep — deeper variant of #9. Fill in both schemes; text on it white (4.6:1). As text: #40454c on light, #8d939b on dark."
+   },
+   "brand-blue": {
+    "$type": "color",
+    "$value": "#2b6cf6",
+    "$description": "Logo blue. Brand marks, covers, marketing; not UI chrome."
+   },
+   "brand-blue-deep": {
+    "$type": "color",
+    "$value": "#2155c9",
+    "$description": "Logo deep blue facet."
+   },
+   "brand-violet": {
+    "$type": "color",
+    "$value": "#7c3aed",
+    "$description": "Logo/mascot violet."
+   },
+   "brand-violet-deep": {
+    "$type": "color",
+    "$value": "#5b21b6",
+    "$description": "Logo deep violet facet."
+   },
+   "brand-coral": {
+    "$type": "color",
+    "$value": "#f85a56",
+    "$description": "Logo coral facet."
+   },
+   "brand-amber": {
+    "$type": "color",
+    "$value": "#f59e0b",
+    "$description": "Logo amber facet; mascot right ear."
+   },
+   "brand-orange": {
+    "$type": "color",
+    "$value": "#ea7a0c",
+    "$description": "Logo orange facet."
+   },
+   "brand-sky": {
+    "$type": "color",
+    "$value": "#0ea5e9",
+    "$description": "Mascot left ear."
+   },
+   "brand-teal": {
+    "$type": "color",
+    "$value": "#14b8a6",
+    "$description": "Mascot left iris."
+   },
+   "brand-rose": {
+    "$type": "color",
+    "$value": "#f43f5e",
+    "$description": "Mascot right iris."
+   },
+   "brand-ink": {
+    "$type": "color",
+    "$value": "#0f172a",
+    "$description": "Mascot ink (pupils, nose, inner ears)."
+   }
+  },
+  "shadow": {
+   "shadow-lg": {
+    "$value": "0 18px 40px rgba(0, 0, 0, 0.35)",
+    "$description": "Floating layers only: modals, menus, dropdowns, popovers, auth card."
+   },
+   "shadow-glow": {
+    "$value": "0 0 14px rgba(163, 170, 180, 0.4)",
+    "$description": "Glow-effects preference: halo on active and accent elements. Apps compute it from the current accent."
+   }
+  }
+ },
+ "light": {
+  "color": {
+   "fb-backdrop": {
+    "$type": "color",
+    "$value": "#cdd3dd",
+    "$description": "Ground behind a centred auth card or a windowed app frame. Never behind content."
+   },
+   "fb-body": {
+    "$type": "color",
+    "$value": "#f7f8fa",
+    "$description": "App background: main content area, sub-navigation column, modals, menus, auth card. Default ground for all text tokens."
+   },
+   "fb-sidebar": {
+    "$type": "color",
+    "$value": "#eef0f4",
+    "$description": "Workspace rail (the 70px app/workspace switcher column)."
+   },
+   "fb-surface": {
+    "$type": "color",
+    "$value": "#f0f1f3",
+    "$description": "Raised containers on fb-body: section cards, list boxes, entity cards, swimlanes, stat cards, info panels."
+   },
+   "fb-surface-2": {
+    "$type": "color",
+    "$value": "#e8eaed",
+    "$description": "Second level inside fb-surface: workspace tiles, icon tiles in headers."
+   },
+   "fb-band": {
+    "$type": "color",
+    "$value": "#e8e9eb",
+    "$description": "Header band of a section card and table head row (holds an uppercase section label)."
+   },
+   "fb-well": {
+    "$type": "color",
+    "$value": "#eaebed",
+    "$description": "Board column wells inside a swimlane; cards sit on it."
+   },
+   "fb-card": {
+    "$type": "color",
+    "$value": "#fbfbfc",
+    "$description": "Ticket/kanban cards sitting on fb-well."
+   },
+   "fb-input": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Field background: inputs, selects, textareas, segmented-control tracks, checkbox grids, code editor body."
+   },
+   "fb-code-bg": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Code editor and file-list background. Same as fb-input today; kept separate so code can diverge."
+   },
+   "fb-border": {
+    "$type": "color",
+    "$value": "#e1e3e5",
+    "$description": "Default 1px border of every container and field. Decorative: under 3:1 on purpose (source); fields rely on fb-focus when active."
+   },
+   "fb-border-strong": {
+    "$type": "color",
+    "$value": "#d4d7db",
+    "$description": "Stronger hairline: workspace tiles, dashed add-cards, account button, button borders on surfaces."
+   },
+   "fb-divider": {
+    "$type": "color",
+    "$value": "#e1e2e4",
+    "$description": "Row separators inside lists, sections and tables (inset, never full-bleed through padding)."
+   },
+   "fb-text": {
+    "$type": "color",
+    "$value": "#1b1e26",
+    "$description": "Primary text and titles on fb-body, fb-surface, fb-card, fb-input. 14.2:1 / 15.6:1."
+   },
+   "fb-text-2": {
+    "$type": "color",
+    "$value": "#4b525c",
+    "$description": "Secondary text: list labels, field labels, menu items, inactive tabs. On fb-body and fb-surface."
+   },
+   "fb-dimmed": {
+    "$type": "color",
+    "$value": "#5c636d",
+    "$description": "Descriptions, subtitles, timestamps, placeholders, meta lines. On fb-body and fb-surface (≥5:1)."
+   },
+   "fb-label": {
+    "$type": "color",
+    "$value": "#626973",
+    "$description": "Uppercase overline labels (INBOX, LIBRARY, AT THESE STEPS). On fb-body and fb-surface."
+   },
+   "fb-icon": {
+    "$type": "color",
+    "$value": "#4b525c",
+    "$description": "Line icons in lists and navigation (Tabler, stroke 1.5)."
+   },
+   "fb-primary": {
+    "$type": "color",
+    "$value": "#5c636d",
+    "$description": "THE accent. Filled primary button, active toggle, switch on, slider fill, radio dot, progress bars, focus. Default Gray; swapped at runtime by an accent preset (see Themes & accents)."
+   },
+   "fb-on-primary": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Text and icons on fb-primary."
+   },
+   "fb-focus": {
+    "$type": "color",
+    "$value": "#7b828b",
+    "$description": "Focus ring and focused-field border (2px ring, 1px border). ≥3:1 on fb-body, fb-surface and fb-input in both themes. Follows the accent when one is chosen."
+   },
+   "fb-selection": {
+    "$type": "color",
+    "$value": "rgba(92, 99, 109, 0.32)",
+    "$description": "Text selection highlight (e.g. the preselected stem of a file name)."
+   },
+   "fb-btn": {
+    "$type": "color",
+    "$value": "#e9eaec",
+    "$description": "Default (secondary) button and icon-button fill."
+   },
+   "fb-btn-hover": {
+    "$type": "color",
+    "$value": "#dfe1e4",
+    "$description": "Default button hover; pressed state of toggle buttons."
+   },
+   "fb-btn-border": {
+    "$type": "color",
+    "$value": "#d4d7db",
+    "$description": "Default button border, small icon-button border."
+   },
+   "fb-badge": {
+    "$type": "color",
+    "$value": "#e5e6e8",
+    "$description": "Neutral count badge and neutral pill fill; selected option row."
+   },
+   "fb-on-badge": {
+    "$type": "color",
+    "$value": "#4b525c",
+    "$description": "Text on fb-badge."
+   },
+   "fb-chip": {
+    "$type": "color",
+    "$value": "#dadbde",
+    "$description": "Tiny code tags (RE, TI, CL) and monogram tiles."
+   },
+   "fb-switch-track": {
+    "$type": "color",
+    "$value": "#e1e2e4",
+    "$description": "Unchecked switch track; unfilled part of sliders and meters."
+   },
+   "fb-check-border": {
+    "$type": "color",
+    "$value": "#8a919a",
+    "$description": "Unchecked checkbox and radio border (≥3:1 on fb-input)."
+   },
+   "fb-input-border": {
+    "$type": "color",
+    "$value": "#858c95",
+    "$description": "Border of text inputs, selects, textareas and the prompt composer: at least 3:1 against fb-body, fb-input, fb-surface and fb-card, so fields are recognisable (WCAG 1.4.11)."
+   },
+   "fb-disabled": {
+    "$type": "color",
+    "$value": "#e9eaec",
+    "$description": "Disabled button fill."
+   },
+   "fb-on-disabled": {
+    "$type": "color",
+    "$value": "#9ea3ab",
+    "$description": "Disabled button text. Intentionally low contrast (disabled)."
+   },
+   "fb-scroll-thumb": {
+    "$type": "color",
+    "$value": "#c7c7c7",
+    "$description": "Scrollbar thumb (thin, 8px)."
+   },
+   "fb-nav-hover": {
+    "$type": "color",
+    "$value": "#ecedef",
+    "$description": "Hover fill of navigation items and menu items."
+   },
+   "fb-nav-active-from": {
+    "$type": "color",
+    "$value": "#d3d6d9",
+    "$description": "Active navigation item: gradient start (left). With an accent: accent at 24% over fb-body."
+   },
+   "fb-nav-active-to": {
+    "$type": "color",
+    "$value": "#e6e8ea",
+    "$description": "Active navigation item: gradient end (right)."
+   },
+   "fb-nav-active-border": {
+    "$type": "color",
+    "$value": "#b9bdc3",
+    "$description": "Active navigation item 1px border. With an accent: accent at 55%."
+   },
+   "fb-tile-active": {
+    "$type": "color",
+    "$value": "#d5d9dd",
+    "$description": "Active workspace tile in the rail."
+   },
+   "fb-row-hover": {
+    "$type": "color",
+    "$value": "#e5e6e8",
+    "$description": "Hover fill of list rows, table rows and dropdown options."
+   },
+   "fb-tooltip": {
+    "$type": "color",
+    "$value": "#5c636d",
+    "$description": "Tooltip fill."
+   },
+   "fb-on-tooltip": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Tooltip text."
+   },
+   "fb-overlay": {
+    "$type": "color",
+    "$value": "rgba(20, 24, 30, 0.42)",
+    "$description": "Modal overlay (with 1.5px backdrop blur)."
+   },
+   "fb-hint": {
+    "$type": "color",
+    "$value": "#f5a623",
+    "$description": "NEEDS YOU. Hint orange: count badges on workspace tiles and For You, the border + 3px inner left bar of items waiting on the user, unsaved-change dots. Never decorative, never for errors. As a border on light surfaces it is 1.8:1 (source value): always pair it with the fb-hint badge or dot that carries the same meaning."
+   },
+   "fb-on-hint": {
+    "$type": "color",
+    "$value": "#1b1e26",
+    "$description": "Text on fb-hint (8.9:1)."
+   },
+   "fb-hint-soft": {
+    "$type": "color",
+    "$value": "#f8e6c6",
+    "$description": "Soft attention fill (light Badge/Alert in the hint colour)."
+   },
+   "fb-hint-text": {
+    "$type": "color",
+    "$value": "#7a4a00",
+    "$description": "Hint colour as text on fb-hint-soft, fb-body and fb-surface."
+   },
+   "fb-on-status": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Text on a filled status colour (fb-ok, fb-warn, fb-err, fb-info)."
+   },
+   "fb-ok": {
+    "$type": "color",
+    "$value": "#17693a",
+    "$description": "Success / allow / done: status icons, Allow values, Done badges. On fb-ok-soft and fb-surface."
+   },
+   "fb-ok-soft": {
+    "$type": "color",
+    "$value": "#d6e3dc",
+    "$description": "Success soft fill behind fb-ok (status tiles, badges)."
+   },
+   "fb-warn": {
+    "$type": "color",
+    "$value": "#7d4e00",
+    "$description": "Warning / ask: warning icons, Ask me values, waiting steps. On fb-warn-soft, fb-warn-alert, fb-surface."
+   },
+   "fb-warn-soft": {
+    "$type": "color",
+    "$value": "#e6dfd3",
+    "$description": "Warning soft fill (status tiles, badges)."
+   },
+   "fb-warn-alert": {
+    "$type": "color",
+    "$value": "#e9e6e1",
+    "$description": "Warning alert box fill."
+   },
+   "fb-warn-border": {
+    "$type": "color",
+    "$value": "#d9cdb8",
+    "$description": "Warning alert box border."
+   },
+   "fb-err": {
+    "$type": "color",
+    "$value": "#b02525",
+    "$description": "Error / deny / destructive text: error icons, Deny values, outline destructive buttons, Sign out. On fb-err-soft and fb-surface."
+   },
+   "fb-err-soft": {
+    "$type": "color",
+    "$value": "#f0dadc",
+    "$description": "Error soft fill (status tiles, Permanent badge, destructive hover)."
+   },
+   "fb-danger": {
+    "$type": "color",
+    "$value": "#c92a2a",
+    "$description": "Filled destructive button (the primary action of a confirm-to-destroy dialog). Replaces fb-primary there."
+   },
+   "fb-on-danger": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$description": "Text on fb-danger."
+   },
+   "fb-info": {
+    "$type": "color",
+    "$value": "#2f4bc4",
+    "$description": "Info: info icons, In-progress badges, links inside info boxes. On fb-info-soft and fb-surface."
+   },
+   "fb-info-soft": {
+    "$type": "color",
+    "$value": "#d6dcea",
+    "$description": "Info soft fill (badges, status tiles, info alert box)."
+   },
+   "fb-info-border": {
+    "$type": "color",
+    "$value": "#b9c6e0",
+    "$description": "Info alert box border."
+   },
+   "fb-cat-cyan": {
+    "$type": "color",
+    "$value": "#0b7285",
+    "$description": "Category hue 1 (e.g. Inbox): 44px header icon tile border + glyph."
+   },
+   "fb-cat-cyan-soft": {
+    "$type": "color",
+    "$value": "#d7edf1",
+    "$description": "Category hue 1 tile fill."
+   },
+   "fb-cat-red": {
+    "$type": "color",
+    "$value": "#c92a2a",
+    "$description": "Category hue 2 (e.g. Library)."
+   },
+   "fb-cat-red-soft": {
+    "$type": "color",
+    "$value": "#f3dedc",
+    "$description": "Category hue 2 tile fill."
+   },
+   "fb-cat-violet": {
+    "$type": "color",
+    "$value": "#6741d9",
+    "$description": "Category hue 3 (e.g. Settings)."
+   },
+   "fb-cat-violet-soft": {
+    "$type": "color",
+    "$value": "#dfdcf5",
+    "$description": "Category hue 3 tile fill."
+   },
+   "fb-code-gutter": {
+    "$type": "color",
+    "$value": "#eeeeef",
+    "$description": "Code editor gutter border."
+   },
+   "fb-code-lnum": {
+    "$type": "color",
+    "$value": "#6c727b",
+    "$description": "Line numbers."
+   },
+   "fb-syn-punct": {
+    "$type": "color",
+    "$value": "#6c7380",
+    "$description": "Syntax: punctuation, front-matter fences."
+   },
+   "fb-syn-key": {
+    "$type": "color",
+    "$value": "#0b7285",
+    "$description": "Syntax: keys, properties."
+   },
+   "fb-syn-string": {
+    "$type": "color",
+    "$value": "#237a35",
+    "$description": "Syntax: strings, values."
+   },
+   "fb-syn-heading": {
+    "$type": "color",
+    "$value": "#9c6500",
+    "$description": "Syntax: markdown headings (bold)."
+   },
+   "accent-blue": {
+    "$type": "color",
+    "$value": "#4380ff",
+    "$description": "#6. Accent preset Blue. Fill in both schemes; text on it ink (4.6:1). As text: #2b52a3 on light, #7ba6ff on dark."
+   },
+   "accent-green": {
+    "$type": "color",
+    "$value": "#2ec56b",
+    "$description": "#4. Accent preset Green. Fill in both schemes; text on it ink (7.4:1). As text: #1d7e44 on light, #6dd697 on dark."
+   },
+   "accent-yellow": {
+    "$type": "color",
+    "$value": "#f5c518",
+    "$description": "#3. Accent preset Yellow. Fill in both schemes; text on it ink (10.2:1). As text: #715b0b on light, #f8d65d on dark."
+   },
+   "accent-orange": {
+    "$type": "color",
+    "$value": "#ff8a20",
+    "$description": "#2. Accent preset Orange. Fill in both schemes; text on it ink (7.1:1). As text: #a35814 on light, #ffad63 on dark."
+   },
+   "accent-red": {
+    "$type": "color",
+    "$value": "#db3633",
+    "$description": "#1. Accent preset Red. Fill in both schemes; text on it white (4.6:1). As text: #8c2321 on light, #e67270 on dark."
+   },
+   "accent-pink": {
+    "$type": "color",
+    "$value": "#d14bff",
+    "$description": "#8. Accent preset Pink. Fill in both schemes; text on it ink (4.9:1). As text: #8630a3 on light, #df81ff on dark."
+   },
+   "accent-violet": {
+    "$type": "color",
+    "$value": "#7859f7",
+    "$description": "#7. Accent preset Violet. Fill in both schemes; text on it white (4.6:1). As text: #4d399e on light, #a08bf9 on dark."
+   },
+   "accent-cyan": {
+    "$type": "color",
+    "$value": "#19d3e6",
+    "$description": "#5. Accent preset Cyan. Fill in both schemes; text on it ink (9.1:1). As text: #0c6771 on light, #5ee0ee on dark."
+   },
+   "accent-gray": {
+    "$type": "color",
+    "$value": "#a3aab4",
+    "$description": "#9. Accent preset Gray. Fill in both schemes; text on it ink (7.1:1). As text: #5c636d on light, #bcc1c8 on dark."
+   },
+   "accent-blue-deep": {
+    "$type": "color",
+    "$value": "#305cb8",
+    "$description": "#16. Accent preset Blue deep — deeper variant of #6. Fill in both schemes; text on it white (6.3:1). As text: #1f3b76 on light, #6e8dcd on dark."
+   },
+   "accent-green-deep": {
+    "$type": "color",
+    "$value": "#1f8649",
+    "$description": "#14. Accent preset Green deep — deeper variant of #4. Fill in both schemes; text on it white (4.6:1). As text: #14562f on light, #62aa80 on dark."
+   },
+   "accent-yellow-deep": {
+    "$type": "color",
+    "$value": "#b08e11",
+    "$description": "#13. Accent preset Yellow deep — deeper variant of #3. Fill in both schemes; text on it ink (5.3:1). As text: #715b0b on light, #c8b058 on dark."
+   },
+   "accent-orange-deep": {
+    "$type": "color",
+    "$value": "#b26016",
+    "$description": "#12. Accent preset Orange deep — deeper variant of #2. Fill in both schemes; text on it white (4.6:1). As text: #723d0e on light, #c9905c on dark."
+   },
+   "accent-red-deep": {
+    "$type": "color",
+    "$value": "#9e2725",
+    "$description": "#11. Accent preset Red deep — deeper variant of #1. Fill in both schemes; text on it white (7.6:1). As text: #651918 on light, #d39e9d on dark."
+   },
+   "accent-pink-deep": {
+    "$type": "color",
+    "$value": "#9636b8",
+    "$description": "#18. Accent preset Pink deep — deeper variant of #8. Fill in both schemes; text on it white (6.0:1). As text: #602376 on light, #b572cd on dark."
+   },
+   "accent-violet-deep": {
+    "$type": "color",
+    "$value": "#5640b2",
+    "$description": "#17. Accent preset Violet deep — deeper variant of #7. Fill in both schemes; text on it white (7.6:1). As text: #372972 on light, #b3a9dc on dark."
+   },
+   "accent-cyan-deep": {
+    "$type": "color",
+    "$value": "#1298a6",
+    "$description": "#15. Accent preset Cyan deep — deeper variant of #5. Fill in both schemes; text on it ink (4.8:1). As text: #0c616a on light, #59b7c1 on dark."
+   },
+   "accent-gray-deep": {
+    "$type": "color",
+    "$value": "#6f767f",
+    "$description": "#19. Accent preset Gray deep — deeper variant of #9. Fill in both schemes; text on it white (4.6:1). As text: #40454c on light, #8d939b on dark."
+   },
+   "brand-blue": {
+    "$type": "color",
+    "$value": "#2b6cf6",
+    "$description": "Logo blue. Brand marks, covers, marketing; not UI chrome."
+   },
+   "brand-blue-deep": {
+    "$type": "color",
+    "$value": "#2155c9",
+    "$description": "Logo deep blue facet."
+   },
+   "brand-violet": {
+    "$type": "color",
+    "$value": "#7c3aed",
+    "$description": "Logo/mascot violet."
+   },
+   "brand-violet-deep": {
+    "$type": "color",
+    "$value": "#5b21b6",
+    "$description": "Logo deep violet facet."
+   },
+   "brand-coral": {
+    "$type": "color",
+    "$value": "#f85a56",
+    "$description": "Logo coral facet."
+   },
+   "brand-amber": {
+    "$type": "color",
+    "$value": "#f59e0b",
+    "$description": "Logo amber facet; mascot right ear."
+   },
+   "brand-orange": {
+    "$type": "color",
+    "$value": "#ea7a0c",
+    "$description": "Logo orange facet."
+   },
+   "brand-sky": {
+    "$type": "color",
+    "$value": "#0ea5e9",
+    "$description": "Mascot left ear."
+   },
+   "brand-teal": {
+    "$type": "color",
+    "$value": "#14b8a6",
+    "$description": "Mascot left iris."
+   },
+   "brand-rose": {
+    "$type": "color",
+    "$value": "#f43f5e",
+    "$description": "Mascot right iris."
+   },
+   "brand-ink": {
+    "$type": "color",
+    "$value": "#0f172a",
+    "$description": "Mascot ink (pupils, nose, inner ears)."
+   }
+  },
+  "shadow": {
+   "shadow-lg": {
+    "$value": "0 18px 40px rgba(40, 50, 70, 0.18)",
+    "$description": "Floating layers only: modals, menus, dropdowns, popovers, auth card."
+   },
+   "shadow-glow": {
+    "$value": "0 0 14px rgba(92, 99, 109, 0.35)",
+    "$description": "Glow-effects preference: halo on active and accent elements. Apps compute it from the current accent."
+   }
+  }
+ },
+ "spacing": {
+  "space-2": {
+   "$type": "dimension",
+   "$value": {
+    "value": 2,
+    "unit": "px"
+   },
+   "$description": "Hairline gaps (pill dot to text, segmented track)."
+  },
+  "space-4": {
+   "$type": "dimension",
+   "$value": {
+    "value": 4,
+    "unit": "px"
+   },
+   "$description": "Icon-to-label in tiny pills; between menu blocks."
+  },
+  "space-6": {
+   "$type": "dimension",
+   "$value": {
+    "value": 6,
+    "unit": "px"
+   },
+   "$description": "Between compact buttons; label to field."
+  },
+  "space-8": {
+   "$type": "dimension",
+   "$value": {
+    "value": 8,
+    "unit": "px"
+   },
+   "$description": "Default gap in toolbars and button groups."
+  },
+  "space-10": {
+   "$type": "dimension",
+   "$value": {
+    "value": 10,
+    "unit": "px"
+   },
+   "$description": "Row gap in lists; rail gap between tiles."
+  },
+  "space-12": {
+   "$type": "dimension",
+   "$value": {
+    "value": 12,
+    "unit": "px"
+   },
+   "$description": "Card grid gap; icon to text in rows."
+  },
+  "space-14": {
+   "$type": "dimension",
+   "$value": {
+    "value": 14,
+    "unit": "px"
+   },
+   "$description": "Entity card padding; field-to-field in dialogs."
+  },
+  "space-16": {
+   "$type": "dimension",
+   "$value": {
+    "value": 16,
+    "unit": "px"
+   },
+   "$description": "Row horizontal padding."
+  },
+  "space-18": {
+   "$type": "dimension",
+   "$value": {
+    "value": 18,
+    "unit": "px"
+   },
+   "$description": "Page header top padding; area grid gap."
+  },
+  "space-20": {
+   "$type": "dimension",
+   "$value": {
+    "value": 20,
+    "unit": "px"
+   },
+   "$description": "Section card horizontal padding."
+  },
+  "space-24": {
+   "$type": "dimension",
+   "$value": {
+    "value": 24,
+    "unit": "px"
+   },
+   "$description": "Modal padding; gap between page header and content."
+  },
+  "space-36": {
+   "$type": "dimension",
+   "$value": {
+    "value": 36,
+    "unit": "px"
+   },
+   "$description": "Page content horizontal padding."
+  }
+ },
+ "radius": {
+  "radius-xs": {
+   "$type": "dimension",
+   "$value": {
+    "value": 3,
+    "unit": "px"
+   },
+   "$description": "Tags, wells, ticket icon."
+  },
+  "radius-sm": {
+   "$type": "dimension",
+   "$value": {
+    "value": 4,
+    "unit": "px"
+   },
+   "$description": "Default: buttons, inputs, cards, sections, modals, tiles."
+  },
+  "radius-md": {
+   "$type": "dimension",
+   "$value": {
+    "value": 8,
+    "unit": "px"
+   },
+   "$description": "Reserved for marketing surfaces and large images."
+  },
+  "radius-full": {
+   "$type": "dimension",
+   "$value": {
+    "value": 999,
+    "unit": "px"
+   },
+   "$description": "Pills, badges, segmented controls, switches, theme toggle, round icon buttons."
+  }
+ },
+ "size": {
+  "size-rail": {
+   "$type": "dimension",
+   "$value": {
+    "value": 70,
+    "unit": "px"
+   },
+   "$description": "Workspace rail width."
+  },
+  "size-subnav": {
+   "$type": "dimension",
+   "$value": {
+    "value": 216,
+    "unit": "px"
+   },
+   "$description": "Sub-navigation width."
+  },
+  "size-tile": {
+   "$type": "dimension",
+   "$value": {
+    "value": 40,
+    "unit": "px"
+   },
+   "$description": "Workspace tile and rail mascot."
+  },
+  "size-control-xs": {
+   "$type": "dimension",
+   "$value": {
+    "value": 22,
+    "unit": "px"
+   },
+   "$description": "Small toggle buttons in lane headers."
+  },
+  "size-control-sm": {
+   "$type": "dimension",
+   "$value": {
+    "value": 26,
+    "unit": "px"
+   },
+   "$description": "Compact buttons in cards; toggle buttons."
+  },
+  "size-control-md": {
+   "$type": "dimension",
+   "$value": {
+    "value": 30,
+    "unit": "px"
+   },
+   "$description": "Default buttons and icon buttons in toolbars."
+  },
+  "size-control-lg": {
+   "$type": "dimension",
+   "$value": {
+    "value": 36,
+    "unit": "px"
+   },
+   "$description": "Inputs, selects, dialog buttons."
+  },
+  "size-row": {
+   "$type": "dimension",
+   "$value": {
+    "value": 58,
+    "unit": "px"
+   },
+   "$description": "List row minimum height."
+  },
+  "size-modal-sm": {
+   "$type": "dimension",
+   "$value": {
+    "value": 378,
+    "unit": "px"
+   },
+   "$description": "Confirm and small form dialogs."
+  },
+  "size-modal-md": {
+   "$type": "dimension",
+   "$value": {
+    "value": 684,
+    "unit": "px"
+   },
+   "$description": "Form dialogs."
+  },
+  "size-modal-lg": {
+   "$type": "dimension",
+   "$value": {
+    "value": 935,
+    "unit": "px"
+   },
+   "$description": "Detail modals."
+  }
+ },
+ "font": {
+  "ui": {
+   "$type": "fontFamily",
+   "$value": [
+    "Inter",
+    "system-ui",
+    "-apple-system",
+    "Segoe UI",
+    "sans-serif"
+   ]
+  },
+  "reading": {
+   "$type": "fontFamily",
+   "$value": [
+    "Inter",
+    "system-ui",
+    "sans-serif"
+   ]
+  },
+  "mono": {
+   "$type": "fontFamily",
+   "$value": [
+    "JetBrains Mono",
+    "ui-monospace",
+    "Menlo",
+    "Consolas",
+    "monospace"
+   ]
+  }
+ },
+ "typography": {
+  "page-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 28,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.25,
+    "letterSpacing": {
+     "value": -0.28,
+     "unit": "px"
+    }
+   },
+   "$description": "One per page, top-left of the page header."
+  },
+  "dialog-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 20,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.2
+   },
+   "$description": "Modal titles, area-card titles."
+  },
+  "card-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 15,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.3
+   },
+   "$description": "Entity cards, swimlane names."
+  },
+  "body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 14,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": 1.45
+   },
+   "$description": "Default UI text: rows, menus, inputs, buttons in dialogs."
+  },
+  "body-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 14,
+     "unit": "px"
+    },
+    "fontWeight": 500,
+    "lineHeight": 1.45
+   },
+   "$description": "Setting labels, row titles, field labels (13.5px)."
+  },
+  "small": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 13,
+     "unit": "px"
+    },
+    "fontWeight": 500,
+    "lineHeight": 1.45
+   },
+   "$description": "Toolbar buttons, card descriptions, alerts (13.5px)."
+  },
+  "hint": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 12,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": 1.45
+   },
+   "$description": "Descriptions under labels, meta lines, timestamps, tooltips."
+  },
+  "section-label": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 11.5,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.3,
+    "letterSpacing": {
+     "value": 0.69,
+     "unit": "px"
+    }
+   },
+   "$description": "Section band titles and table headers; uppercase via CSS."
+  },
+  "overline": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.ui}",
+    "fontSize": {
+     "value": 11,
+     "unit": "px"
+    },
+    "fontWeight": 600,
+    "lineHeight": 1.3,
+    "letterSpacing": {
+     "value": 0.88,
+     "unit": "px"
+    }
+   },
+   "$description": "Sub-navigation group labels, sub-group labels; uppercase via CSS, fb-label colour."
+  },
+  "reading-body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.reading}",
+    "fontSize": {
+     "value": 15,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": 1.6
+   },
+   "$description": "Long-form content: wiki pages, docs, prompts and descriptions longer than two lines."
+  },
+  "reading-lead": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.reading}",
+    "fontSize": {
+     "value": 17,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": 1.55
+   },
+   "$description": "Intro paragraph of a long-form page."
+  },
+  "reading-heading": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.reading}",
+    "fontSize": {
+     "value": 20,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.3
+   },
+   "$description": "Headings inside long-form content."
+  },
+  "code": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.mono}",
+    "fontSize": {
+     "value": 13,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": "21px"
+   },
+   "$description": "Code editor and code blocks."
+  },
+  "mono-meta": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.mono}",
+    "fontSize": {
+     "value": 11.5,
+     "unit": "px"
+    },
+    "fontWeight": 400,
+    "lineHeight": 1.4
+   },
+   "$description": "Machine meta: model, CLI, actor, paths in rows."
+  },
+  "mono-id": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.mono}",
+    "fontSize": {
+     "value": 11,
+     "unit": "px"
+    },
+    "fontWeight": 700,
+    "lineHeight": 1.3
+   },
+   "$description": "Ticket and record IDs, monograms (10px)."
+  }
+ }
+}

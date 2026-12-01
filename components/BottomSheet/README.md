@@ -19,4 +19,6 @@ Panel that slides up from the bottom for short tasks: filters, pickers, details,
 **On desktop:** don't use. On desktop use a Drawer, a Modal or a Popover (see Menu). Use instead: **Drawer**, **Modal**, **Menu**.
 
 **Covers:** Bottom sheet (Drawer from the bottom). Source: `code/mobile.tsx`.
+
+**API:** `BottomSheet` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

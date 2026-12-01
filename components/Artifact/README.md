@@ -23,4 +23,8 @@ A generated output the user keeps (`Artifact` in `code/ai.tsx`): a file, a patch
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** A generated output (code, document, data, image) with version, preview and actions. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `Artifact` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

@@ -23,4 +23,8 @@ Save changes without a Save button (`useAutosave`, `SaveStatus` in `code/workflo
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Save after a pause: Saving…, All changes saved, Couldn’t save · Retry. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `useAutosave`, `SaveStatus` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

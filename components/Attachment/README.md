@@ -20,4 +20,8 @@ A file, image or link attached to a prompt or message (`Attachment` in `code/ai.
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** File, image or link attached to a prompt: upload progress, errors, remove. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `Attachment` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

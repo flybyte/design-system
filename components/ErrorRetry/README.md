@@ -19,4 +19,6 @@ When something fails, say **what failed**, **what the user can do**, and offer *
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Error state with Retry and details; failed background save. Source: `code/patterns.tsx`.
+
+**API:** `ErrorState` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

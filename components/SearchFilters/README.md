@@ -22,4 +22,6 @@ One way to search and filter lists everywhere. Use `FilterBar` from `code/patter
 **On mobile:** Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways. See **BottomSheet**.
 
 **Covers:** Search, active filter chips, add filter, result count, empty result. Source: `code/patterns.tsx`.
+
+**API:** `FilterBar` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

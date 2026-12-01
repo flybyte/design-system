@@ -19,4 +19,6 @@ The actions of an item on a phone, opened by a "More" button or a **long-press**
 **On desktop:** don't use. On desktop use a Menu or ContextMenu. Use instead: **Menu**, **ContextMenu**.
 
 **Covers:** Action sheet (actions for an item). Source: `code/mobile.tsx`.
+
+**API:** `ActionSheet`, `useLongPress` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

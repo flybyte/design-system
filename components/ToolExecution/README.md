@@ -24,4 +24,8 @@ One tool call made by an agent (`ToolExecution` in `code/ai.tsx`). The header sa
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** One tool call: state, duration, input and output on demand. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `ToolExecution`, `StateIcon` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

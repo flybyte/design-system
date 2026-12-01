@@ -21,4 +21,6 @@ Browse a list and work on one item without losing your place: tickets, messages,
 **On mobile:** Built in: the detail replaces the list and Back returns (Android back button too).
 
 **Covers:** List and detail: resizable split, list → detail on phones. Source: `code/patterns.tsx`.
+
+**API:** `MasterDetail` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

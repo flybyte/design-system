@@ -30,4 +30,8 @@ Create, read, update and delete records the same way everywhere (`code/workflows
 **On mobile:** Create and edit open full screen (BottomSheet or a page) instead of a side drawer; row actions open an ActionSheet. See **BottomSheet**, **ActionSheet**.
 
 **Covers:** Create, edit, duplicate, archive with undo, delete with type-to-confirm. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `confirmDelete` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

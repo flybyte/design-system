@@ -21,4 +21,6 @@ Never lose someone's edits. Every editable record shows **● Unsaved changes** 
 **On mobile:** The save bar stays above the keyboard; guard the Android back button with the same confirmation.
 
 **Covers:** Unsaved changes: save bar, leave confirmation, browser warning. Source: `code/patterns.tsx`.
+
+**API:** `useUnsavedChanges` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

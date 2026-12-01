@@ -24,4 +24,8 @@ A first-run checklist (`SetupChecklist` in `code/workflows.tsx`).
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** First-run setup checklist: progress, next step, dismiss. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `SetupChecklist` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

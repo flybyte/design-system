@@ -27,4 +27,8 @@ A long form split into steps (`MultiStepForm` in `code/workflows.tsx`).
 **On mobile:** One step per screen; the stepper becomes “Step 2 of 3” in the header. See **MobileHeader**.
 
 **Covers:** Wizard: per-step validation, Back keeps entries, review step, draft saved. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `MultiStepForm` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

@@ -30,4 +30,6 @@ Shortcuts make frequent work fast; they never replace visible controls. Use `Sho
 **On mobile:** don't use. Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item.
 
 **Covers:** Keyboard shortcuts: conventions, ? list, keys shown per platform. Source: `code/patterns.tsx`.
+
+**API:** `ShortcutProvider`, `Keys` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

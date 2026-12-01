@@ -24,4 +24,8 @@ Run a batch job and handle its result (`TaskProgress` from `code/ai.tsx`, `Parti
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Run a batch job: progress, cancel with confirmation, partial failure, retry failed. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `PartialFailure` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

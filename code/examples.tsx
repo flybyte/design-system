@@ -306,7 +306,7 @@ function MultiCombo({ display, initial }: { display: 'badges' | 'text'; initial:
   const [search, setSearch] = useState('');
   const toggle = (v: string) => setValue((cur) => (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]));
   const opts = ROLES_MULTI.filter((r) => r.toLowerCase().includes(search.toLowerCase()));
-  const placeholder = <Text size="sm" c="var(--fb-placeholder, var(--mantine-color-placeholder))">— choose —</Text>;
+  const placeholder = <Text size="sm" c="var(--mantine-color-placeholder)">— choose —</Text>;
   const target = (
     <InputBase component="div" pointer aria-label="Roles" rightSection={I(IconChevronDown, 13)} rightSectionPointerEvents="none" onClick={() => combobox.toggleDropdown()}
       styles={{ input: { height: 'auto', minHeight: 30, paddingBlock: 3, display: 'flex', alignItems: 'center' } }}>

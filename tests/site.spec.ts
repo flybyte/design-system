@@ -57,6 +57,34 @@ test.describe('showcase chrome', () => {
     await expect(page.locator('aside.side').getByRole('link', { name: 'MasterDetail' })).toBeVisible();
   });
 
+  test('search: / focuses it, results are a listbox, Enter opens the first result', async ({ page }) => {
+    await page.goto('/index.html');
+    await page.keyboard.press('/');
+    const box = page.getByRole('combobox', { name: 'Search components and guides' });
+    await expect(box).toBeFocused();
+    await box.fill('approval');
+    await expect(page.getByRole('listbox', { name: 'Results' }).getByRole('option').first()).toContainText('ApprovalRequest');
+    await expect(box).toHaveAttribute('aria-expanded', 'true');
+    await box.press('Enter');
+    await expect(page).toHaveURL(/components\/ApprovalRequest\.html$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Beta');
+  });
+
+  test('component pages show the API read from the source', async ({ page }) => {
+    await page.goto('/components/ToolExecution.html');
+    const api = page.getByRole('region', { name: 'API' });
+    await expect(api.getByRole('table').first()).toContainText('defaultOpen');
+    await expect(api.getByRole('table').first()).toContainText('Tool identifier, shown in mono');
+  });
+
+  test('skip link moves focus to the content', async ({ page }) => {
+    await page.goto('/components/Button.html');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#content')).toBeFocused();
+  });
+
   test('start page shows the hero and the guide', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('.hero h1')).toHaveText('Flybyte UI');

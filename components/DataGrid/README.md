@@ -15,5 +15,7 @@ A table on steroids for working with many records: `DataGrid` (`code/datagrid.ts
 
 **On mobile:** don't use. Wide grids do not fit. Show each record as a MobileList row (title, 1–2 key values, status); filters and sorting in a BottomSheet; tap opens the record. Use instead: **MobileList**, **BottomSheet**.
 
-**Covers:** DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows. Source: `code/examples.tsx`.
+**Covers:** DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows. Source: `code/datagrid.tsx`.
+
+**API:** `DataGrid` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

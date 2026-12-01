@@ -19,4 +19,6 @@ Bottom navigation of the mobile app: 3–5 top-level sections, icon **and** labe
 **On desktop:** don't use. On desktop use the Sidebar or the workspace rail. Use instead: **Sidebar**, **AppShell**.
 
 **Covers:** Bottom navigation (3–5 sections). Source: `code/mobile.tsx`.
+
+**API:** `MobileTabBar` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

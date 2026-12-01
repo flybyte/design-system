@@ -18,4 +18,6 @@ The mobile screen pattern assembled: `MobileLayout` with a `MobileHeader` (large
 **On desktop:** don't use. On desktop use the AppShell layout. Use instead: **AppShell**, **TicketsScreen**.
 
 **Covers:** Template: Mission Control on a phone. Source: `code/mobile.tsx`.
+
+**API:** `MobileLayout`, `PhoneFrame` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

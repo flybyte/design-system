@@ -21,4 +21,6 @@ Template: one agent run in a mission-control view, built only from the AI compon
 **On mobile:** The plan and outputs move above the timeline; the composer stays at the bottom.
 
 **Covers:** Template: one agent run (plan, timeline, approval, outputs, composer). Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
 <!-- /generated:platforms -->

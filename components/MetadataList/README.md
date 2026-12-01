@@ -16,4 +16,6 @@ Key/value details for a record: side panels, detail pages, drawers (`MetadataLis
 **On mobile:** Use the stacked layout.
 
 **Covers:** MetadataList (key/value details). Source: `code/extras.tsx`.
+
+**API:** `MetadataList` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

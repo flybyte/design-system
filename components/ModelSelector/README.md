@@ -21,4 +21,8 @@ Choose a model (`ModelSelector` in `code/ai.tsx`): grouped by provider, each wit
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Choose a model: provider groups, description, capabilities. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `ModelSelector` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

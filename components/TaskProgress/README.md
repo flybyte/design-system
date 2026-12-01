@@ -24,4 +24,8 @@ A long-running agent task (`TaskProgress` in `code/ai.tsx`): what it is doing no
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Long-running agent task: progress, current activity, elapsed time, Cancel / Retry. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `TaskProgress` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

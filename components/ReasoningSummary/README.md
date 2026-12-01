@@ -21,4 +21,8 @@ A short, user-facing summary of what the model considered (`ReasoningSummary` in
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** “Thought for 12 s”: collapsed summary of the model’s reasoning; “Thinking…” while running. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `ReasoningSummary` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

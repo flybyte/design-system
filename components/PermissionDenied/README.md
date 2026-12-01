@@ -20,4 +20,6 @@ What people may not do should never look broken. Use `AccessDenied` and `Permiss
 **On mobile:** No tooltips on phones: show the reason as visible text under the disabled control.
 
 **Covers:** Access denied (403) and controls that say why they are disabled. Source: `code/patterns.tsx`.
+
+**API:** `AccessDenied`, `PermissionHint` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

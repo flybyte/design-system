@@ -2,21 +2,45 @@
 
 This file is the single instruction surface for agents (Claude Code, Codex, Copilot, Cursor…) working **with** or **on** Flybyte UI. `CLAUDE.md` points here.
 
+## Ask the design system (CLI and MCP)
+
+Query instead of reading files. Both answer from the same sources as the docs (registry, API from the TypeScript source, guides, tokens):
+
+```bash
+node bin/flybyte.mjs search "approve an agent action"          # components, AI components, patterns, templates
+node bin/flybyte.mjs search "context menu" --platform mobile   # what's allowed there, with alternatives
+node bin/flybyte.mjs component ToolExecution                   # props (from the source), platform rules, the guide
+node bin/flybyte.mjs tokens --category color --query border    # tokens instead of literal values
+node bin/flybyte.mjs doctor src/                               # check your code with the Flybyte lint rules
+node bin/flybyte.mjs patterns | templates | list               # add --json for structured output
+```
+
+MCP server with the same answers (`search_components`, `get_component`, `list_components`, `get_tokens`, `check_code`), stdio, no dependencies:
+
+```bash
+claude mcp add flybyte -- node /path/to/design-system/bin/flybyte-mcp.mjs         # Claude Code
+# Codex: [mcp_servers.flybyte] command = "node", args = ["/path/to/design-system/bin/flybyte-mcp.mjs"]
+```
+
+Work in this order: **search → component → write code → doctor**.
+
 ## Machine-readable entry points
 
 | File | What it gives you |
 |---|---|
-| [`components.json`](https://flybyte.github.io/design-system/components.json) | Every component: group, summary, guide text, preview, source, **platforms** (`web`, `desktop`, `mobile`: `yes` / `adapt` / `no`), `mobileAlternatives`, `mobileNote`, `desktopAlternatives`, `desktopNote` |
+| [`api.json`](https://flybyte.github.io/design-system/api.json) (`components/api.json`) | Props, types, defaults and descriptions of Flybyte's own components and hooks, read from the source. Mantine components use Mantine's props |
+| [`components.json`](https://flybyte.github.io/design-system/components.json) | Every component: section (components or templates), **status** (`stable`, `beta`, `deprecated`), API, group, summary, guide text, preview, source, **platforms** (`web`, `desktop`, `mobile`: `yes` / `adapt` / `no`), `mobileAlternatives`, `mobileNote`, `desktopAlternatives`, `desktopNote` |
 | [`platforms.json`](https://flybyte.github.io/design-system/platforms.json) (`platforms.json` in the repo) | The platform data alone, keyed by component |
 | [`llms.txt`](https://flybyte.github.io/design-system/llms.txt) | Short index of guides and components, with the mobile exceptions inline |
-| `components/<Name>/README.md` | The guide per component: usage, Do / Don't / Accessibility, Platforms |
+| `components/<Name>/README.md` | The guide per component: usage, Do / Don't / Accessibility, Platforms, Status |
+| `tokens.json`, [`tokens.dtcg.json`](https://flybyte.github.io/design-system/tokens.dtcg.json) | Tokens with values and usage; the same in the W3C DTCG format (dark and light groups) |
 | `eslint/index.js` (later `@flybyte/eslint`) | Lint rules that check your code against these conventions and say what to use instead (see below) |
 
 ## Building an app with Flybyte UI
 
 1. **Stack:** React 19, Mantine 9 (`@mantine/core`, `@mantine/hooks`, plus `dates`, `charts`, `notifications`, `modals`, `spotlight`, `dropzone`, `carousel` as needed), `@tabler/icons-react`, and `@tanstack/react-table@^8` if you use the DataGrid.
-2. **Copy into the app:** `code/theme.ts`, `code/accent.ts`, `code/flybyte.css`, `code/platform.ts`; add `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx`, `code/appearance.tsx` and `code/patterns.tsx` when you use their components. Import Mantine's CSS first, then `flybyte.css`. Copy `eslint/` and add its config (step 8).
-3. **Wrap the app:** `<MantineProvider theme={useFlybyteTheme(accent)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`, and call `applyPlatform()` once before rendering.
+2. **Copy into the app:** `code/theme.ts`, `code/accent.ts`, `code/flybyte.css`, `code/platform.ts`; add `code/datagrid.tsx`, `code/extras.tsx`, `code/mobile.tsx`, `code/appearance.tsx`, `code/patterns.tsx`, `code/workflows.tsx` and `code/ai.tsx` when you use their components. Import Mantine's CSS first, then `flybyte.css`. Copy `eslint/` and add its config (step 8).
+3. **Wrap the app:** `<MantineProvider theme={useFlybyteTheme(accent)} cssVariablesResolver={flybyteCssVariables} defaultColorScheme="auto">`, and call `applyPlatform()` and `applyDensity()` once before rendering. Offer Compact / Comfortable density in Appearance (`DensityControl`).
 4. **Know your platform:** web (browser), desktop (Electron) or mobile (Capacitor on iOS/Android). Use `useMobileLayout()` to choose between the desktop and the mobile layout.
 5. **Pick components:** look them up in `components.json`. Before you use one, check `platforms[<your platform>]`:
    - `yes`: use it as is.
@@ -24,7 +48,11 @@ This file is the single instruction surface for agents (Claude Code, Codex, Copi
    - `no`: don't use it on that platform; use `mobileAlternatives` (or `desktopAlternatives`) instead.
 6. **Layouts:** desktop apps follow `patterns.md` (a draft, planned for Mission Control; other apps may differ). Mobile screens are `MobileLayout` = `MobileHeader` + content + `MobileTabBar`; see the **MobileScreen** template and `mobile.md`.
 7. **Follow the guides:** `foundations.md` (states incl. AI-agent states, motion, elevation, icons, focus, RTL, writing), `theming.md` (accents, tokens), `mobile.md` (platforms and touch rules), `ACCESSIBILITY.md` (WCAG 2.2 AA), and the **Brand** component (logo vs mascot).
-8. **Use the behaviour patterns** instead of inventing your own: MasterDetail, UnsavedChanges, ErrorRetry, PermissionDenied, SearchFilters, Shortcuts, OfflineUndo (`patterns.md`, `code/patterns.tsx`).
+8. **Use the behaviour patterns** instead of inventing your own (`patterns.md`):
+   - `code/patterns.tsx`: MasterDetail, UnsavedChanges, ErrorRetry, PermissionDenied, SearchFilters, Shortcuts, OfflineUndo;
+   - `code/workflows.tsx`: ResourceCrud, BulkActions, SavedViews, ImportExport, MultiStepForm, Autosave, InlineEdit, JobRun, ReadOnly, StaleData, Onboarding.
+   - **AI interfaces** are built from `code/ai.tsx`: Message, PromptInput, ReasoningSummary, ToolExecution, ApprovalRequest, AgentPlan, TaskProgress, TerminalOutput, Citation, Artifact, Attachment, Checkpoint, ModelSelector (template: AgentRunScreen). They are provider-neutral: pass typed state, handle events; no SDK.
+   - Components marked **beta** may still change: prefer them over your own, and say in your summary that you used a beta component.
 9. **Run the lint rules and fix every message** before you finish: add `flybyte.configs.recommended` from `eslint/index.js` to the app's `eslint.config.js` (Stylelint: `stylelint.config.js`). Mark platform-specific files with `.mobile.tsx` / `.desktop.tsx`, a `mobile/` folder, or `// @flybyte-platform mobile` at the top so platform rules apply.
 
 ### What the lint rules check
@@ -39,6 +67,7 @@ This file is the single instruction surface for agents (Claude Code, Codex, Copi
 | `flybyte/prefer-ds-components` | raw `button`, `input`, `select`, `textarea`, `table`, `dialog` | the Flybyte component |
 | `flybyte/spacing-scale` (warning) | spacing below 40px off the token scale | the scale |
 | `flybyte/no-restricted-components` | `TimeInput` | `TimePicker format="24h"` |
+| `flybyte/no-invalid-token` | `var(--fb-…)` names that don't exist (typos, invented tokens) | the closest real token |
 | Stylelint | colour literals outside token definitions | use or define a token |
 
 ### Mobile in one minute
@@ -63,16 +92,17 @@ The platform layer in `flybyte.css` makes buttons and inputs 44px tall, gives ic
 - The **logo mark** (`flybyte-icon.svg`, `FlybyteMark`) is the app icon: rail, sign-in, favicon. The **mascot** is only for empty states, welcome, success and error moments; never in navigation.
 - Dates "3 Dec 2026", times 24-hour (`TimePicker format="24h"`, not `TimeInput`), money "CHF 1’250.00" in mono with tabular figures.
 - Icon-only buttons need an `aria-label` (and a `Tooltip` on desktop). Every input, slider, progress bar and segmented control needs a name. Text over images sits on `.fb-scrim`. Every drag needs a click alternative. Target: WCAG 2.2 AA (`ACCESSIBILITY.md`).
-- AI actions that change anything outside the conversation need an approval step (see Chat and foundations: agentic states).
+- AI actions that change anything outside the conversation need an approval step (`ApprovalRequest`; foundations: agentic states). Show every tool call (`ToolExecution`), keep Stop available while anything runs, and never render model output as HTML.
+- State setters with an updater function must not read `e.currentTarget` inside the updater (React clears it after the event): read the value first (`const v = e.currentTarget.value; setForm((f) => ({ ...f, name: v }))`).
 
 ## Working on this repository
 
-- **Sources of truth (edit these):** `components/registry.json` (component list, groups, preview sizes, platforms; `templateGroups` decides what the showcase lists under Templates), `tokens.json` (colours, type, spacing), `code/` (theme, CSS, components, demos), `components/*/README.md` (guides, except the generated block), the root `*.md` guides, `eslint/`, `showcase/`, `tests/`.
-- **Generated (never edit by hand):** `platforms.json`, the `<!-- generated:platforms -->` block of every guide, the tables in `mobile.md`, `tokens.css`, and the token blocks in `code/flybyte.css`. Run `npm run generate` after changing the registry or `tokens.json`. CI fails when they are out of date.
+- **Sources of truth (edit these):** `components/registry.json` (component list, groups, preview sizes, platforms, `status`, `api` = the exports to document; `templateGroups` decides what the showcase lists under Templates), `tokens.json` (colours, type, spacing), `code/` (theme, CSS, components, demos), `components/*/README.md` (guides, except the generated block), the root `*.md` guides, `eslint/`, `showcase/`, `tests/`.
+- **Generated (never edit by hand):** `platforms.json`, `components/api.json` (from the TypeScript source and its `/** */` comments: document every prop there), `tokens.dtcg.json`, the `<!-- generated:platforms -->` block of every guide, the tables in `mobile.md`, `tokens.css`, and the token blocks in `code/flybyte.css`. Run `npm run generate` after changing the registry or `tokens.json`. CI fails when they are out of date.
 - **Build and check before you push:** `npm ci && npm run typecheck && npm run generate && npm run lint && npm run build && npm test` (set `PW_CHROMIUM_PATH` to a Chrome binary if Playwright's browsers aren't installed).
 - **A new component needs:**
-  - its preview in `code/examples.tsx`, `code/extras.tsx` or `code/mobile.tsx`;
-  - an entry in `components/registry.json` **with platforms** (and alternatives wherever a platform is `no`); then `npm run generate`;
+  - its preview in the module it lives in (`code/ai.tsx`, `code/workflows.tsx`, `code/extras.tsx`, `code/mobile.tsx`, `code/examples.tsx`);
+  - an entry in `components/registry.json` **with platforms** (and alternatives wherever a platform is `no`), `"status": "beta"` while it is new, and `api` listing its exports; then `npm run generate`;
   - a `components/<Name>/README.md` with Do / Don't / Accessibility, ending with the empty `<!-- generated:platforms -->` markers;
   - a behaviour test when it has logic. Smoke, accessibility, metadata and visual tests pick it up automatically.
 - **Visual changes: never push a visual change straight to `main`.** Screenshots only match when rendered in the CI image, so:

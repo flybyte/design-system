@@ -1,0 +1,2806 @@
+{
+ "$comment": "Generated from the TypeScript source of each export listed in components/registry.json (api) by scripts/generate.mjs. Do not edit.",
+ "components": {
+  "DataGrid": {
+   "source": "code/datagrid.tsx",
+   "exports": [
+    {
+     "name": "DataGrid",
+     "kind": "component",
+     "description": "",
+     "props": [
+      {
+       "name": "data",
+       "type": "T[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "columns",
+       "type": "ColumnDef<T, any>[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "getRowId",
+       "type": "(row: T, index: number) => string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "rowNumbers",
+       "type": "boolean",
+       "required": false,
+       "description": "First column with 1, 2, 3 … (continues across pages)."
+      },
+      {
+       "name": "selectable",
+       "type": "boolean",
+       "required": false,
+       "description": "Checkbox column with select-all (indeterminate when some rows are selected)."
+      },
+      {
+       "name": "mode",
+       "type": "'pagination' | 'infinite' | 'none'",
+       "required": false,
+       "description": "'pagination' (page size + pager), 'infinite' (load more on scroll) or 'none'."
+      },
+      {
+       "name": "pageSize",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": false,
+       "description": "Infinite mode: total rows on the server, whether more can load, and the loader."
+      },
+      {
+       "name": "hasMore",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "loading",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onLoadMore",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "getSubRows",
+       "type": "(row: T) => T[] | undefined",
+       "required": false,
+       "description": "Aligned tree: child rows rendered in the same columns."
+      },
+      {
+       "name": "renderDetail",
+       "type": "(row: Row<T>) => React.ReactNode",
+       "required": false,
+       "description": "Free detail view under an expanded row (form, chart, anything); spans all columns."
+      },
+      {
+       "name": "rowActions",
+       "type": "(row: Row<T>) => React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "actionsWidth",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onCellEdit",
+       "type": "(rowId: string, columnId: string, value: unknown) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "toolbar",
+       "type": "(selected: Row<T>[]) => React.ReactNode",
+       "required": false,
+       "description": "Extra toolbar content (bulk actions etc.). Receives the selected rows."
+      },
+      {
+       "name": "filterRow",
+       "type": "boolean",
+       "required": false,
+       "description": "Show the filter row under the header (default true)."
+      },
+      {
+       "name": "initialPinning",
+       "type": "ColumnPinningState",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "searchable",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "maxHeight",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "emptyText",
+       "type": "string",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "DataGridTree": {
+   "source": "code/datagrid.tsx",
+   "exports": [
+    {
+     "name": "DataGrid",
+     "kind": "component",
+     "description": "",
+     "props": [
+      {
+       "name": "data",
+       "type": "T[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "columns",
+       "type": "ColumnDef<T, any>[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "getRowId",
+       "type": "(row: T, index: number) => string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "rowNumbers",
+       "type": "boolean",
+       "required": false,
+       "description": "First column with 1, 2, 3 … (continues across pages)."
+      },
+      {
+       "name": "selectable",
+       "type": "boolean",
+       "required": false,
+       "description": "Checkbox column with select-all (indeterminate when some rows are selected)."
+      },
+      {
+       "name": "mode",
+       "type": "'pagination' | 'infinite' | 'none'",
+       "required": false,
+       "description": "'pagination' (page size + pager), 'infinite' (load more on scroll) or 'none'."
+      },
+      {
+       "name": "pageSize",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": false,
+       "description": "Infinite mode: total rows on the server, whether more can load, and the loader."
+      },
+      {
+       "name": "hasMore",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "loading",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onLoadMore",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "getSubRows",
+       "type": "(row: T) => T[] | undefined",
+       "required": false,
+       "description": "Aligned tree: child rows rendered in the same columns."
+      },
+      {
+       "name": "renderDetail",
+       "type": "(row: Row<T>) => React.ReactNode",
+       "required": false,
+       "description": "Free detail view under an expanded row (form, chart, anything); spans all columns."
+      },
+      {
+       "name": "rowActions",
+       "type": "(row: Row<T>) => React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "actionsWidth",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onCellEdit",
+       "type": "(rowId: string, columnId: string, value: unknown) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "toolbar",
+       "type": "(selected: Row<T>[]) => React.ReactNode",
+       "required": false,
+       "description": "Extra toolbar content (bulk actions etc.). Receives the selected rows."
+      },
+      {
+       "name": "filterRow",
+       "type": "boolean",
+       "required": false,
+       "description": "Show the filter row under the header (default true)."
+      },
+      {
+       "name": "initialPinning",
+       "type": "ColumnPinningState",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "searchable",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "maxHeight",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "emptyText",
+       "type": "string",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Appearance": {
+   "source": "code/appearance.tsx",
+   "exports": [
+    {
+     "name": "AppearanceButton",
+     "kind": "component",
+     "description": "Header button (top right) with the appearance popover.",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "accent",
+       "type": "FlybyteAccent",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onAccentChange",
+       "type": "(a: FlybyteAccent) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "density",
+       "type": "FlybyteDensity",
+       "required": false,
+       "description": "Optional: when both are set, the panel also offers Compact / Comfortable (see applyDensity in platform.ts)."
+      },
+      {
+       "name": "onDensityChange",
+       "type": "(d: FlybyteDensity) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "defaultOpened",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "withinPortal",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "AccountMenu",
+     "kind": "component",
+     "description": "Avatar menu with an \"Appearance\" submenu: theme as radio items, accent as swatches.",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "accent",
+       "type": "FlybyteAccent",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onAccentChange",
+       "type": "(a: FlybyteAccent) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "density",
+       "type": "FlybyteDensity",
+       "required": false,
+       "description": "Optional: when both are set, the panel also offers Compact / Comfortable (see applyDensity in platform.ts)."
+      },
+      {
+       "name": "onDensityChange",
+       "type": "(d: FlybyteDensity) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "name",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "email",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSignOut",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "demoOpen",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "AppearancePanel",
+     "kind": "component",
+     "description": "",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "accent",
+       "type": "FlybyteAccent",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onAccentChange",
+       "type": "(a: FlybyteAccent) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "density",
+       "type": "FlybyteDensity",
+       "required": false,
+       "description": "Optional: when both are set, the panel also offers Compact / Comfortable (see applyDensity in platform.ts)."
+      },
+      {
+       "name": "onDensityChange",
+       "type": "(d: FlybyteDensity) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "fullWidth",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "AppearanceSheet",
+     "kind": "component",
+     "description": "Mobile: a Settings row (\"Appearance · Automatic · 5\") that opens the panel in a BottomSheet.",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "accent",
+       "type": "FlybyteAccent",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onAccentChange",
+       "type": "(a: FlybyteAccent) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "density",
+       "type": "FlybyteDensity",
+       "required": false,
+       "description": "Optional: when both are set, the panel also offers Compact / Comfortable (see applyDensity in platform.ts)."
+      },
+      {
+       "name": "onDensityChange",
+       "type": "(d: FlybyteDensity) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "demoOpen",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "SchemeControl",
+     "kind": "component",
+     "description": "Light / Dark / Automatic.",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "fullWidth",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "SchemeToggle",
+     "kind": "component",
+     "description": "Compact icon-only scheme switch (Light / Dark / Automatic) for places without an account menu, such as the sign-in page. Each icon carries a hidden text label, so screen readers announce \"Light\", \"Dark\", \"Automatic\".",
+     "props": [
+      {
+       "name": "scheme",
+       "type": "SchemeChoice",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSchemeChange",
+       "type": "(s: SchemeChoice) => void",
+       "required": true,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "AccentSwatches",
+     "kind": "component",
+     "description": "The nine accent presets by hue, plus \"Darker colours\" for the deep variants (11–19).",
+     "props": [
+      {
+       "name": "accent",
+       "type": "FlybyteAccent",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onAccentChange",
+       "type": "(a: FlybyteAccent) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "size",
+       "type": "number",
+       "required": false,
+       "default": "26",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "DensityControl",
+     "kind": "component",
+     "description": "Compact (dense, default) or Comfortable (larger controls and rows).",
+     "props": [
+      {
+       "name": "density",
+       "type": "FlybyteDensity",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onDensityChange",
+       "type": "(d: FlybyteDensity) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "fullWidth",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Chat": {
+   "source": "code/extras.tsx",
+   "exports": [
+    {
+     "name": "ChatThread",
+     "kind": "component",
+     "description": "The conversation: messages, tool calls with approvals, and a composer. Enter sends, Shift+Enter adds a line; Stop ends a running answer.",
+     "props": [
+      {
+       "name": "height",
+       "type": "number",
+       "required": false,
+       "default": "520",
+       "description": ""
+      },
+      {
+       "name": "initial",
+       "type": "Msg[]",
+       "required": false,
+       "default": "SEED",
+       "description": ""
+      },
+      {
+       "name": "suggestions",
+       "type": "string[]",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Message": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "Message",
+     "kind": "component",
+     "description": "One turn in a conversation. User turns are right-aligned bubbles; assistant turns use the full reading width with an avatar; system turns are centred notes. Children hold the content (MessageText, ToolExecution, Artifact, …).",
+     "props": [
+      {
+       "name": "role",
+       "type": "'user' | 'assistant' | 'system'",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "status",
+       "type": "MessageStatus",
+       "required": false,
+       "default": "'done'",
+       "description": "streaming shows a caret; error shows the error and Retry; stopped notes that the answer was cut short."
+      },
+      {
+       "name": "author",
+       "type": "string",
+       "required": false,
+       "description": "Name shown to assistive technology and above the turn (e.g. the agent's name)."
+      },
+      {
+       "name": "time",
+       "type": "string",
+       "required": false,
+       "description": "Short time label, e.g. \"14:02\"."
+      },
+      {
+       "name": "actions",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": "Buttons shown after a finished assistant turn (copy, feedback, …)."
+      },
+      {
+       "name": "error",
+       "type": "string",
+       "required": false,
+       "description": "Error message when status is \"error\"."
+      },
+      {
+       "name": "onRetry",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "MessageText",
+     "kind": "component",
+     "description": "Text with paragraphs (blank line), `inline code` and [n] citation markers. Plain text in, safe React out (no HTML parsing).",
+     "props": [
+      {
+       "name": "text",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "sources",
+       "type": "Source[]",
+       "required": false,
+       "description": "Sources the [n] markers refer to. Markers without a source stay as text."
+      },
+      {
+       "name": "onCitation",
+       "type": "(s: Source) => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "CopyAction",
+     "kind": "component",
+     "description": "Copy button for a message or output: icon only, labelled, confirms with \"Copied\".",
+     "props": [
+      {
+       "name": "value",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Copy'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "PromptInput": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "PromptInput",
+     "kind": "component",
+     "description": "The composer. Enter sends, Shift+Enter adds a line, IME composition never sends. Send turns into Stop while busy.",
+     "props": [
+      {
+       "name": "value",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(v: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSubmit",
+       "type": "(v: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onStop",
+       "type": "() => void",
+       "required": false,
+       "description": "Shown instead of Send while busy."
+      },
+      {
+       "name": "busy",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "An answer is running."
+      },
+      {
+       "name": "attachments",
+       "type": "AttachmentItem[]",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onRemoveAttachment",
+       "type": "(id: string) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onAttach",
+       "type": "() => void",
+       "required": false,
+       "description": "When set, an attach button is shown."
+      },
+      {
+       "name": "toolbar",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": "Extra controls next to attach, e.g. a ModelSelector."
+      },
+      {
+       "name": "placeholder",
+       "type": "string",
+       "required": false,
+       "default": "'Ask anything…'",
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Message'",
+       "description": "Accessible name of the text field."
+      },
+      {
+       "name": "disabled",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "hint",
+       "type": "boolean",
+       "required": false,
+       "default": "true",
+       "description": "Show the keyboard hint (hidden on narrow screens)."
+      }
+     ]
+    }
+   ]
+  },
+  "ReasoningSummary": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "ReasoningSummary",
+     "kind": "component",
+     "description": "The model's summarised reasoning: collapsed by default, \"Thinking…\" while it runs, \"Thought for 12 s\" afterwards.",
+     "props": [
+      {
+       "name": "summary",
+       "type": "string",
+       "required": true,
+       "description": "Short, user-facing summary. Not the raw chain of thought."
+      },
+      {
+       "name": "durationMs",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "thinking",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "True while the model is still reasoning."
+      },
+      {
+       "name": "defaultOpen",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ToolExecution": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "ToolExecution",
+     "kind": "component",
+     "description": "One tool call by an agent. The header says what ran and how it went; input and output open on demand.",
+     "props": [
+      {
+       "name": "name",
+       "type": "string",
+       "required": true,
+       "description": "Tool identifier, shown in mono (e.g. \"deploy.run\")."
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "description": "Human description of this call (e.g. \"Deploy billing-service to production\")."
+      },
+      {
+       "name": "state",
+       "type": "ToolState",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "durationMs",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "input",
+       "type": "unknown",
+       "required": false,
+       "description": "Arguments; objects are shown as formatted JSON."
+      },
+      {
+       "name": "output",
+       "type": "unknown",
+       "required": false,
+       "description": "Result; objects are shown as formatted JSON."
+      },
+      {
+       "name": "error",
+       "type": "string",
+       "required": false,
+       "description": "Error text when state is \"error\"."
+      },
+      {
+       "name": "defaultOpen",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "StateIcon",
+     "kind": "component",
+     "description": "The icon for a run state: spinner while running, check, cross, dashed circle for waiting. Decorative; pair it with text.",
+     "props": [
+      {
+       "name": "state",
+       "type": "RunState | 'approval'",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "size",
+       "type": "number",
+       "required": false,
+       "default": "16",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ApprovalRequest": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "ApprovalRequest",
+     "kind": "component",
+     "description": "A decision the agent cannot take alone: what it wants to do, what that changes, and Approve / Deny. Use it for every action with side effects outside the conversation (deploy, send, delete, pay, change access).",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": "The action, as a sentence: \"Deploy billing-service to production\"."
+      },
+      {
+       "name": "description",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "impact",
+       "type": "{ label: string; value: React.ReactNode }[]",
+       "required": false,
+       "description": "What changes, as label/value pairs (\"Environment\" → \"production\")."
+      },
+      {
+       "name": "risk",
+       "type": "Risk",
+       "required": false,
+       "default": "'medium'",
+       "description": "high: red Approve button and a warning line."
+      },
+      {
+       "name": "decision",
+       "type": "'approved' | 'denied'",
+       "required": false,
+       "description": "Once decided, the request shows the outcome instead of the buttons."
+      },
+      {
+       "name": "onApprove",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onDeny",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "approveLabel",
+       "type": "string",
+       "required": false,
+       "default": "'Approve'",
+       "description": ""
+      },
+      {
+       "name": "denyLabel",
+       "type": "string",
+       "required": false,
+       "default": "'Deny'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "AgentPlan": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "AgentPlan",
+     "kind": "component",
+     "description": "The steps an agent intends to take, in order, with the current step marked. Shows \"3 of 6 done\".",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "'Plan'",
+       "description": ""
+      },
+      {
+       "name": "steps",
+       "type": "PlanStep[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onApprove",
+       "type": "() => void",
+       "required": false,
+       "description": "Shown while nothing has started: lets the user approve the plan before the agent runs it."
+      },
+      {
+       "name": "onEdit",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "TaskProgress": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "TaskProgress",
+     "kind": "component",
+     "description": "A long-running agent task: what it is doing now, how far it is, how long it has run, and Cancel / Retry.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "state",
+       "type": "RunState",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "progress",
+       "type": "number",
+       "required": false,
+       "description": "0–1. Leave out when the total is unknown (the bar then shows activity without a percentage)."
+      },
+      {
+       "name": "activity",
+       "type": "string",
+       "required": false,
+       "description": "What the agent is doing right now, e.g. \"Running tests (128 of 412)\". Announced politely."
+      },
+      {
+       "name": "startedAt",
+       "type": "number",
+       "required": false,
+       "description": "Start time (ms) for the running timer."
+      },
+      {
+       "name": "finishedIn",
+       "type": "number",
+       "required": false,
+       "description": "Total run time once finished."
+      },
+      {
+       "name": "onCancel",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onRetry",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onOpen",
+       "type": "() => void",
+       "required": false,
+       "description": "Opens the task's details or log."
+      }
+     ]
+    }
+   ]
+  },
+  "TerminalOutput": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "TerminalOutput",
+     "kind": "component",
+     "description": "A command and its output, as an agent or a job ran it. Monospace, scrolls inside, exit code at the end.",
+     "props": [
+      {
+       "name": "command",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "output",
+       "type": "string",
+       "required": true,
+       "description": "Output text; lines are kept as they are (no ANSI colours)."
+      },
+      {
+       "name": "exitCode",
+       "type": "number",
+       "required": false,
+       "description": "Shown when the command has finished: 0 is success, anything else failure."
+      },
+      {
+       "name": "running",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "cwd",
+       "type": "string",
+       "required": false,
+       "description": "Working directory shown before the prompt."
+      },
+      {
+       "name": "maxHeight",
+       "type": "number",
+       "required": false,
+       "default": "260",
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "description": "Accessible name of the output region."
+      }
+     ]
+    }
+   ]
+  },
+  "Citation": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "Citation",
+     "kind": "component",
+     "description": "Inline source marker: a small numbered link with the source title in a tooltip and as its accessible name.",
+     "props": [
+      {
+       "name": "source",
+       "type": "Source",
+       "required": true,
+       "description": "The source this marker points to."
+      },
+      {
+       "name": "onOpen",
+       "type": "(s: Source) => void",
+       "required": false,
+       "description": "Called instead of following `href` (e.g. to scroll to the source list or open a side panel)."
+      }
+     ]
+    },
+    {
+     "name": "SourceList",
+     "kind": "component",
+     "description": "The sources behind an answer, numbered like their inline markers.",
+     "props": [
+      {
+       "name": "sources",
+       "type": "Source[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "'Sources'",
+       "description": "Heading above the list."
+      }
+     ]
+    }
+   ]
+  },
+  "Artifact": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "Artifact",
+     "kind": "component",
+     "description": "A generated output the user keeps: a file, a patch, a report, a table. Title, kind, version, a preview and actions.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "kind",
+       "type": "ArtifactKind",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "version",
+       "type": "number",
+       "required": false,
+       "description": "e.g. 3 for \"v3\"; shown when there is more than one version."
+      },
+      {
+       "name": "meta",
+       "type": "string",
+       "required": false,
+       "description": "Short facts: \"+42 −7 lines\", \"3 pages\", \"1.2 MB\"."
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": "Preview of the content (a few lines of code, a thumbnail, a summary)."
+      },
+      {
+       "name": "status",
+       "type": "'generating' | 'ready' | 'error'",
+       "required": false,
+       "default": "'ready'",
+       "description": "generating: shows a skeleton line and disables actions."
+      },
+      {
+       "name": "onOpen",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onDownload",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "copyValue",
+       "type": "string",
+       "required": false,
+       "description": "When set, a copy action copies this text."
+      }
+     ]
+    }
+   ]
+  },
+  "Attachment": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "Attachment",
+     "kind": "component",
+     "description": "A file, image or link attached to a prompt or message. Shows upload progress and errors; removable while composing.",
+     "props": [
+      {
+       "name": "item",
+       "type": "AttachmentItem",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onRemove",
+       "type": "(id: string) => void",
+       "required": false,
+       "description": "When set, a remove button is shown (labelled with the file name)."
+      },
+      {
+       "name": "onOpen",
+       "type": "(id: string) => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Checkpoint": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "Checkpoint",
+     "kind": "component",
+     "description": "A restorable point in a conversation or run (files, settings or state saved). Restoring asks the caller to confirm.",
+     "props": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "description": "e.g. \"Checkpoint 3\" or \"Before migration\"."
+      },
+      {
+       "name": "time",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "detail",
+       "type": "string",
+       "required": false,
+       "description": "What it contains: \"4 files changed\"."
+      },
+      {
+       "name": "onRestore",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "current",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "The state the run is at now: Restore is hidden."
+      }
+     ]
+    }
+   ]
+  },
+  "ModelSelector": {
+   "source": "code/ai.tsx",
+   "exports": [
+    {
+     "name": "ModelSelector",
+     "kind": "component",
+     "description": "Choose a model: grouped by provider, each with a one-line description and its capabilities.",
+     "props": [
+      {
+       "name": "models",
+       "type": "ModelOption[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "value",
+       "type": "string | null",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(id: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Model'",
+       "description": "Accessible name (shown as a visible label when compact is false)."
+      },
+      {
+       "name": "compact",
+       "type": "boolean",
+       "required": false,
+       "default": "true",
+       "description": "Toolbar size without a visible label, for composers."
+      },
+      {
+       "name": "w",
+       "type": "number",
+       "required": false,
+       "default": "190",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "StatusTime": {
+   "source": "code/extras.tsx",
+   "exports": [
+    {
+     "name": "StatusDot",
+     "kind": "component",
+     "description": "8px dot + text. Colour never carries the meaning alone: the label is always visible or in the accessible name.",
+     "props": [
+      {
+       "name": "status",
+       "type": "Presence",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "hideLabel",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Timestamp",
+     "kind": "component",
+     "description": "Relative time that updates itself, with the exact date and time in a tooltip and in `<time dateTime>`.",
+     "props": [
+      {
+       "name": "value",
+       "type": "number",
+       "required": true,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Timer",
+     "kind": "component",
+     "description": "Elapsed time for running work (builds, calls, timers): mono, tabular figures; pause/resume.",
+     "props": [
+      {
+       "name": "startedAt",
+       "type": "number",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "running",
+       "type": "boolean",
+       "required": false,
+       "default": "true",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MetadataList": {
+   "source": "code/extras.tsx",
+   "exports": [
+    {
+     "name": "MetadataList",
+     "kind": "component",
+     "description": "Key/value details. Labels dimmed, values in fb-text; machine values in mono with a copy button.",
+     "props": [
+      {
+       "name": "items",
+       "type": "Meta[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "layout",
+       "type": "'columns' | 'stacked'",
+       "required": false,
+       "default": "'columns'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MobileHeader": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "MobileHeader",
+     "kind": "component",
+     "description": "Top bar: back button (labelled with the parent), title, up to two actions. `large` = big title for top-level screens.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "back",
+       "type": "{ label: string; onClick: () => void }",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "actions",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "large",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MobileTabBar": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "MobileTabBar",
+     "kind": "component",
+     "description": "Bottom navigation: 3–5 top-level sections, icon + label always visible, hint badge for items waiting on the user.",
+     "props": [
+      {
+       "name": "items",
+       "type": "TabItem[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(v: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Main'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "BottomSheet": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "BottomSheet",
+     "kind": "component",
+     "description": "Panel from the bottom for short tasks, filters, pickers and details. Drag the handle down (or tap outside, or Escape) to close. `footer` holds the full-width actions. `demoStill` keeps it open without trapping focus (previews only).",
+     "props": [
+      {
+       "name": "opened",
+       "type": "boolean",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onClose",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "footer",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "demoStill",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ActionSheet": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "ActionSheet",
+     "kind": "component",
+     "description": "Actions for an item, replacing Menu and ContextMenu on phones. Large rows, destructive action in red and last, Cancel below.",
+     "props": [
+      {
+       "name": "opened",
+       "type": "boolean",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onClose",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "description",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "actions",
+       "type": "SheetAction[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "demoStill",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "useLongPress",
+     "kind": "hook",
+     "description": "Long-press (500ms) or the context-menu gesture/key calls `fn`; a click right after a long-press is swallowed.",
+     "params": [
+      "fn?: () => void",
+      "ms = 500"
+     ]
+    }
+   ]
+  },
+  "MobileList": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "MobileList",
+     "kind": "component",
+     "description": "",
+     "props": [
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "inset",
+       "type": "boolean",
+       "required": false,
+       "default": "true",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "MobileListSection",
+     "kind": "component",
+     "description": "",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "MobileListItem",
+     "kind": "component",
+     "description": "Row: leading icon/avatar, title + description, trailing value/badge/control, chevron when it opens a page. `attention` marks items that wait on the user (hint bar); `onLongPress` opens the item's ActionSheet.",
+     "props": [
+      {
+       "name": "leading",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "description",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "trailing",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onClick",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "chevron",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "attention",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "danger",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onLongPress",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "center",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MobileScreen": {
+   "source": "code/mobile.tsx",
+   "exports": [
+    {
+     "name": "MobileLayout",
+     "kind": "component",
+     "description": "Screen skeleton: header on top, scrolling content, optional action footer (primary actions), tab bar at the bottom.",
+     "props": [
+      {
+       "name": "header",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "tabBar",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "footer",
+       "type": "React.ReactNode",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "PhoneFrame",
+     "kind": "component",
+     "description": "A phone-sized frame for previews and docs: sets data-platform=\"mobile\" (touch sizes), emulates the safe areas and keeps sheets inside the frame. Not needed in the app itself.",
+     "props": [
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "height",
+       "type": "number",
+       "required": false,
+       "default": "720",
+       "description": ""
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Phone preview'",
+       "description": ""
+      },
+      {
+       "name": "statusBar",
+       "type": "boolean",
+       "required": false,
+       "default": "true",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MasterDetail": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "MasterDetail",
+     "kind": "component",
+     "description": "List and detail side by side (resizable, the list keeps 280–520px); on phones the detail replaces the list and Back returns. Keep the selection in the URL (`?id=…`) so the detail can be shared and Back works.",
+     "props": [
+      {
+       "name": "list",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "detail",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "selected",
+       "type": "boolean",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onBack",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "listLabel",
+       "type": "string",
+       "required": false,
+       "default": "'List'",
+       "description": ""
+      },
+      {
+       "name": "backLabel",
+       "type": "string",
+       "required": false,
+       "default": "'Back'",
+       "description": ""
+      },
+      {
+       "name": "forceMobile",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "UnsavedChanges": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "useUnsavedChanges",
+     "kind": "hook",
+     "description": "While `dirty`: the browser warns on reload/close, and `guard(action)` asks \"Discard unsaved changes?\" before running an in-app navigation. Use it for every editable record (pair it with the save bar, `fb-savebar`).",
+     "params": [
+      "dirty: boolean"
+     ]
+    }
+   ]
+  },
+  "ErrorRetry": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "ErrorState",
+     "kind": "component",
+     "description": "A failed load: what failed (title), what the user can do (description), Retry, and the technical details to copy for support. Use inside the area that failed (a card, a table, a page); background failures use a toast with Retry instead.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "description",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "code",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onRetry",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "retrying",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "compact",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "PermissionDenied": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "AccessDenied",
+     "kind": "component",
+     "description": "The page or area the user can't open (403): what it is, why, who decides, and a way to ask. Never a blank page or a raw error.",
+     "props": [
+      {
+       "name": "what",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "owner",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "requested",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "onRequest",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "PermissionHint",
+     "kind": "component",
+     "description": "A control the user may see but not use: disabled, with the reason as a visible tooltip and as its description. Hide controls the user can never use; show this when knowing it exists helps (\"Only admins can delete\").",
+     "props": [
+      {
+       "name": "allowed",
+       "type": "boolean",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "reason",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactElement<any>",
+       "required": true,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "SearchFilters": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "FilterBar",
+     "kind": "component",
+     "description": "Search on the left; active filters as removable chips (\"Status: Open ×\"); \"Add filter\" lists what is not set yet; result count and \"Clear all\" on the right. Keep the state in the URL so a filtered view can be shared.",
+     "props": [
+      {
+       "name": "query",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onQuery",
+       "type": "(q: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "defs",
+       "type": "FilterDef[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "value",
+       "type": "Record<string, string>",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onChange",
+       "type": "(v: Record<string, string>) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "count",
+       "type": "number",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "placeholder",
+       "type": "string",
+       "required": false,
+       "default": "'Search'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Shortcuts": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "ShortcutProvider",
+     "kind": "component",
+     "description": "Registers app-wide shortcuts (Mantine useHotkeys: ignored while typing in fields) and \"?\" for the shortcut list. Conventions: mod+k search/command menu, / focus search, ? shortcuts, g then a letter for navigation, Esc closes.",
+     "props": [
+      {
+       "name": "shortcuts",
+       "type": "Shortcut[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "Keys",
+     "kind": "component",
+     "description": "Shows a key combination with the right modifier for the platform: \"mod+k\" → ⌘ K on macOS, Ctrl K elsewhere.",
+     "props": [
+      {
+       "name": "keys",
+       "type": "string",
+       "required": true,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "OfflineUndo": {
+   "source": "code/patterns.tsx",
+   "exports": [
+    {
+     "name": "OfflineBanner",
+     "kind": "component",
+     "description": "Connection lost / restored. Keep the page usable: show what still works and that changes are queued.",
+     "props": [
+      {
+       "name": "online",
+       "type": "boolean",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "queued",
+       "type": "number",
+       "required": false,
+       "default": "0",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "undoable",
+     "kind": "function",
+     "description": "Do it now, offer Undo for a few seconds: for reversible actions (archive, move, delete to trash). Irreversible actions confirm first.",
+     "props": [
+      {
+       "name": "message",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "undo",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "'Done'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ResourceCrud": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "confirmDelete",
+     "kind": "function",
+     "description": "Permanent delete. Says what is lost and that it can't be undone. With `typeToConfirm`, the user types the name first (use it for deletes that remove many things: a project, an environment, a workspace). Prefer archive + undo otherwise.",
+     "props": [
+      {
+       "name": "name",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "kind",
+       "type": "string",
+       "required": true,
+       "description": "e.g. \"service\", \"project\"."
+      },
+      {
+       "name": "consequences",
+       "type": "string",
+       "required": false,
+       "description": "What else is lost: \"12 deployments and their logs\"."
+      },
+      {
+       "name": "typeToConfirm",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "onConfirm",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "BulkActions": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "BulkActionBar",
+     "kind": "component",
+     "description": "Appears while rows are selected: how many, select all across pages, the actions, Clear. Put it above the table.",
+     "props": [
+      {
+       "name": "count",
+       "type": "number",
+       "required": true,
+       "description": "Selected rows. The bar is hidden at 0."
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": false,
+       "description": "Rows matching the current filter (all pages)."
+      },
+      {
+       "name": "allSelected",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "True after \"Select all N\"; actions then apply to every matching row."
+      },
+      {
+       "name": "onSelectAll",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onClear",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "children",
+       "type": "React.ReactNode",
+       "required": true,
+       "description": "The actions (Buttons). Destructive actions go last."
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'items'",
+       "description": "Plural noun for the rows (\"tickets\")."
+      }
+     ]
+    }
+   ]
+  },
+  "SavedViews": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "SavedViews",
+     "kind": "component",
+     "description": "Named filter sets. The active view is marked; when its filters were changed, \"Save\" and \"Save as new view\" appear.",
+     "props": [
+      {
+       "name": "views",
+       "type": "SavedView<F>[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "activeId",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "modified",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "The current filters differ from the active view's."
+      },
+      {
+       "name": "onSelect",
+       "type": "(id: string) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSave",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onSaveAs",
+       "type": "(name: string) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onRename",
+       "type": "(id: string, name: string) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onDelete",
+       "type": "(id: string) => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onSetDefault",
+       "type": "(id: string) => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ImportExport": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "ImportWizard",
+     "kind": "component",
+     "description": "Upload → map columns → review → import. The caller validates rows and runs the import; the wizard shows each step.",
+     "props": [
+      {
+       "name": "fields",
+       "type": "ImportField[]",
+       "required": true,
+       "description": "The fields of the record type (\"Name\", \"Email\")."
+      },
+      {
+       "name": "columns",
+       "type": "string[]",
+       "required": true,
+       "description": "Column headers found in the uploaded file. Empty until a file is chosen."
+      },
+      {
+       "name": "fileName",
+       "type": "string",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "rowCount",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "errors",
+       "type": "ImportRowError[]",
+       "required": true,
+       "description": "Validation errors for the current mapping (row numbers are 1-based, as in a spreadsheet)."
+      },
+      {
+       "name": "onFile",
+       "type": "(file: File | null) => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onImport",
+       "type": "(mapping: Record<string, string>, skipInvalid: boolean) => void",
+       "required": true,
+       "description": "Called with the mapping field → column, after the user confirms the review."
+      },
+      {
+       "name": "importing",
+       "type": "number",
+       "required": false,
+       "description": "0–1 while the import runs."
+      },
+      {
+       "name": "result",
+       "type": "{ imported: number; skipped: number }",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onDone",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "ExportButton",
+     "kind": "component",
+     "description": "Export: format and scope in a menu. Large exports should run as a job and notify when ready.",
+     "props": [
+      {
+       "name": "onExport",
+       "type": "(format: 'csv' | 'xlsx' | 'json', scope: 'selected' | 'filtered' | 'all') => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "selectedCount",
+       "type": "number",
+       "required": false,
+       "default": "0",
+       "description": ""
+      },
+      {
+       "name": "filteredCount",
+       "type": "number",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "totalCount",
+       "type": "number",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "MultiStepForm": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "MultiStepForm",
+     "kind": "component",
+     "description": "Steps with validation on Next (errors stay on the step), Back keeps entries, the last step reviews and submits.",
+     "props": [
+      {
+       "name": "steps",
+       "type": "WizardStep[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSubmit",
+       "type": "() => void",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "submitLabel",
+       "type": "string",
+       "required": false,
+       "default": "'Submit'",
+       "description": ""
+      },
+      {
+       "name": "draftSavedAt",
+       "type": "string",
+       "required": false,
+       "description": "When set, \"Draft saved 14:02\" is shown: long forms should keep a draft."
+      },
+      {
+       "name": "submitting",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Autosave": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "useAutosave",
+     "kind": "hook",
+     "description": "Saves `value` after `delay` ms without changes. Returns the state for SaveStatus and `retry`.",
+     "params": [
+      "value: T",
+      "save: (v: T) => Promise<void>",
+      "delay = 800"
+     ]
+    },
+    {
+     "name": "SaveStatus",
+     "kind": "component",
+     "description": "\"Saving…\", \"All changes saved\", \"Couldn't save · Retry\". Announced politely; errors stay until resolved.",
+     "props": [
+      {
+       "name": "state",
+       "type": "SaveState",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "savedAt",
+       "type": "Date | null",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onRetry",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "InlineEdit": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "InlineEdit",
+     "kind": "component",
+     "description": "One value edited in place. Shows the value with an edit button; Enter or Save saves, Escape or Cancel cancels.",
+     "props": [
+      {
+       "name": "label",
+       "type": "string",
+       "required": true,
+       "description": "Field name; used for the accessible names (\"Edit Description\")."
+      },
+      {
+       "name": "value",
+       "type": "string",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onSave",
+       "type": "(v: string) => Promise<void> | void",
+       "required": true,
+       "description": "May reject (throw) to keep the editor open with the error."
+      },
+      {
+       "name": "validate",
+       "type": "(v: string) => string | null",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "placeholder",
+       "type": "string",
+       "required": false,
+       "default": "'Empty'",
+       "description": ""
+      },
+      {
+       "name": "multiline",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "JobRun": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "PartialFailure",
+     "kind": "component",
+     "description": "Result of a batch where some items failed: says how many worked, lists the failures and why, offers Retry failed.",
+     "props": [
+      {
+       "name": "total",
+       "type": "number",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "failed",
+       "type": "FailedItem[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "action",
+       "type": "string",
+       "required": false,
+       "default": "'saved'",
+       "description": "Past tense of the action: \"saved\", \"archived\", \"deployed\"."
+      },
+      {
+       "name": "onRetryFailed",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "onDismiss",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "retrying",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "ReadOnly": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "ReadOnlyBanner",
+     "kind": "component",
+     "description": "Says why a record can't be edited and what to do. Use read-only fields (readable, selectable), not disabled ones.",
+     "props": [
+      {
+       "name": "reason",
+       "type": "string",
+       "required": true,
+       "description": "e.g. \"This service is managed by Platform team.\" or \"Archived services can't be changed.\""
+      },
+      {
+       "name": "onRequestEdit",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      },
+      {
+       "name": "requested",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "actionLabel",
+       "type": "string",
+       "required": false,
+       "default": "'Request edit access'",
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "StaleData": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "StaleIndicator",
+     "kind": "component",
+     "description": "How old the data on screen is, and Refresh. Turns into a warning once it is older than `staleAfter`.",
+     "props": [
+      {
+       "name": "updatedAt",
+       "type": "number",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "now",
+       "type": "number",
+       "required": false,
+       "default": "Date.now()",
+       "description": ""
+      },
+      {
+       "name": "staleAfter",
+       "type": "number",
+       "required": false,
+       "default": "5 * 60_000",
+       "description": "ms after which the data counts as stale."
+      },
+      {
+       "name": "refreshing",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": ""
+      },
+      {
+       "name": "onRefresh",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    },
+    {
+     "name": "ReconnectBanner",
+     "kind": "component",
+     "description": "Live connection state for real-time screens: reconnecting with the next attempt, offline, restored.",
+     "props": [
+      {
+       "name": "state",
+       "type": "'connected' | 'reconnecting' | 'offline' | 'restored'",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "retryIn",
+       "type": "number",
+       "required": false,
+       "description": "Seconds until the next attempt."
+      },
+      {
+       "name": "onRetryNow",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  },
+  "Onboarding": {
+   "source": "code/workflows.tsx",
+   "exports": [
+    {
+     "name": "SetupChecklist",
+     "kind": "component",
+     "description": "First-run checklist: what to set up, progress, the next step highlighted. Dismissible once the user doesn't need it.",
+     "props": [
+      {
+       "name": "title",
+       "type": "string",
+       "required": false,
+       "default": "'Get started'",
+       "description": ""
+      },
+      {
+       "name": "items",
+       "type": "SetupItem[]",
+       "required": true,
+       "description": ""
+      },
+      {
+       "name": "onDismiss",
+       "type": "() => void",
+       "required": false,
+       "description": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

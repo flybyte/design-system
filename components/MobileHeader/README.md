@@ -19,4 +19,6 @@ Top bar of every mobile screen (`code/mobile.tsx`). Top-level screens use the **
 **On desktop:** don't use. On desktop use the page header of the AppShell and Breadcrumbs. Use instead: **AppShell**, **Breadcrumbs**.
 
 **Covers:** Mobile top bar: back, title, actions, large title, search. Source: `code/mobile.tsx`.
+
+**API:** `MobileHeader` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

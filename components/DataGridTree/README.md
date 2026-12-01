@@ -7,5 +7,7 @@ This example also uses **infinite loading** (`mode="infinite"`, `onLoadMore`, `h
 
 **On mobile:** don't use. Show one level at a time as a MobileList; tapping a parent opens its children with a back button. Use instead: **MobileList**.
 
-**Covers:** DataGrid · tree rows aligned to columns, infinite loading. Source: `code/examples.tsx`.
+**Covers:** DataGrid · hierarchical (tree) rows aligned to columns, infinite loading. Source: `code/datagrid.tsx`.
+
+**API:** `DataGrid` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

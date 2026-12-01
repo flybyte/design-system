@@ -19,4 +19,6 @@ Two behaviours that keep work flowing. Use `OfflineBanner` and `undoable` from `
 **On mobile:** The offline banner sits below the header; the Undo toast sits above the tab bar.
 
 **Covers:** Offline and back online; optimistic action with Undo. Source: `code/patterns.tsx`.
+
+**API:** `OfflineBanner`, `undoable` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

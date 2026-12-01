@@ -28,4 +28,8 @@ The composer for prompts and messages (`PromptInput` in `code/ai.tsx`). Controll
 **On mobile:** Stays above the keyboard and the safe area; Enter inserts a line, the send button sends.
 
 **Covers:** Composer: auto-growing text, attachments, toolbar slot, Send ↔ Stop. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `PromptInput` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

@@ -1,6 +1,7 @@
 // eslint-plugin-flybyte — enforces Flybyte UI conventions in app code (ESLint 9+ flat config).
 // Every message says what to use instead, so people and AI agents can fix it without reading the guides.
 //
+//   no-invalid-token: var(--fb-…) must name a token that exists (tokens.json, code/flybyte.css, code/theme.ts).
 //   import flybyte from './eslint/index.js';           // later: import flybyte from '@flybyte/eslint';
 //   export default [flybyte.configs.recommended];
 //
@@ -279,6 +280,56 @@ const rules = {
   },
 };
 
+// Tokens: every --fb-* custom property defined by the design system (tokens.json and code/flybyte.css).
+let TOKENS = null;
+function knownTokens() {
+  if (TOKENS) return TOKENS;
+  TOKENS = new Set();
+  try {
+    const t = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'tokens.json'), 'utf8'));
+    for (const x of t.color.tokens) TOKENS.add(`--${x.name}`);
+  } catch { /* tokens.json missing: fall back to the stylesheet */ }
+  try {
+    const css = fs.readFileSync(path.join(HERE, '..', 'code', 'flybyte.css'), 'utf8');
+    for (const m of css.matchAll(/(--fb-[a-z0-9-]+)\s*:/g)) TOKENS.add(m[1]);
+  } catch { /* stylesheet missing */ }
+  try { // tokens the theme defines at runtime (cssVariablesResolver), e.g. --fb-primary-text
+    const ts = fs.readFileSync(path.join(HERE, '..', 'code', 'theme.ts'), 'utf8');
+    for (const m of ts.matchAll(/'(--fb-[a-z0-9-]+)'\s*:/g)) TOKENS.add(m[1]);
+  } catch { /* theme missing */ }
+  return TOKENS;
+}
+function closest(name, set) {
+  let best = null, bestD = Infinity;
+  for (const t of set) {
+    const a = name, b = t, d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (d[a.length][b.length] < bestD) { bestD = d[a.length][b.length]; best = t; }
+  }
+  return bestD <= 4 ? best : null;
+}
+rules['no-invalid-token'] = {
+  meta: { type: 'problem', docs: { description: 'Only design tokens that exist (var(--fb-…))', url: `${DOCS}tokens.html` }, schema: [] },
+  create(context) {
+    const check = (node, value) => {
+      if (typeof value !== 'string' || !value.includes('--fb-')) return;
+      const set = knownTokens();
+      if (!set.size) return;
+      for (const m of value.matchAll(/--fb-[a-z0-9-]+/g)) {
+        if (set.has(m[0]) || m[0].endsWith('-')) continue; // a trailing dash is a prefix completed at runtime
+        const near = closest(m[0], set);
+        context.report({ node, message: `Unknown token ${m[0]}.${near ? ` Did you mean ${near}?` : ''} See the token list: ${DOCS}tokens.html` });
+      }
+    };
+    return {
+      Literal(n) { check(n, n.value); },
+      StringLiteral(n) { check(n, n.value); },
+      TemplateElement(n) { check(n, n.value?.cooked); },
+    };
+  },
+};
+
 const plugin = { meta: { name: 'eslint-plugin-flybyte', version: '1.0.0' }, rules, configs: {} };
 plugin.configs.recommended = {
   name: 'flybyte/recommended',
@@ -292,6 +343,7 @@ plugin.configs.recommended = {
     'flybyte/aria-patterns': 'error',
     'flybyte/spacing-scale': 'warn',
     'flybyte/no-restricted-components': 'error',
+    'flybyte/no-invalid-token': 'error',
   },
 };
 export default plugin;

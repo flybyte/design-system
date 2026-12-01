@@ -13,9 +13,13 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 | `code/examples.tsx`, `code/extras.tsx`, `code/datagrid.tsx` | Source of every preview and template; DataGrid, Chat, ContextMenu, Banner, StatusDot, Timestamp, Timer, MetadataList, LogStream, DiffViewer |
 | `code/platform.ts`, `code/mobile.tsx`, `code/appearance.tsx` | Platform detection (web, Electron, Capacitor); mobile components (MobileHeader, MobileTabBar, MobileList, BottomSheet, ActionSheet); theme and accent switcher |
 | `code/patterns.tsx` | Application patterns: MasterDetail, useUnsavedChanges, ErrorState, AccessDenied, FilterBar, shortcuts, OfflineBanner, undoable |
-| `components/registry.json` | **Single source** for the component list (group, summary, source, preview size, platforms, and which groups are Templates); `npm run generate` writes `platforms.json`, the platform block of each guide, the `mobile.md` tables, `tokens.css` and the token blocks in `flybyte.css` |
+| `code/workflows.tsx` | Workflow patterns: BulkActionBar, SavedViews, ImportWizard, ExportButton, MultiStepForm, useAutosave + SaveStatus, InlineEdit, PartialFailure, ReadOnlyBanner, StaleIndicator, ReconnectBanner, confirmDelete, SetupChecklist |
+| `code/ai.tsx` | AI interface components (provider-neutral): Message, PromptInput, ReasoningSummary, ToolExecution, ApprovalRequest, AgentPlan, TaskProgress, TerminalOutput, Citation, SourceList, Artifact, Attachment, Checkpoint, ModelSelector; AgentRunScreen template |
+| `bin/flybyte.mjs`, `bin/flybyte-mcp.mjs`, `cli/core.mjs` | CLI and MCP server for people and agents: search, component (props + rules + guide), tokens, patterns, templates, doctor (lint) |
+| `components/api.json` | Generated API (props, types, defaults, descriptions) read from the TypeScript source |
+| `components/registry.json` | **Single source** for the component list (group, summary, source, preview size, platforms, status, API exports, and which groups are Templates); `npm run generate` writes `platforms.json`, `components/api.json`, `tokens.dtcg.json`, the platform block of each guide, the `mobile.md` tables, `tokens.css` and the token blocks in `flybyte.css` |
 | `eslint/`, `eslint.config.js`, `stylelint.config.js` | Design-system lint rules (later `@flybyte/eslint`): no hard-coded colours, valid variants, platform restrictions, accessible names, spacing scale; `npm run lint` |
-| `tokens.json`, `tokens.css` | Colour, type, spacing, radius and shadow tokens |
+| `tokens.json`, `tokens.css`, `tokens.dtcg.json` | Colour, type, spacing, radius and shadow tokens; CSS variables; the W3C DTCG format |
 | `foundations.md`, `theming.md`, `patterns.md`, `mobile.md`, `mantine.md`, `ACCESSIBILITY.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, app and behaviour patterns, mobile and platforms, Mantine component inventory, accessibility statement (WCAG 2.2 AA) |
 | `platforms.json` | Per component: web, desktop app, mobile app (`yes`, `adapt`, `no`) and what to use instead |
 | `AGENTS.md` | Guide for AI agents using or changing the system; the site also publishes `components.json` and `llms.txt` |

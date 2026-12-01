@@ -27,4 +27,8 @@ Act on many rows at once (`BulkActionBar` in `code/workflows.tsx`).
 **On mobile:** Long-press starts selection; the bar sits at the bottom above the tab bar. See **MobileList**.
 
 **Covers:** Select rows, select all across pages, act on the selection, undo. Source: `code/workflows.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `BulkActionBar` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

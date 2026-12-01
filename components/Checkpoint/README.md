@@ -19,4 +19,8 @@ A restorable point in a conversation or run (`Checkpoint` in `code/ai.tsx`): fil
 **Platforms:** Web: yes · Desktop app: yes · Mobile app: yes.
 
 **Covers:** Restorable point in a conversation or run. Source: `code/ai.tsx`.
+
+**Status:** beta. The API may still change; feedback from real apps welcome.
+
+**API:** `Checkpoint` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->

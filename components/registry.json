@@ -532,7 +532,7 @@
       "name": "DataGrid",
       "group": "Data",
       "summary": "DataGrid · numbering, pagination, rich cells, filters, columns, editing, detail rows",
-      "source": "code/examples.tsx",
+      "source": "code/datagrid.tsx",
       "preview": {
         "height": 760,
         "wide": true
@@ -548,13 +548,16 @@
         "BottomSheet"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "DataGrid"
+      ]
     },
     {
       "name": "DataGridTree",
       "group": "Data",
-      "summary": "DataGrid · tree rows aligned to columns, infinite loading",
-      "source": "code/examples.tsx",
+      "summary": "DataGrid · hierarchical (tree) rows aligned to columns, infinite loading",
+      "source": "code/datagrid.tsx",
       "preview": {
         "height": 600,
         "wide": true
@@ -569,7 +572,10 @@
         "MobileList"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "DataGrid"
+      ]
     },
     {
       "name": "Tabs",
@@ -1597,7 +1603,17 @@
         "BottomSheet"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "AppearanceButton",
+        "AccountMenu",
+        "AppearancePanel",
+        "AppearanceSheet",
+        "SchemeControl",
+        "SchemeToggle",
+        "AccentSwatches",
+        "DensityControl"
+      ]
     },
     {
       "name": "DashboardScreen",
@@ -1696,7 +1712,10 @@
       "mobileNote": "Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "ChatThread"
+      ]
     },
     {
       "name": "Message",
@@ -2058,7 +2077,12 @@
       "mobileNote": "Tap a Timestamp to see the exact time (no hover).",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "StatusDot",
+        "Timestamp",
+        "Timer"
+      ]
     },
     {
       "name": "MetadataList",
@@ -2077,7 +2101,10 @@
       "mobileNote": "Use the stacked layout.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "MetadataList"
+      ]
     },
     {
       "name": "TagsInput",
@@ -2239,6 +2266,9 @@
       "desktopAlternatives": [
         "AppShell",
         "Breadcrumbs"
+      ],
+      "api": [
+        "MobileHeader"
       ]
     },
     {
@@ -2261,6 +2291,9 @@
       "desktopAlternatives": [
         "Sidebar",
         "AppShell"
+      ],
+      "api": [
+        "MobileTabBar"
       ]
     },
     {
@@ -2284,6 +2317,9 @@
         "Drawer",
         "Modal",
         "Menu"
+      ],
+      "api": [
+        "BottomSheet"
       ]
     },
     {
@@ -2306,6 +2342,10 @@
       "desktopAlternatives": [
         "Menu",
         "ContextMenu"
+      ],
+      "api": [
+        "ActionSheet",
+        "useLongPress"
       ]
     },
     {
@@ -2329,6 +2369,11 @@
         "ListRow",
         "DataGrid",
         "NavLink"
+      ],
+      "api": [
+        "MobileList",
+        "MobileListSection",
+        "MobileListItem"
       ]
     },
     {
@@ -2351,6 +2396,10 @@
       "desktopAlternatives": [
         "AppShell",
         "TicketsScreen"
+      ],
+      "api": [
+        "MobileLayout",
+        "PhoneFrame"
       ]
     },
     {
@@ -2370,7 +2419,10 @@
       "mobileNote": "Built in: the detail replaces the list and Back returns (Android back button too).",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "MasterDetail"
+      ]
     },
     {
       "name": "UnsavedChanges",
@@ -2389,7 +2441,10 @@
       "mobileNote": "The save bar stays above the keyboard; guard the Android back button with the same confirmation.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "useUnsavedChanges"
+      ]
     },
     {
       "name": "ErrorRetry",
@@ -2408,7 +2463,10 @@
       "mobileNote": "",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "ErrorState"
+      ]
     },
     {
       "name": "PermissionDenied",
@@ -2427,7 +2485,11 @@
       "mobileNote": "No tooltips on phones: show the reason as visible text under the disabled control.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "AccessDenied",
+        "PermissionHint"
+      ]
     },
     {
       "name": "SearchFilters",
@@ -2448,7 +2510,10 @@
         "BottomSheet"
       ],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "FilterBar"
+      ]
     },
     {
       "name": "Shortcuts",
@@ -2467,7 +2532,11 @@
       "mobileNote": "Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "ShortcutProvider",
+        "Keys"
+      ]
     },
     {
       "name": "OfflineUndo",
@@ -2486,7 +2555,11 @@
       "mobileNote": "The offline banner sits below the header; the Undo toast sits above the tab bar.",
       "mobileAlternatives": [],
       "desktopNote": "",
-      "desktopAlternatives": []
+      "desktopAlternatives": [],
+      "api": [
+        "OfflineBanner",
+        "undoable"
+      ]
     },
     {
       "name": "ResourceCrud",

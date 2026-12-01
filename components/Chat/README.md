@@ -25,4 +25,6 @@ The conversation surface for AI assistants and messaging (`ChatThread` in `code/
 **On mobile:** Composer stays above the keyboard and the safe area; Enter inserts a line, the send button sends.
 
 **Covers:** Chat: messages, reasoning, tool calls with approval, citations, composer. Source: `code/extras.tsx`.
+
+**API:** `ChatThread` (props in `components/api.json` and on the showcase page).
 <!-- /generated:platforms -->
