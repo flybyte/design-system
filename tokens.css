@@ -30,6 +30,7 @@
   --fb-chip: #3c3f45;
   --fb-switch-track: #3d4046;
   --fb-check-border: #6b717a;
+  --fb-input-border: #747a83;
   --fb-disabled: #32343a;
   --fb-on-disabled: #6f767f;
   --fb-scroll-thumb: #6b6b6b;
@@ -135,6 +136,7 @@
   --fb-chip: #dadbde;
   --fb-switch-track: #e1e2e4;
   --fb-check-border: #8a919a;
+  --fb-input-border: #858c95;
   --fb-disabled: #e9eaec;
   --fb-on-disabled: #9ea3ab;
   --fb-scroll-thumb: #c7c7c7;

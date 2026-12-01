@@ -54,3 +54,12 @@ test('the registry and the demos list the same components', async ({ page }) => 
   const registry = CARDS.map((c) => c.name);
   expect([...demos].sort()).toEqual([...registry].sort());
 });
+
+test('input borders reach 3:1 on the surfaces inputs sit on, in both schemes (WCAG 1.4.11)', () => {
+  for (const scheme of ['light', 'dark'] as const) {
+    for (const bg of ['fb-body', 'fb-input', 'fb-surface', 'fb-card']) {
+      const ratio = contrast(T['fb-input-border'][scheme], T[bg][scheme]);
+      expect(ratio, `fb-input-border on ${bg} (${scheme})`).toBeGreaterThanOrEqual(3);
+    }
+  }
+});

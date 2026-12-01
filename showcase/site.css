@@ -202,3 +202,8 @@ blockquote p { margin: 0; }
   .top { flex-wrap: wrap; height: auto; padding: 8px 16px; row-gap: 6px; }
   .top .sections { order: 2; width: 100%; overflow-x: auto; }
 }
+
+/* Skip link: first stop for keyboard users, visible only when focused */
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 6px; background: var(--fb-text); color: var(--fb-body); font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 8px; outline: 2px solid var(--fb-focus); outline-offset: 2px; }
+.content:focus { outline: none; }

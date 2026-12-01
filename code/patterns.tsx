@@ -237,7 +237,7 @@ export function OfflineBanner({ online, queued = 0 }: { online?: boolean; queued
 export function undoable({ message, undo, title = 'Done' }: { message: string; undo: () => void; title?: string }) {
   const id = notifications.show({
     title, autoClose: 6000, color: 'fbOk',
-    message: <Group justify="space-between" wrap="nowrap" gap="sm"><Text size="sm">{message}</Text><Button size="compact-xs" variant="default" onClick={() => { undo(); notifications.hide(id); }}>Undo</Button></Group>,
+    message: <Group justify="space-between" wrap="nowrap" gap="sm"><Text size="sm">{message}</Text><Button size="compact-sm" variant="default" onClick={() => { undo(); notifications.hide(id); }}>Undo</Button></Group>,
   });
   return id;
 }
@@ -333,7 +333,7 @@ function ErrorRetryDemo() {
         <Paper p="lg" mih={250}>
           <Stack gap="sm" align="flex-start">
             <Text size="sm">Saving runs in the background. When it fails, say what failed and offer Retry; keep the user's input.</Text>
-            <Button onClick={() => notifications.show({ color: 'fbErr', title: 'Changes not saved', autoClose: false, message: <Group justify="space-between" wrap="nowrap" gap="sm"><Text size="sm">The connection dropped while saving.</Text><Button size="compact-xs" onClick={() => notifications.clean()}>Retry</Button></Group> })}>Simulate a failed save</Button>
+            <Button onClick={() => notifications.show({ color: 'fbErr', title: 'Changes not saved', autoClose: false, message: <Group justify="space-between" wrap="nowrap" gap="sm"><Text size="sm">The connection dropped while saving.</Text><Button size="compact-sm" onClick={() => notifications.clean()}>Retry</Button></Group> })}>Simulate a failed save</Button>
           </Stack>
         </Paper>
       </div>
@@ -435,7 +435,7 @@ function OfflineUndoDemo() {
           {items.map((it) => (
             <Group key={it.id} justify="space-between" wrap="nowrap" px="md" py={8} className="fb-row-line">
               <Text size="sm" lineClamp={1}>{it.title}</Text>
-              <Button size="compact-xs" onClick={() => { const before = items; setItems(items.filter((x) => x.id !== it.id)); undoable({ title: 'Archived', message: `“${it.title}” was archived.`, undo: () => setItems(before) }); }}>Archive</Button>
+              <Button size="compact-sm" onClick={() => { const before = items; setItems(items.filter((x) => x.id !== it.id)); undoable({ title: 'Archived', message: `“${it.title}” was archived.`, undo: () => setItems(before) }); }}>Archive</Button>
             </Group>
           ))}
           {!items.length && <Text size="sm" c="dimmed" p="md">All archived. <Anchor component="button" size="sm" onClick={() => setItems(ITEMS.slice(0, 3))}>Reset</Anchor></Text>}

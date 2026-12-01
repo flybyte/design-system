@@ -64,6 +64,7 @@
   --fb-chip: #3c3f45;
   --fb-switch-track: #3d4046;
   --fb-check-border: #6b717a;
+  --fb-input-border: #747a83;
   --fb-disabled: #32343a;
   --fb-on-disabled: #6f767f;
   --fb-scroll-thumb: #6b6b6b;
@@ -136,6 +137,7 @@
   --fb-chip: #dadbde;
   --fb-switch-track: #e1e2e4;
   --fb-check-border: #8a919a;
+  --fb-input-border: #858c95;
   --fb-disabled: #e9eaec;
   --fb-on-disabled: #9ea3ab;
   --fb-scroll-thumb: #c7c7c7;
@@ -180,7 +182,7 @@
 }
 
 /* ---- Mantine alignment ---- */
-.mantine-Input-input { background: var(--fb-input); border-color: var(--fb-border); color: var(--fb-text); }
+.mantine-Input-input { background: var(--fb-input); border-color: var(--fb-input-border); color: var(--fb-text); }
 .mantine-Input-input:focus, .mantine-Input-input:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
 .mantine-Input-input[data-error] { border-color: var(--fb-err); }
 /* Input group (.fb-ig): one bordered field made of segments — addons (text / icon), inputs, selects, icon buttons */
@@ -373,7 +375,7 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-chat-caret { display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: var(--fb-text); animation: fb-blink 1s steps(1) infinite; }
 @keyframes fb-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fb-chat-caret { animation: none; } }
-.fb-chat-composer { margin: 0 12px 12px; padding: 8px 10px; border: 1px solid var(--fb-border); border-radius: 10px; background: var(--fb-input); }
+.fb-chat-composer { margin: 0 12px 12px; padding: 8px 10px; border: 1px solid var(--fb-input-border); border-radius: 10px; background: var(--fb-input); }
 .fb-chat-composer:focus-within { border-color: var(--fb-focus); box-shadow: 0 0 0 1px var(--fb-focus); }
 .fb-chat-composer textarea { font-size: 14px; padding: 4px 2px; }
 .fb-chat-suggestion { padding: 10px 12px; border: 1px solid var(--fb-border); border-radius: 8px; text-align: left; }
@@ -842,3 +844,30 @@ button.fb-tool-head:hover { background: var(--fb-row-hover); }
 .fb-setup-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; }
 .fb-setup-list li[data-next] { background: var(--fb-surface-2); }
 .fb-import .mantine-Stepper-content { padding-top: 0; }
+
+/* ===================================================================== Density
+   data-density on <html> (code/platform.ts): compact (default) | comfortable. Comfortable grows controls and rows
+   to 36–40px and adds space; touch sizing (data-platform="mobile") still wins where it is larger. */
+:where([data-density="comfortable"]) .mantine-Button-root:not([data-size^="compact"]) { --button-height: 36px; --button-padding-x: 16px; --button-fz: 14px; }
+:where([data-density="comfortable"]) .mantine-Button-root[data-size^="compact"] { --button-height: 30px; --button-padding-x: 10px; }
+:where([data-density="comfortable"]) :is(.mantine-Input-wrapper, .mantine-Input-input) { --input-height: 40px; --input-fz: 14px; }
+:where([data-density="comfortable"]) .mantine-ActionIcon-root { --ai-size: 34px; }
+:where([data-density="comfortable"]) :is(.mantine-Checkbox-body, .mantine-Radio-body, .mantine-Switch-body) { min-height: 32px; align-items: center; }
+:where([data-density="comfortable"]) :is(.mantine-Tabs-tab, .mantine-NavLink-root, .mantine-Menu-item, .mantine-Combobox-option) { min-height: 40px; }
+:where([data-density="comfortable"]) .mantine-Table-table { --table-vertical-spacing: 12px; --table-horizontal-spacing: 14px; }
+:where([data-density="comfortable"]) .mantine-SegmentedControl-label { min-height: 32px; display: flex; align-items: center; justify-content: center; }
+:where([data-density="comfortable"]) :is(.fb-tool-head, .fb-plan-list li, .fb-setup-list li, .fb-ctx-row) { min-height: 40px; }
+:where([data-density="comfortable"]) :is(.fb-msg-text p, .fb-review) { font-size: 15px; }
+
+/* ===================================================================== Accessibility preferences
+   More contrast when the OS asks for it; visible focus and boundaries in Windows high-contrast (forced colours). */
+@media (prefers-contrast: more) {
+  :root[data-mantine-color-scheme] { --fb-dimmed: var(--fb-text-2); --fb-label: var(--fb-text-2); --fb-border: var(--fb-check-border); --fb-divider: var(--fb-check-border); --fb-border-strong: var(--fb-check-border); }
+  .mantine-Input-input, .fb-chat-composer { border-width: 2px; }
+}
+@media (forced-colors: active) {
+  .mantine-Input-input:focus, .mantine-Input-input:focus-within, .fb-chat-composer:focus-within { outline: 2px solid; outline-offset: 1px; }
+  :is(.fb-view, .fb-tool-head, .fb-att-main, .fb-ctx-row, .fb-perm, .fb-pf-toggle):focus-visible { outline: 2px solid; }
+  .fb-chat-bubble, .fb-tool, .fb-approval, .fb-plan, .fb-task, .fb-artifact, .fb-att, .fb-sources-list li { border: 1px solid; }
+  .mantine-Progress-section { forced-color-adjust: none; background: Highlight; }
+}

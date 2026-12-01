@@ -42,6 +42,7 @@ import { DEMOS3, PhoneFrame, MobileLayout, MobileHeader, MobileList, MobileListS
 import { DEMOS4 } from './patterns';
 import { DEMOS_AI } from './ai';
 import { DEMOS_WF } from './workflows';
+import { useDensity } from './platform';
 import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, SchemeToggle, type SchemeChoice } from './appearance';
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
@@ -586,7 +587,7 @@ function DataGridDemo() {
       <DataGrid data={rows} columns={PROJECT_COLUMNS} getRowId={(r) => r.id} rowNumbers={numbers} selectable mode="pagination" pageSize={20} maxHeight={560}
         onCellEdit={edit} renderDetail={(row) => <ProjectDetail p={row.original} onSave={() => row.toggleExpanded(false)} />}
         actionsWidth={210}
-        rowActions={() => <><Button size="compact-xs">View</Button><Button size="compact-xs" variant="filled">Edit</Button><Button size="compact-xs" variant="danger">Delete</Button></>}
+        rowActions={() => <><Button size="compact-sm">View</Button><Button size="compact-sm" variant="filled">Edit</Button><Button size="compact-sm" variant="danger">Delete</Button></>}
         toolbar={(sel) => sel.length ? <Button variant="danger-outline" leftSection={I(IconTrash, 14)} onClick={() => setRows((rs) => rs.filter((r) => !sel.some((x) => x.id === r.id)))}>Delete {sel.length}</Button> : null} />
     </Stack>
   );
@@ -1440,7 +1441,8 @@ function AppearanceDemo() {
     const dark = s === 'dark' || (s === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   };
-  const p = { scheme, onSchemeChange: setScheme, accent, onAccentChange: setAccent };
+  const [density, setDensity] = useDensity();
+  const p = { scheme, onSchemeChange: setScheme, accent, onAccentChange: setAccent, density, onDensityChange: setDensity };
   return (
     <Stack gap="xl">
       <Group gap={40} align="flex-start" wrap="nowrap">

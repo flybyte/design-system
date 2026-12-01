@@ -51,7 +51,7 @@ function ToolRow({ t, onDecide }: { t: ToolCall; onDecide?: (ok: boolean) => voi
         <Text size="xs" c={t.state === 'approval' ? 'var(--fb-hint-text)' : 'dimmed'} fw={t.state === 'approval' ? 600 : 400}>{label}</Text>
       </Group>
       {t.state === 'approval' && onDecide && (
-        <Group gap="xs" mt={8} justify="flex-end"><Button size="compact-xs" onClick={() => onDecide(false)}>Deny</Button><Button size="compact-xs" variant="filled" onClick={() => onDecide(true)}>Approve and run</Button></Group>
+        <Group gap="xs" mt={8} justify="flex-end"><Button size="compact-sm" onClick={() => onDecide(false)}>Deny</Button><Button size="compact-sm" variant="filled" onClick={() => onDecide(true)}>Approve and run</Button></Group>
       )}
     </div>
   );
@@ -269,8 +269,8 @@ function BannerDemo() {
   return (
     <Stack gap="sm">
       {shown.info && <Banner tone="info" onClose={() => hide('info')} action={<Anchor size="sm" href="#">Read the notes</Anchor>}>Scheduled maintenance on 3 Dec, 22:00–23:00 CET. Deploys are paused during the window.</Banner>}
-      {shown.warn && <Banner tone="warn" action={<Button size="compact-xs" variant="filled">Add a card</Button>}>Your trial ends in 3 days. Add a payment method to keep your workspace.</Banner>}
-      {shown.err && <Banner tone="err" action={<Button size="compact-xs">Retry</Button>}>We can’t reach the build servers. New runs are queued and will start when the connection is back.</Banner>}
+      {shown.warn && <Banner tone="warn" action={<Button size="compact-sm" variant="filled">Add a card</Button>}>Your trial ends in 3 days. Add a payment method to keep your workspace.</Banner>}
+      {shown.err && <Banner tone="err" action={<Button size="compact-sm">Retry</Button>}>We can’t reach the build servers. New runs are queued and will start when the connection is back.</Banner>}
       {shown.ok && <Banner tone="ok" onClose={() => hide('ok')}>All systems are back to normal.</Banner>}
       {!Object.values(shown).some(Boolean) && <Button w="fit-content" onClick={() => setShown({ info: true, warn: true, err: true, ok: true })}>Show again</Button>}
     </Stack>
@@ -455,7 +455,7 @@ function LogStreamDemo() {
         {!shown.length && <Text size="sm" c="dimmed" p="sm">{lines.length ? 'No lines match the filter.' : 'Waiting for output…'}</Text>}
       </div>
       <Group className="fb-log-foot" justify="space-between"><Text size="xs" c="dimmed">{shown.length} of {lines.length} lines{paused ? ' · paused' : ''}</Text>
-        {!follow && <Button size="compact-xs" variant="subtle" onClick={() => setFollow(true)}>Jump to latest</Button>}</Group>
+        {!follow && <Button size="compact-sm" variant="subtle" onClick={() => setFollow(true)}>Jump to latest</Button>}</Group>
     </div>
   );
 }

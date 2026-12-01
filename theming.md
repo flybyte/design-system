@@ -61,4 +61,17 @@ What it never changes: surfaces, text, borders, hint orange, status colours, des
 
 ## Workspace preferences
 
-The Design settings page is the reference implementation: Accent colour, Glow effects, Frosted glass, Smooth animations, Bold focus rings, Font size (12–20px, default 15px, scales Mantine via `theme.scale = size / 15`), Density (Relaxed / Standard / Tight). Changes preview live in a preview panel and apply for everyone after Save; the header shows "● Unsaved changes" (hint dot) with Discard and Save.
+The Design settings page is the reference implementation: Accent colour, Glow effects, Frosted glass, Smooth animations, Bold focus rings, Font size (12–20px, default 15px, scales Mantine via `theme.scale = size / 15`), Density (Compact / Comfortable: `applyDensity` and `DensityControl`; see README, Spacing and density). Changes preview live in a preview panel and apply for everyone after Save; the header shows "● Unsaved changes" (hint dot) with Discard and Save.
+
+## Density
+
+Two densities, chosen by each user: **Compact** (default; dense desktop layout) and **Comfortable** (36px buttons, 40px inputs, rows and menu items, more table padding, 15px reading text in AI messages). Comfortable is the easy accessibility setting for people who find small targets hard to hit or dense screens hard to read.
+
+```ts
+import { applyPlatform, applyDensity, useDensity } from './platform';
+applyPlatform(); applyDensity();            // restores the user's choice (localStorage "fb-density")
+const [density, setDensity] = useDensity(); // for the Appearance panel: <AppearancePanel … density={density} onDensityChange={setDensity} />
+```
+
+Touch sizing on phones (44px) still applies on top: the larger value wins.
+

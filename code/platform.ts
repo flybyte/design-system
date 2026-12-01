@@ -48,3 +48,31 @@ export function useMobileLayout(breakpoint = 768): boolean {
   }, [query]);
   return platform === 'mobile' || (platform === 'web' && narrow);
 }
+
+/* ------------------------------------------------------------------------------------------- density
+   compact (default): the dense desktop layout. comfortable: larger controls and rows (36–40px), more space;
+   easier to hit and to read. Sets data-density on <html>; flybyte.css does the rest. The user's choice is kept. */
+export type FlybyteDensity = 'compact' | 'comfortable';
+const DENSITY_KEY = 'fb-density';
+
+/** Call once before rendering, after applyPlatform(). Without an argument it restores the user's last choice. */
+export function applyDensity(density?: FlybyteDensity): FlybyteDensity {
+  let d = density;
+  if (!d) { try { d = (localStorage.getItem(DENSITY_KEY) as FlybyteDensity) || undefined; } catch { /* storage blocked */ } }
+  const value: FlybyteDensity = d === 'comfortable' ? 'comfortable' : 'compact';
+  document.documentElement.dataset.density = value;
+  if (density) { try { localStorage.setItem(DENSITY_KEY, value); } catch { /* storage blocked */ } }
+  return value;
+}
+
+/** The current density and a setter that applies and remembers it. */
+export function useDensity(): [FlybyteDensity, (d: FlybyteDensity) => void] {
+  const read = () => ((typeof document !== 'undefined' && document.documentElement.dataset.density) === 'comfortable' ? 'comfortable' : 'compact') as FlybyteDensity;
+  const [d, setD] = useState<FlybyteDensity>(read);
+  useEffect(() => {
+    const obs = new MutationObserver(() => setD(read()));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-density'] });
+    return () => obs.disconnect();
+  }, []);
+  return [d, (next) => { applyDensity(next); setD(next); }];
+}

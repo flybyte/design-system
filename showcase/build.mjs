@@ -74,8 +74,10 @@ if(q.get('platform'))H.setAttribute('data-platform',q.get('platform'));
 var th=q.get('theme');try{th=localStorage.getItem('fb-theme')||th}catch(e){}setTheme(th);
 try{var a=localStorage.getItem('fb-accent');if(a)window.FLYBYTE_ACCENT=a}catch(e){}
 function setAccent(a){if(a)window.dispatchEvent(new CustomEvent('flybyte:accent',{detail:a}))}
-addEventListener('message',function(e){var d=e.data||{};if(d.fbAccent)setAccent(d.fbAccent);if(d.fbTheme)setTheme(d.fbTheme)});
-addEventListener('storage',function(e){if(e.key==='fb-accent')setAccent(e.newValue);if(e.key==='fb-theme')setTheme(e.newValue)});</script>
+function setDensity(d){H.setAttribute('data-density',d==='comfortable'?'comfortable':'compact')}
+try{setDensity(localStorage.getItem('fb-density'))}catch(e){}
+addEventListener('message',function(e){var d=e.data||{};if(d.fbAccent)setAccent(d.fbAccent);if(d.fbTheme)setTheme(d.fbTheme);if(d.fbDensity)setDensity(d.fbDensity)});
+addEventListener('storage',function(e){if(e.key==='fb-accent')setAccent(e.newValue);if(e.key==='fb-theme')setTheme(e.newValue);if(e.key==='fb-density')setDensity(e.newValue)});</script>
 <link rel="stylesheet" href="assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="assets/bundle.css?v=${V.css}">
 <style>html,body{margin:0;background:var(--fb-body)}</style></head>
 <body><div id="root"></div><script src="assets/bundle.js?v=${V.js}"></script>
@@ -163,7 +165,8 @@ const accentPicker = () => {
 <div class="accent-row" data-set="base">${PRESETS.map(sw).join('')}</div>
 <div class="accent-row" data-set="deep" hidden>${DEEPS.map(sw).join('')}</div>
 <label class="accent-deep"><input type="checkbox" id="accent-deep"> Darker colours <small>(${DEEPS[0].n}–${DEEPS[DEEPS.length - 1].n})</small></label>
-<p class="accent-hint">Applies to every preview on every page. ${DEFAULT_N} (Gray) is the default.</p></div></div>`;
+<label class="accent-deep"><input type="checkbox" id="density-comfortable"> Comfortable density <small>(larger controls)</small></label>
+<p class="accent-hint">Applies to every preview on every page. ${DEFAULT_N} (Gray) and compact density are the default.</p></div></div>`;
 };
 
 const SUN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg>';
@@ -177,11 +180,12 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <script>try{var t=localStorage.getItem('fb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="${pre}assets/flybyte-icon.svg"><link rel="stylesheet" href="${pre}assets/fonts.css?v=${V.css}"><link rel="stylesheet" href="${pre}assets/tokens.css?v=${V.tokens}"><link rel="stylesheet" href="${pre}site.css?v=${SITE_V}">
 </head><body>
+<a class="skip-link" href="#content">Skip to content</a>
 <aside class="side">${nav(active, pre)}</aside>
 <main class="main">
 <header class="top">${sectionTabs(active, pre)}<span class="spacer"></span>
 ${accentPicker()}<a class="btn" href="${REPO_URL}">GitHub</a>${themeSwitch()}</header>
-<article class="content">${body}</article></main>
+<article class="content" id="content" tabindex="-1">${body}</article></main>
 <script>
 function frames(msg){document.querySelectorAll('iframe').forEach(function(f){f.contentWindow&&f.contentWindow.postMessage(msg,'*')})}
 (function(){var H=document.documentElement,seg=document.querySelectorAll('[data-theme-set]');
@@ -201,7 +205,9 @@ btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;pop.hidden=!o;btn.s
 pop.onclick=function(e){var t=e.target.closest('[data-accent]');if(t)apply(t.dataset.accent)};
 document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
-showSet(isDeep(cur));show(cur)})();
+showSet(isDeep(cur));show(cur);
+var dens=document.getElementById('density-comfortable');try{dens.checked=localStorage.getItem('fb-density')==='comfortable'}catch(e){}
+dens.onchange=function(){var d=dens.checked?'comfortable':'compact';try{localStorage.setItem('fb-density',d)}catch(e){}frames({fbDensity:d})}})();
 document.querySelectorAll('.view-switch').forEach(function(g){var fig=g.closest('figure'),f=fig.querySelector('iframe'),base=f.getAttribute('src');
 g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;var m=b.dataset.view==='mobile';
 g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.classList.toggle('is-mobile',m);f.src=base+(m?'&platform=mobile':'')}});

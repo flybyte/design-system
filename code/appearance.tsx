@@ -5,6 +5,7 @@
 //   AppearanceSheet    mobile: a Settings row that opens a BottomSheet
 // Wire them to your state: scheme → useMantineColorScheme().setColorScheme, accent → useFlybyteTheme(accent).
 import React, { useEffect, useState } from 'react';
+import type { FlybyteDensity } from './platform';
 import { Avatar, Button, Checkbox, Group, Menu, Popover, SegmentedControl, Stack, Text, UnstyledButton, VisuallyHidden } from '@mantine/core';
 import { IconDeviceDesktop, IconLogout, IconMoon, IconPalette, IconSettings, IconSun, IconUser } from '@tabler/icons-react';
 import { FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
@@ -14,6 +15,8 @@ export type SchemeChoice = 'light' | 'dark' | 'auto';
 export type AppearanceProps = {
   scheme: SchemeChoice; onSchemeChange: (s: SchemeChoice) => void;
   accent: FlybyteAccent; onAccentChange: (a: FlybyteAccent) => void;
+  /** Optional: when both are set, the panel also offers Compact / Comfortable (see applyDensity in platform.ts). */
+  density?: FlybyteDensity; onDensityChange?: (d: FlybyteDensity) => void;
 };
 
 const fill = (k: string) => (FLYBYTE_ACCENTS as any)[k]?.[4];
@@ -65,11 +68,17 @@ export function AccentSwatches({ accent, onAccentChange, size = 26 }: Pick<Appea
 }
 
 /** Scheme + accent, stacked: the content of the popover, the sheet and the settings page. */
+/** Compact (dense, default) or Comfortable (larger controls and rows). */
+export function DensityControl({ density, onDensityChange, fullWidth }: { density: FlybyteDensity; onDensityChange: (d: FlybyteDensity) => void; fullWidth?: boolean }) {
+  return <SegmentedControl aria-label="Density" fullWidth={fullWidth} value={density} onChange={(v) => onDensityChange(v as FlybyteDensity)} data={[{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }]} />;
+}
+
 export function AppearancePanel(p: AppearanceProps & { fullWidth?: boolean }) {
   return (
     <Stack gap="md">
       <div><Text size="xs" fw={700} c="dimmed" tt="uppercase" mb={6}>Theme</Text><SchemeControl {...p} /></div>
       <div><Text size="xs" fw={700} c="dimmed" tt="uppercase" mb={6}>Accent</Text><AccentSwatches {...p} /></div>
+      {p.density && p.onDensityChange && <div><Text size="xs" fw={700} c="dimmed" tt="uppercase" mb={6}>Density</Text><DensityControl density={p.density} onDensityChange={p.onDensityChange} fullWidth={p.fullWidth} /></div>}
     </Stack>
   );
 }

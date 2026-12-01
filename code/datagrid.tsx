@@ -231,7 +231,7 @@ function ColumnsMenu<T>({ table }: { table: ReturnType<typeof useReactTable<T>> 
             </Group>
           );
         })}
-        <Group justify="flex-end" px={6} pt={6}><Button size="compact-xs" variant="subtle" onClick={() => { table.resetColumnOrder(); table.resetColumnVisibility(); table.resetColumnPinning(); }}>Reset</Button></Group>
+        <Group justify="flex-end" px={6} pt={6}><Button size="compact-sm" variant="subtle" onClick={() => { table.resetColumnOrder(); table.resetColumnVisibility(); table.resetColumnPinning(); }}>Reset</Button></Group>
       </Popover.Dropdown>
     </Popover>
   );
@@ -352,7 +352,7 @@ export function DataGrid<T>(props: DataGridProps<T>) {
             const col = table.getColumn(f.id); const meta = col?.columnDef.meta; const pre = meta?.filter?.type === 'number' && meta.filter.prefix ? `${meta.filter.prefix} ` : '';
             return <Badge key={f.id} variant="default" size="lg" tt="none" fw={500} className="fb-grid-chip" rightSection={<CloseButton size={14} aria-label={`Remove ${meta?.label} filter`} onClick={() => col?.setFilterValue(undefined)} />}>{meta?.label}: {describe(f.value as FilterValue, pre)}</Badge>;
           })}
-          {activeFilters.length > 1 && <Button size="compact-xs" variant="subtle" onClick={() => setFilters([])}>Clear all</Button>}
+          {activeFilters.length > 1 && <Button size="compact-sm" variant="subtle" onClick={() => setFilters([])}>Clear all</Button>}
         </Group>
         {toolbar?.(selected)}
         <ColumnsMenu table={table} />
