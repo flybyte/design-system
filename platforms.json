@@ -1209,6 +1209,114 @@
    "mobileAlternatives": [],
    "desktopNote": "",
    "desktopAlternatives": []
+  },
+  "ResourceCrud": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Create and edit open full screen (BottomSheet or a page) instead of a side drawer; row actions open an ActionSheet.",
+   "mobileAlternatives": [
+    "BottomSheet",
+    "ActionSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "BulkActions": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Long-press starts selection; the bar sits at the bottom above the tab bar.",
+   "mobileAlternatives": [
+    "MobileList"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "SavedViews": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "Views become a Select at the top; saving moves into the filter BottomSheet.",
+   "mobileAlternatives": [
+    "BottomSheet"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ImportExport": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "no",
+   "mobileNote": "Import and export are desktop tasks; offer “Export” as a share action at most.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "MultiStepForm": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "adapt",
+   "mobileNote": "One step per screen; the stepper becomes “Step 2 of 3” in the header.",
+   "mobileAlternatives": [
+    "MobileHeader"
+   ],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Autosave": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "InlineEdit": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "JobRun": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "ReadOnly": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "StaleData": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "Onboarding": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
   }
  }
 }

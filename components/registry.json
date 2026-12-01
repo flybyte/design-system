@@ -2487,6 +2487,271 @@
       "mobileAlternatives": [],
       "desktopNote": "",
       "desktopAlternatives": []
+    },
+    {
+      "name": "ResourceCrud",
+      "group": "Application patterns",
+      "summary": "Create, edit, duplicate, archive with undo, delete with type-to-confirm",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 360,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Create and edit open full screen (BottomSheet or a page) instead of a side drawer; row actions open an ActionSheet.",
+      "mobileAlternatives": [
+        "BottomSheet",
+        "ActionSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "confirmDelete"
+      ]
+    },
+    {
+      "name": "BulkActions",
+      "group": "Application patterns",
+      "summary": "Select rows, select all across pages, act on the selection, undo",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 420,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Long-press starts selection; the bar sits at the bottom above the tab bar.",
+      "mobileAlternatives": [
+        "MobileList"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "BulkActionBar"
+      ]
+    },
+    {
+      "name": "SavedViews",
+      "group": "Application patterns",
+      "summary": "Named filter sets: switch, save changes, save as new, default view",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 220,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "Views become a Select at the top; saving moves into the filter BottomSheet.",
+      "mobileAlternatives": [
+        "BottomSheet"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "SavedViews"
+      ]
+    },
+    {
+      "name": "ImportExport",
+      "group": "Application patterns",
+      "summary": "Import: upload, map columns, review row errors, import; export with scope and format",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 520,
+        "wide": true
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "no"
+      },
+      "mobileNote": "Import and export are desktop tasks; offer “Export” as a share action at most.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ImportWizard",
+        "ExportButton"
+      ]
+    },
+    {
+      "name": "MultiStepForm",
+      "group": "Application patterns",
+      "summary": "Wizard: per-step validation, Back keeps entries, review step, draft saved",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "adapt"
+      },
+      "mobileNote": "One step per screen; the stepper becomes “Step 2 of 3” in the header.",
+      "mobileAlternatives": [
+        "MobileHeader"
+      ],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "MultiStepForm"
+      ]
+    },
+    {
+      "name": "Autosave",
+      "group": "Application patterns",
+      "summary": "Save after a pause: Saving…, All changes saved, Couldn’t save · Retry",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "useAutosave",
+        "SaveStatus"
+      ]
+    },
+    {
+      "name": "InlineEdit",
+      "group": "Application patterns",
+      "summary": "Edit one value in place: Enter saves, Escape cancels, errors inline",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "InlineEdit"
+      ]
+    },
+    {
+      "name": "JobRun",
+      "group": "Application patterns",
+      "summary": "Run a batch job: progress, cancel with confirmation, partial failure, retry failed",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "PartialFailure"
+      ]
+    },
+    {
+      "name": "ReadOnly",
+      "group": "Application patterns",
+      "summary": "Read-only record: why, how to get edit access; readable, copyable fields",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 320,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "ReadOnlyBanner"
+      ]
+    },
+    {
+      "name": "StaleData",
+      "group": "Application patterns",
+      "summary": "Data age and refresh; connection lost, reconnecting, restored",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 260,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "StaleIndicator",
+        "ReconnectBanner"
+      ]
+    },
+    {
+      "name": "Onboarding",
+      "group": "Application patterns",
+      "summary": "First-run setup checklist: progress, next step, dismiss",
+      "source": "code/workflows.tsx",
+      "preview": {
+        "height": 420,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": [],
+      "status": "beta",
+      "api": [
+        "SetupChecklist"
+      ]
     }
   ]
 }

@@ -197,4 +197,15 @@ With `data-platform="mobile"` (or a coarse pointer):
 | SearchFilters | yes | yes | adapt | Search stays on top; filters open in a BottomSheet; active filter chips scroll sideways. |
 | Shortcuts | yes | yes | **no** | Phones have no keyboard shortcuts. Every shortcut action must also be a visible button or menu item. |
 | OfflineUndo | yes | yes | yes | The offline banner sits below the header; the Undo toast sits above the tab bar. |
+| ResourceCrud | yes | yes | adapt | Create and edit open full screen (BottomSheet or a page) instead of a side drawer; row actions open an ActionSheet. |
+| BulkActions | yes | yes | adapt | Long-press starts selection; the bar sits at the bottom above the tab bar. |
+| SavedViews | yes | yes | adapt | Views become a Select at the top; saving moves into the filter BottomSheet. |
+| ImportExport | yes | yes | **no** | Import and export are desktop tasks; offer “Export” as a share action at most. |
+| MultiStepForm | yes | yes | adapt | One step per screen; the stepper becomes “Step 2 of 3” in the header. |
+| Autosave | yes | yes | yes |  |
+| InlineEdit | yes | yes | yes |  |
+| JobRun | yes | yes | yes |  |
+| ReadOnly | yes | yes | yes |  |
+| StaleData | yes | yes | yes |  |
+| Onboarding | yes | yes | yes |  |
 <!-- /generated:availability -->

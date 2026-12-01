@@ -62,5 +62,17 @@ Unlike the layouts above, these apply to every Flybyte app. Each has a component
 | Find things in a list | **SearchFilters** | Search, active filters as chips, result count, helpful empty result; state in the URL |
 | Work fast | **Shortcuts** | Shared keys (mod+k, /, ?, n, mod+s); never the only way to do something |
 | Connection and mistakes | **OfflineUndo** | Keep working offline; Undo instead of "Are you sure?" for reversible actions |
+| Manage records | **ResourceCrud** | Same verbs everywhere (New, Edit, Duplicate, Archive, Delete); archive with Undo; type the name for big deletes |
+| Act on many rows | **BulkActions** | Count and noun in the bar; select all across pages; Undo after reversible actions |
+| Filter the same way often | **SavedViews** | Mark modified views; Save or Save as new view; never save automatically |
+| Data in and out | **ImportExport** | Map columns, review row errors before writing anything; export with scope and format |
+| Long forms | **MultiStepForm** | Validate on Next; Back keeps entries; review step; keep a draft |
+| Edit without Save | **Autosave** | Save after a pause; Saving… / Saved / Couldn't save · Retry; never lose text |
+| Change one value | **InlineEdit** | Visible edit button; Enter saves, Escape cancels; errors keep the editor open |
+| Batch jobs | **JobRun** | Progress and Cancel; "8 of 10 done, 2 failed" with reasons; Retry failed only |
+| Can't edit | **ReadOnly** | Say why and who can; read-only fields, not disabled ones |
+| Live and cached data | **StaleData** | Show the data's age; keep old data while reconnecting; say when live updates are back |
+| First run | **Onboarding** | Short checklist, next step highlighted, can be hidden |
+| AI agents | **AgentRunScreen** and the AI components | Plan visible, every tool call shown, approval before side effects, Stop always available |
 
-Not covered yet, to be added when an app needs them: multi-step forms, onboarding, internationalisation.
+Not covered yet, to be added when an app needs them: internationalisation (translations, right-to-left).

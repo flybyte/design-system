@@ -358,7 +358,7 @@ export function TaskProgress({ title, state, progress, activity, startedAt, fini
       <Group gap={8} wrap="nowrap">
         <StateIcon state={state} />
         <Text id={id} size="sm" fw={600} truncate style={{ flex: 1 }}>{title}</Text>
-        <Badge variant={state === 'error' ? 'light' : 'default'} color={state === 'error' ? 'fbRed' : undefined}>{STATE_LABEL[state]}</Badge>
+        <Badge variant={state === 'error' ? 'light' : 'default'} color={state === 'error' ? 'fbErr' : undefined}>{STATE_LABEL[state]}</Badge>
       </Group>
       {state === 'running' && (
         <Progress mt={10} size="sm" value={pct ?? 100} striped={pct === undefined} animated={pct === undefined}
@@ -405,7 +405,7 @@ export function TerminalOutput({ command, output, exitCode, running = false, cwd
         {I(IconTerminal2, 14)}
         <Text size="xs" ff="monospace" truncate style={{ flex: 1 }}>{cwd && <span className="fb-term-cwd">{cwd} </span>}$ {command}</Text>
         {running ? <Group gap={6}><Loader size={10} color="var(--fb-text-2)" aria-hidden /><Text size="xs" c="dimmed">Running</Text></Group>
-          : exitCode !== undefined && <Badge size="sm" variant="default" color={exitCode === 0 ? undefined : 'fbRed'} leftSection={exitCode === 0 ? I(IconCheck, 12, 'var(--fb-ok)') : I(IconX, 12, 'var(--fb-err)')}>exit {exitCode}</Badge>}
+          : exitCode !== undefined && <Badge size="sm" variant="default" color={exitCode === 0 ? undefined : 'fbErr'} leftSection={exitCode === 0 ? I(IconCheck, 12, 'var(--fb-ok)') : I(IconX, 12, 'var(--fb-err)')}>exit {exitCode}</Badge>}
         <CopyAction value={`$ ${command}\n${output}`} label="Copy command and output" />
       </Group>
       <ScrollArea.Autosize mah={maxHeight} viewportRef={vp} type="auto" viewportProps={{ tabIndex: 0, 'aria-label': 'Output' } as any}>
