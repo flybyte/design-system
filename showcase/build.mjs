@@ -161,19 +161,22 @@ const sectionTabs = (active, pre) => {
 
 const accentPicker = () => {
   const sw = (a) => `<button type="button" class="accent-sw" data-accent="${a.key}" title="${a.n}. ${esc(a.label)}" aria-label="${a.n}. ${esc(a.label)}" aria-pressed="false"><span style="background:${a.swatch}"></span><small>${a.n}</small></button>`;
-  return `<div class="accent-picker"><button class="btn" id="accent-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Accent used by all previews"><span class="sw-dot"></span>Accent <span class="accent-num"></span></button>
+  return `<div class="accent-picker"><button class="icon-btn" id="accent-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Accent" title="Accent"><span class="sw-dot"></span></button>
 <div class="accent-pop" id="accent-pop" hidden>
+<p class="accent-pop-label">Accent <span class="accent-num"></span></p>
 <div class="accent-row" data-set="base">${PRESETS.map(sw).join('')}</div>
 <div class="accent-row" data-set="deep" hidden>${DEEPS.map(sw).join('')}</div>
 <label class="accent-deep"><input type="checkbox" id="accent-deep"> Darker colours <small>(${DEEPS[0].n}–${DEEPS[DEEPS.length - 1].n})</small></label>
-<label class="accent-deep"><input type="checkbox" id="density-comfortable"> Comfortable density <small>(larger controls)</small></label>
-<p class="accent-hint">Applies to every preview on every page. ${DEFAULT_N} (Gray) and compact density are the default.</p></div></div>`;
+<p class="accent-hint">Applies to every preview on every page. ${DEFAULT_N} (Gray) is the default.</p></div></div>`;
 };
 
 const SUN = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></svg>';
-const themeSwitch = () => `<div class="theme-seg" role="radiogroup" aria-label="Colour scheme">
-<button type="button" role="radio" data-theme-set="light" aria-checked="true" title="Light">${SUN}</button><button type="button" role="radio" data-theme-set="dark" aria-checked="false" title="Dark">${MOON}</button></div>`;
+const DENSITY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3l3-2 3 2M9 21l3 2 3-2"/></svg>';
+// Density toggle for the previews: pressed = comfortable (larger controls, 36–40px), not pressed = compact (default).
+const densityToggle = () => `<button type="button" class="icon-btn" id="density-btn" aria-label="Comfortable density" aria-pressed="false">${DENSITY}</button>`;
+// One round button: shows the moon in light mode (click: dark) and the sun in dark mode (click: light).
+const themeSwitch = () => `<button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme"><span class="ic-moon">${MOON}</span><span class="ic-sun">${SUN}</span></button>`;
 
 const page = (title, active, body, pre = '') => `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -186,7 +189,7 @@ const page = (title, active, body, pre = '') => `<!doctype html>
 <main class="main">
 <header class="top">${sectionTabs(active, pre)}<span class="spacer"></span>
 <div class="site-search"><input id="site-search" type="search" role="combobox" aria-label="Search components and guides" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Search  /" autocomplete="off" spellcheck="false"><ul id="site-search-list" role="listbox" aria-label="Results" hidden></ul></div>
-${accentPicker()}<a class="btn" href="${REPO_URL}">GitHub</a>${themeSwitch()}</header>
+<a class="btn" href="${REPO_URL}">GitHub</a>${densityToggle()}${accentPicker()}${themeSwitch()}</header>
 <article class="content" id="content" tabindex="-1">${body}</article></main>
 <script>
 (function(){var inp=document.getElementById('site-search'),list=document.getElementById('site-search-list'),idx=null,items=[],cur=-1,pre=${JSON.stringify(pre)};
@@ -204,9 +207,9 @@ list.addEventListener('mousedown',function(e){var li=e.target.closest('[data-u]'
 inp.addEventListener('blur',function(){setTimeout(close,100)});
 document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();inp.focus()}})})();
 function frames(msg){document.querySelectorAll('iframe').forEach(function(f){f.contentWindow&&f.contentWindow.postMessage(msg,'*')})}
-(function(){var H=document.documentElement,seg=document.querySelectorAll('[data-theme-set]');
-function mark(t){seg.forEach(function(b){b.setAttribute('aria-checked',String(b.dataset.themeSet===t))})}
-seg.forEach(function(b){b.onclick=function(){var t=b.dataset.themeSet;H.setAttribute('data-theme',t);try{localStorage.setItem('fb-theme',t)}catch(e){}mark(t);frames({fbTheme:t})}});
+(function(){var H=document.documentElement,b=document.getElementById('theme-btn');
+function mark(t){var l='Switch to '+(t==='dark'?'light':'dark')+' theme';b.setAttribute('aria-label',l);b.title=l}
+b.onclick=function(){var t=H.getAttribute('data-theme')==='dark'?'light':'dark';H.setAttribute('data-theme',t);try{localStorage.setItem('fb-theme',t)}catch(e){}mark(t);frames({fbTheme:t})};
 mark(H.getAttribute('data-theme')==='dark'?'dark':'light')})();
 (function(){var A=${JSON.stringify(ACCENTS.map(({ key, n, label, swatch }) => ({ key, n, label, swatch })))},cur='${DEFAULT_ACCENT}';
 try{cur=localStorage.getItem('fb-accent')||cur}catch(e){}
@@ -214,16 +217,17 @@ var btn=document.getElementById('accent-btn'),pop=document.getElementById('accen
 function isDeep(k){return /Deep$/.test(k)}
 function showSet(d){deep.checked=d;pop.querySelector('[data-set=base]').hidden=d;pop.querySelector('[data-set=deep]').hidden=!d}
 deep.onchange=function(){var d=deep.checked,k=d?(isDeep(cur)?cur:cur+'Deep'):cur.replace(/Deep$/,'');showSet(d);apply(k)};
-function show(k){var a=A.find(function(x){return x.key===k})||A.find(function(x){return x.key==='${DEFAULT_ACCENT}'});btn.querySelector('.sw-dot').style.background=a.swatch;btn.querySelector('.accent-num').textContent=a.n+' · '+a.label;
+function show(k){var a=A.find(function(x){return x.key===k})||A.find(function(x){return x.key==='${DEFAULT_ACCENT}'});btn.querySelector('.sw-dot').style.background=a.swatch;pop.querySelector('.accent-num').textContent=a.n+' · '+a.label;btn.setAttribute('aria-label','Accent: '+a.n+' · '+a.label);btn.title='Accent: '+a.n+' · '+a.label;
 pop.querySelectorAll('[data-accent]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.accent===a.key))})}
 function apply(k){cur=k;try{localStorage.setItem('fb-accent',k)}catch(e){}show(k);frames({fbAccent:k})}
 btn.onclick=function(e){e.stopPropagation();var o=pop.hidden;pop.hidden=!o;btn.setAttribute('aria-expanded',String(o))};
 pop.onclick=function(e){var t=e.target.closest('[data-accent]');if(t)apply(t.dataset.accent)};
 document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
-showSet(isDeep(cur));show(cur);
-var dens=document.getElementById('density-comfortable');try{dens.checked=localStorage.getItem('fb-density')==='comfortable'}catch(e){}
-dens.onchange=function(){var d=dens.checked?'comfortable':'compact';try{localStorage.setItem('fb-density',d)}catch(e){}frames({fbDensity:d})}})();
+showSet(isDeep(cur));show(cur);})();
+(function(){var b=document.getElementById('density-btn'),on=false;try{on=localStorage.getItem('fb-density')==='comfortable'}catch(e){}
+function mark(){b.setAttribute('aria-pressed',String(on));b.title=on?'Density: comfortable (larger controls in the previews)':'Density: compact (click for larger controls in the previews)'}
+b.onclick=function(){on=!on;var d=on?'comfortable':'compact';try{localStorage.setItem('fb-density',d)}catch(e){}mark();frames({fbDensity:d})};mark()})();
 document.querySelectorAll('.view-switch').forEach(function(g){var fig=g.closest('figure'),f=fig.querySelector('iframe'),base=f.getAttribute('src');
 g.onclick=function(e){var b=e.target.closest('[data-view]');if(!b)return;var m=b.dataset.view==='mobile';
 g.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fig.classList.toggle('is-mobile',m);f.src=base+(m?'&platform=mobile':'')}});

@@ -65,7 +65,7 @@ The Design settings page is the reference implementation: Accent colour, Glow ef
 
 ## Density
 
-Two densities, chosen by each user: **Compact** (default; dense desktop layout) and **Comfortable** (36px buttons, 40px inputs, rows and menu items, more table padding, 15px reading text in AI messages). Comfortable is the easy accessibility setting for people who find small targets hard to hit or dense screens hard to read.
+Two densities, chosen by each user: **Compact** (default; dense desktop layout) and **Comfortable** (36px buttons, 40px inputs, rows and menu items, 32px icon buttons, more table padding, 15px reading text in AI messages; only the small and default sizes grow, larger ones stay). Comfortable is the easy accessibility setting for people who find small targets hard to hit or dense screens hard to read.
 
 ```ts
 import { applyPlatform, applyDensity, useDensity } from './platform';

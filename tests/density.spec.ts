@@ -9,6 +9,16 @@ test('density: comfortable grows buttons, inputs and table rows; the Appearance 
   await expect.poll(async () => (await input.boundingBox())!.height).toBeGreaterThan(compact);
   expect((await input.boundingBox())!.height).toBeGreaterThanOrEqual(40);
 
+  await openPreview(page, 'Button');
+  const btn = page.locator('.mantine-Button-root:not([data-size^="compact"])').first();
+  const small = (await btn.boundingBox())!.height;
+  await page.evaluate(() => document.documentElement.setAttribute('data-density', 'comfortable'));
+  await expect.poll(async () => (await btn.boundingBox())!.height).toBeGreaterThanOrEqual(36);
+  expect(small).toBeLessThan(36);
+  // phones keep the 44px touch size
+  await page.evaluate(() => document.documentElement.setAttribute('data-platform', 'mobile'));
+  await expect.poll(async () => (await btn.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
   await openPreview(page, 'Appearance');
   await page.getByRole('radiogroup', { name: 'Density' }).getByText('Comfortable').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-density', 'comfortable');

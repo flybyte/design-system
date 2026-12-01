@@ -458,6 +458,21 @@ span.fb-crumb-sep { font-size: 13px; }
 .fb-brand-ground { width: 120px; height: 72px; border-radius: var(--mantine-radius-md); border: 1px solid var(--fb-border); }
 .fb-brand-ground--light { background: var(--fb-ground-light); }
 .fb-brand-ground--dark { background: var(--fb-ground-dark); }
+/* ===================================================================== Density
+   data-density on <html> (code/platform.ts): compact (default) | comfortable. Comfortable grows controls and rows
+   to 36–40px and adds space. Mantine sets the size variables inline, so these need !important. They come before the
+   platform layer and have the same specificity, so touch sizing (44px) on phones still wins. */
+/* only the small sizes grow; md and larger keep their size */
+:where([data-density="comfortable"]) .mantine-Button-root:where([data-size="xs"], [data-size="sm"]) { --button-height: 36px !important; --button-padding-x: 16px !important; --button-fz: 14px !important; }
+:where([data-density="comfortable"]) .mantine-Button-root:where([data-size="compact-xs"], [data-size="compact-sm"]) { --button-height: 30px !important; --button-padding-x: 10px !important; }
+:where([data-density="comfortable"]) .mantine-Input-wrapper:where([data-size="xs"], [data-size="sm"]) { --input-height: 40px !important; --input-fz: 14px !important; }
+:where([data-density="comfortable"]) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root) { min-width: 32px; min-height: 32px; }
+:where([data-density="comfortable"]) :is(.mantine-Checkbox-body, .mantine-Radio-body, .mantine-Switch-body) { min-height: 32px; align-items: center; }
+:where([data-density="comfortable"]) :is(.mantine-Tabs-tab, .mantine-NavLink-root, .mantine-Menu-item, .mantine-Combobox-option) { min-height: 40px; }
+:where([data-density="comfortable"]) .mantine-Table-table { --table-vertical-spacing: 12px !important; --table-horizontal-spacing: 14px !important; }
+:where([data-density="comfortable"]) .mantine-SegmentedControl-label { min-height: 32px; display: flex; align-items: center; justify-content: center; }
+:where([data-density="comfortable"]) :is(.fb-tool-head, .fb-plan-list li, .fb-setup-list li, .fb-ctx-row) { min-height: 40px; }
+:where([data-density="comfortable"]) :is(.fb-msg-text p, .fb-review) { font-size: 15px; }
 /* ===================================================================== Platform layer
    data-platform on <html> (code/platform.ts): web | desktop (Electron) | mobile (Capacitor).
    Touch sizing applies in the mobile app and on touch-first devices (data-pointer="coarse"); PhoneFrame sets it for previews. */
@@ -844,20 +859,6 @@ button.fb-tool-head:hover { background: var(--fb-row-hover); }
 .fb-setup-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; }
 .fb-setup-list li[data-next] { background: var(--fb-surface-2); }
 .fb-import .mantine-Stepper-content { padding-top: 0; }
-
-/* ===================================================================== Density
-   data-density on <html> (code/platform.ts): compact (default) | comfortable. Comfortable grows controls and rows
-   to 36–40px and adds space; touch sizing (data-platform="mobile") still wins where it is larger. */
-:where([data-density="comfortable"]) .mantine-Button-root:not([data-size^="compact"]) { --button-height: 36px; --button-padding-x: 16px; --button-fz: 14px; }
-:where([data-density="comfortable"]) .mantine-Button-root[data-size^="compact"] { --button-height: 30px; --button-padding-x: 10px; }
-:where([data-density="comfortable"]) :is(.mantine-Input-wrapper, .mantine-Input-input) { --input-height: 40px; --input-fz: 14px; }
-:where([data-density="comfortable"]) .mantine-ActionIcon-root { --ai-size: 34px; }
-:where([data-density="comfortable"]) :is(.mantine-Checkbox-body, .mantine-Radio-body, .mantine-Switch-body) { min-height: 32px; align-items: center; }
-:where([data-density="comfortable"]) :is(.mantine-Tabs-tab, .mantine-NavLink-root, .mantine-Menu-item, .mantine-Combobox-option) { min-height: 40px; }
-:where([data-density="comfortable"]) .mantine-Table-table { --table-vertical-spacing: 12px; --table-horizontal-spacing: 14px; }
-:where([data-density="comfortable"]) .mantine-SegmentedControl-label { min-height: 32px; display: flex; align-items: center; justify-content: center; }
-:where([data-density="comfortable"]) :is(.fb-tool-head, .fb-plan-list li, .fb-setup-list li, .fb-ctx-row) { min-height: 40px; }
-:where([data-density="comfortable"]) :is(.fb-msg-text p, .fb-review) { font-size: 15px; }
 
 /* ===================================================================== Accessibility preferences
    More contrast when the OS asks for it; visible focus and boundaries in Windows high-contrast (forced colours). */

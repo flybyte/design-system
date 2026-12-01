@@ -68,17 +68,18 @@ code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1
 .sw { display: inline-block; width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--fb-border); }
 
 /* Theme switch: sun / moon segmented control */
-.theme-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--fb-input); border: 1px solid var(--fb-border); }
-.theme-seg button { width: 34px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: var(--fb-dimmed); cursor: pointer; }
-.theme-seg button:hover { color: var(--fb-text); }
-.theme-seg button[aria-checked="true"] { background: var(--fb-btn-hover); color: var(--fb-text); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
-.theme-seg button:focus-visible { outline: 2px solid var(--fb-text); outline-offset: 1px; }
+/* Round icon buttons (accent, theme) */
+.icon-btn { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; background: var(--fb-btn); border: 1px solid var(--fb-btn-border); color: var(--fb-text); }
+.icon-btn:hover { background: var(--fb-btn-hover); }
+.icon-btn:focus-visible { outline: 2px solid var(--fb-focus); outline-offset: 2px; }
+.icon-btn[aria-pressed="true"] { background: var(--fb-text); color: var(--fb-body); border-color: var(--fb-text); }
+#theme-btn .ic-sun, [data-theme="dark"] #theme-btn .ic-moon { display: none; }
+[data-theme="dark"] #theme-btn .ic-sun { display: contents; }
 
 /* Accent picker (top bar) */
 .accent-picker { position: relative; }
-#accent-btn { gap: 8px; }
-#accent-btn .sw-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--fb-border-strong); }
-#accent-btn .accent-num { color: var(--fb-dimmed); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+#accent-btn .sw-dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--fb-swatch-ring); }
+.accent-pop .accent-num { color: var(--fb-text); font-family: 'JetBrains Mono', monospace; letter-spacing: 0; text-transform: none; }
 .accent-pop {
   position: absolute; right: 0; top: 38px; z-index: 5; width: 456px; padding: 12px 14px;
   background: var(--fb-body); border: 1px solid var(--fb-border); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
