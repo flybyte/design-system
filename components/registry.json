@@ -6,25 +6,6 @@
   ],
   "components": [
     {
-      "name": "Brand",
-      "group": "Brand",
-      "summary": "Logo mark, app icon, lockup, mascot",
-      "source": "code/examples.tsx",
-      "preview": {
-        "height": 470,
-        "wide": false
-      },
-      "platforms": {
-        "web": "yes",
-        "desktop": "yes",
-        "mobile": "yes"
-      },
-      "mobileNote": "",
-      "mobileAlternatives": [],
-      "desktopNote": "",
-      "desktopAlternatives": []
-    },
-    {
       "name": "Button",
       "group": "Buttons",
       "summary": "Button, Button.Group",
@@ -2180,6 +2161,26 @@
         "mobile": "adapt"
       },
       "mobileNote": "Built in: unified view only; side by side is desktop only.",
+      "mobileAlternatives": [],
+      "desktopNote": "",
+      "desktopAlternatives": []
+    },
+    {
+      "name": "FlybyteMark",
+      "group": "Data display",
+      "api": ["FlybyteMark"],
+      "summary": "FlybyteMark: the logo mark and square app icon as an inline SVG",
+      "source": "code/examples.tsx",
+      "preview": {
+        "height": 300,
+        "wide": false
+      },
+      "platforms": {
+        "web": "yes",
+        "desktop": "yes",
+        "mobile": "yes"
+      },
+      "mobileNote": "",
       "mobileAlternatives": [],
       "desktopNote": "",
       "desktopAlternatives": []

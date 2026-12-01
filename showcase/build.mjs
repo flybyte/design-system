@@ -68,7 +68,7 @@ const V = { js: hashOf('assets/bundle.js'), css: hashOf('assets/bundle.css'), to
 write('preview.html', `<!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flybyte UI preview</title>
-<script>var q=new URLSearchParams(location.search),H=document.documentElement;window.FLYBYTE_MASCOT_URL='assets/flybyte-mascot.svg';
+<script>var q=new URLSearchParams(location.search),H=document.documentElement;
 function setTheme(t){H.setAttribute('data-theme',t==='dark'?'dark':'light')}
 if(q.get('platform'))H.setAttribute('data-platform',q.get('platform'));if(q.get('pointer'))H.setAttribute('data-pointer',q.get('pointer'));
 var th=q.get('theme');try{th=localStorage.getItem('fb-theme')||th}catch(e){}setTheme(th);
@@ -97,7 +97,14 @@ const cards = REGISTRY.components.map((c) => ({ ...c, covers: c.summary, height:
 const groups = [...new Set(cards.map((c) => c.group))];
 const API = JSON.parse(read('components/api.json')).components;
 const groupsOf = (section) => groups.filter((g) => cards.some((c) => c.group === g && c.section === section));
-const DOCS = [['index', 'Overview', 'README.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+const DOCS = [['index', 'Overview', 'README.md'], ['brand', 'Brand', 'brand.md'], ['foundations', 'Foundations', 'foundations.md'], ['theming', 'Theming & accents', 'theming.md'], ['mobile', 'Mobile and platforms', 'mobile.md'], ['accessibility', 'Accessibility', 'ACCESSIBILITY.md'], ['mantine', 'Mantine inventory', 'mantine.md'], ['tokens', 'Tokens', null], ['agents', 'For AI agents', 'AGENTS.md']];
+// Brand page: the real marks from assets/, on both grounds, with downloads.
+const BRAND_SHOWCASE = (pre) => `<div class="brand-show">
+<figure class="brand-tile"><div class="brand-grounds"><div class="brand-ground light"><img src="${pre}assets/flybyte-logo.svg" alt="Flybyte logo mark on a light ground" height="44"></div><div class="brand-ground dark"><img src="${pre}assets/flybyte-logo.svg" alt="Flybyte logo mark on a dark ground" height="44"></div></div><figcaption><b>Logo mark</b> · the identity · <a href="${pre}assets/flybyte-logo.svg" download>flybyte-logo.svg</a></figcaption></figure>
+<figure class="brand-tile"><div class="brand-icons">${[16, 24, 32, 40, 48].map((s) => `<span><img src="${pre}assets/flybyte-icon.svg" alt="" width="${s}" height="${s}"><small>${s}</small></span>`).join('')}</div><figcaption><b>App icon</b> · square slots: rail, favicon · <a href="${pre}assets/flybyte-icon.svg" download>flybyte-icon.svg</a></figcaption></figure>
+<figure class="brand-tile"><div class="brand-lockups"><span class="brand-lockup"><img src="${pre}assets/flybyte-logo.svg" alt="" height="26">Flybyte</span><span class="brand-lockup"><img src="${pre}assets/flybyte-logo.svg" alt="" height="26">Flybyte <em>Wiki</em></span></div><figcaption><b>Lockup</b> · mark + name, product name optional</figcaption></figure>
+<figure class="brand-tile"><div class="brand-mascot"><img src="${pre}assets/flybyte-mascot.svg" alt="" width="88" height="88"><div><b>Welcome to Flybyte Wiki</b><span>Create your first page to get started.</span></div></div><figcaption><b>Mascot</b> · the personality, never the app icon · <a href="${pre}assets/flybyte-mascot.svg" download>flybyte-mascot.svg</a></figcaption></figure>
+</div>`;
 // Wireframe of the Mission Control app shell (themed with the site tokens).
 const MOCK_APP_SHELL = (pre) => `<figure class="mock" aria-label="App shell layout: workspace rail, sub-navigation, page header and content">
 <div class="mock-shell">
@@ -130,7 +137,7 @@ const MOCK_APP_SHELL = (pre) => `<figure class="mock" aria-label="App shell layo
 const md = (s, pre = '') => marked.parse(s)
   .replace(/href="(?!https?:)([^"#]+)\.md(#[^"]*)?"/g, (m, p, h) => `href="${path.basename(p) === 'README' ? 'index' : path.basename(p)}.html${h || ''}"`)
   // layout mockups replace their placeholder comments
-  .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL(pre))
+  .replace(/<!-- mockup:app-shell -->/g, () => MOCK_APP_SHELL(pre)).replace(/<!-- brand:showcase -->/g, () => BRAND_SHOWCASE(pre))
   // wide code blocks scroll: make them reachable by keyboard
   .replace(/<pre>/g, '<pre tabindex="0">')
   // inline colour codes get a swatch: `#3c7bff` -> [■ #3c7bff]
@@ -243,6 +250,8 @@ for (const [k, t, src] of DOCS) {
   write(`${k}.html`, page(t, k, body));
 }
 
+// The Brand component page moved to Docs → Brand (FlybyteMark stays a component): keep old links working.
+write('components/Brand.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · Flybyte UI</title><meta http-equiv="refresh" content="0; url=../brand.html"><link rel="canonical" href="../brand.html"></head><body><p>Brand is now in the docs: <a href="../brand.html">Brand</a>.</p></body></html>`);
 // The App patterns page moved to Templates: keep old links working.
 write('patterns.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · Flybyte UI</title><meta http-equiv="refresh" content="0; url=templates.html"><link rel="canonical" href="templates.html"></head><body><p>App patterns are now part of <a href="templates.html">Templates</a>.</p></body></html>`);
 

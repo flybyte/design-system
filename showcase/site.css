@@ -247,3 +247,22 @@ h1 .status-b { font-size: 12px; }
 .api-table td:first-child { white-space: nowrap; }
 .api-table code { font-size: 12px; }
 .api-req { font-size: 11px; color: var(--fb-err); }
+
+/* Brand page */
+.brand-show { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.brand-tile { margin: 0; border: 1px solid var(--fb-border); border-radius: 10px; overflow: hidden; background: var(--fb-surface); display: flex; flex-direction: column; }
+.brand-tile > div { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px 20px; min-height: 140px; }
+.brand-tile figcaption { padding: 10px 14px; border-top: 1px solid var(--fb-border); font-size: 13px; color: var(--fb-dimmed); }
+.brand-tile figcaption b { color: var(--fb-text); }
+.brand-grounds { padding: 0 !important; gap: 0 !important; align-items: stretch !important; }
+.brand-ground { flex: 1; display: flex; align-items: center; justify-content: center; }
+.brand-ground.light { background: var(--fb-ground-light, #f7f8fa); }
+.brand-ground.dark { background: var(--fb-ground-dark, #1c2027); }
+.brand-icons { align-items: flex-end !important; }
+.brand-icons span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.brand-icons small { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--fb-dimmed); }
+.brand-lockups { flex-direction: column; }
+.brand-lockup { display: inline-flex; align-items: center; gap: 10px; font: 700 22px/1 Inter, sans-serif; color: var(--fb-text); }
+.brand-lockup em { font-style: normal; font-weight: 500; color: var(--fb-dimmed); margin-left: -4px; }
+.brand-mascot div { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.brand-mascot span { color: var(--fb-dimmed); font-size: 13px; }

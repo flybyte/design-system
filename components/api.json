@@ -1512,6 +1512,39 @@
     }
    ]
   },
+  "FlybyteMark": {
+   "source": "code/examples.tsx",
+   "exports": [
+    {
+     "name": "FlybyteMark",
+     "kind": "component",
+     "description": "The Flybyte logo mark as an inline SVG. When to use it: brand.md.",
+     "props": [
+      {
+       "name": "size",
+       "type": "number",
+       "required": false,
+       "default": "40",
+       "description": "Height in px. The wide mark is about twice as wide."
+      },
+      {
+       "name": "square",
+       "type": "boolean",
+       "required": false,
+       "default": "false",
+       "description": "The app icon: the mark centred in a square, for square slots (workspace rail, favicon, sign-in cards)."
+      },
+      {
+       "name": "label",
+       "type": "string",
+       "required": false,
+       "default": "'Flybyte'",
+       "description": "Accessible name. Set \"\" when nearby text already names Flybyte (a lockup, a labelled home link); the mark is then hidden from assistive technology."
+      }
+     ]
+    }
+   ]
+  },
   "MobileHeader": {
    "source": "code/mobile.tsx",
    "exports": [

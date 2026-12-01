@@ -66,7 +66,7 @@ Every Mantine 9 component is themed; the cards show each one with Flybyte props.
 
 | Card | Mantine components covered | Group |
 |---|---|---|
-| Brand | Logo mark, app icon, lockup, mascot | Brand |
+| FlybyteMark | Logo mark and square app icon | Data display |
 | Button | Button, Button.Group | Buttons |
 | ActionIcon | ActionIcon, ActionIcon.Group | Buttons |
 | UtilityButtons | CloseButton, CopyButton, FileButton, UnstyledButton | Buttons |

@@ -11,15 +11,6 @@
   "mobile": "Capacitor app (iOS, Android)"
  },
  "components": {
-  "Brand": {
-   "web": "yes",
-   "desktop": "yes",
-   "mobile": "yes",
-   "mobileNote": "",
-   "mobileAlternatives": [],
-   "desktopNote": "",
-   "desktopAlternatives": []
-  },
   "Button": {
    "web": "yes",
    "desktop": "yes",
@@ -1036,6 +1027,15 @@
    "desktop": "yes",
    "mobile": "adapt",
    "mobileNote": "Built in: unified view only; side by side is desktop only.",
+   "mobileAlternatives": [],
+   "desktopNote": "",
+   "desktopAlternatives": []
+  },
+  "FlybyteMark": {
+   "web": "yes",
+   "desktop": "yes",
+   "mobile": "yes",
+   "mobileNote": "",
    "mobileAlternatives": [],
    "desktopNote": "",
    "desktopAlternatives": []

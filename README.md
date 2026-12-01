@@ -20,7 +20,7 @@ The Flybyte design system: a Mantine 9 theme, design tokens, usage guidelines an
 | `components/registry.json` | **Single source** for the component list (group, summary, source, preview size, platforms, status, API exports, and which groups are Templates); `npm run generate` writes `platforms.json`, `components/api.json`, `tokens.dtcg.json`, the platform block of each guide, the `mobile.md` tables, `tokens.css` and the token blocks in `flybyte.css` |
 | `eslint/`, `eslint.config.js`, `stylelint.config.js` | Design-system lint rules (later `@flybyte/eslint`): no hard-coded colours, valid variants, platform restrictions, accessible names, spacing scale; `npm run lint` |
 | `tokens.json`, `tokens.css`, `tokens.dtcg.json` | Colour, type, spacing, radius and shadow tokens; CSS variables; the W3C DTCG format |
-| `foundations.md`, `theming.md`, `templates.md`, `mobile.md`, `mantine.md`, `ACCESSIBILITY.md` | Foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, layouts without an example screen yet, mobile and platforms, Mantine component inventory, accessibility statement (WCAG 2.2 AA) |
+| `brand.md`, `foundations.md`, `theming.md`, `templates.md`, `mobile.md`, `mantine.md`, `ACCESSIBILITY.md` | Brand (logo mark, mascot), foundations (states, motion, elevation, icons, focus, RTL, writing), theming and accents, layouts without an example screen yet, mobile and platforms, Mantine component inventory, accessibility statement (WCAG 2.2 AA) |
 | `platforms.json` | Per component: web, desktop app, mobile app (`yes`, `adapt`, `no`) and what to use instead |
 | `AGENTS.md` | Guide for AI agents using or changing the system; the site also publishes `components.json` and `llms.txt` |
 | `components/<Name>/README.md` | Usage guideline per component |
@@ -130,9 +130,9 @@ Flybyte UI is the interface language for every Flybyte product. It is **Mantine 
 
 ## Brand marks
 
-- **Logo mark** (`assets/Logos/flybyte-logo.svg`, square app icon `flybyte-icon.svg`): the identity. App icon in the workspace rail (40px, links home), sign-in cards (46px), favicons, page headers, documentation. Minimum 16px; clear space ≥ ¼ of its height.
-- **Mascot** (`assets/Logos/flybyte-mascot.svg`): personality, not identity. First-run and empty states, welcome and success moments, 404 and error pages, marketing. Never as an app icon, favicon or in navigation; never below 64px.
-- Never recolour, outline, rotate or put text on either. See the Brand page for the full rules.
+- **Logo mark** (`assets/flybyte-logo.svg`, square app icon `assets/flybyte-icon.svg`, in React `FlybyteMark`): the identity. App icon in the workspace rail (40px, links home), sign-in cards (46px), favicons, page headers, documentation. Minimum 16px; clear space ≥ ¼ of its height.
+- **Mascot** (`assets/flybyte-mascot.svg`): personality, not identity. First-run and empty states, welcome and success moments, 404 and error pages, marketing. Never as an app icon, favicon or in navigation; never below 64px.
+- Never recolour, outline, rotate or put text on either. See `brand.md` (Docs → Brand) for the full rules.
 
 ## Accessibility
 

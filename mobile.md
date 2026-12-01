@@ -86,7 +86,6 @@ Tablets (768px and wider) keep the desktop layout with touch sizes.
 <!-- generated:availability -->
 | Component | Web | Desktop | Mobile | On mobile |
 | --- | --- | --- | --- | --- |
-| Brand | yes | yes | yes |  |
 | Button | yes | yes | yes | 44px tall automatically. Put the one primary action full width at the bottom of a form or sheet. |
 | ActionIcon | yes | yes | adapt | Visual size can stay; the touch area grows to 44px automatically. Prefer a labelled button when space allows: there is no hover tooltip on touch. |
 | UtilityButtons | yes | yes | yes | CopyButton must show visible feedback ("Copied"); FileButton opens the native file and camera picker. |
@@ -192,6 +191,7 @@ Tablets (768px and wider) keep the desktop layout with touch sizes.
 | DateRange | yes | yes | adapt | Presets as Chips first. Automatic: the range calendar opens as a bottom sheet. |
 | LogStream | yes | yes | adapt | Automatic: each line wraps and its time, level and source sit above the message. Put filters in a BottomSheet. |
 | DiffViewer | yes | yes | adapt | Built in: unified view only; side by side is desktop only. |
+| FlybyteMark | yes | yes | yes |  |
 | ChatScreen | yes | yes | adapt | Built in: the conversation list is its own page; a chat opens full screen with Back. |
 | SettingsScreen | yes | yes | adapt | Built in: the sections are a MobileList; each opens full screen with Back; Save and Discard sit at the bottom. |
 | AgentRunScreen | yes | yes | adapt | The plan and outputs move above the timeline; the composer stays at the bottom. |

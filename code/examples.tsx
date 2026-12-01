@@ -47,9 +47,6 @@ import { AccountMenu, AppearanceButton, AppearancePanel, AppearanceSheet, Scheme
 import type { ColumnDef } from '@tanstack/react-table';
 import { flybyteTheme, flybyteCssVariables, FLYBYTE_ACCENTS, FLYBYTE_ACCENT_LIST, type FlybyteAccent } from './theme';
 
-/** Mascot image: the design-system host serves it at /_blob/…; other hosts set window.FLYBYTE_MASCOT_URL. */
-const MASCOT_URL: string = (typeof window !== 'undefined' && (window as any).FLYBYTE_MASCOT_URL) || '/_blob/7c11f9332d634a75eae19d378e115ef8';
-
 const S = { stroke: 1.6 };
 const I = (C: React.ComponentType<any>, size = 16) => <C size={size} stroke={1.6} />;
 /** The Flybyte infinity mark, inlined so it works on every host. `square` gives the app-icon box (size × size); otherwise `size` is the height. Pass `label=""` when a text name sits next to it. */
@@ -71,7 +68,16 @@ const LOGO_INNER = `<defs>
     <polygon points="256,116.06 289.94,150 256,183.94 222.06,150" fill="#7C3AED" />
   </g>`;
 let logoSeq = 0;
-export function FlybyteMark({ size = 40, square = false, label = 'Flybyte' }: { size?: number; square?: boolean; label?: string }) {
+export interface FlybyteMarkProps {
+  /** Height in px. The wide mark is about twice as wide. */
+  size?: number;
+  /** The app icon: the mark centred in a square, for square slots (workspace rail, favicon, sign-in cards). */
+  square?: boolean;
+  /** Accessible name. Set "" when nearby text already names Flybyte (a lockup, a labelled home link); the mark is then hidden from assistive technology. */
+  label?: string;
+}
+/** The Flybyte logo mark as an inline SVG. When to use it: brand.md. */
+export function FlybyteMark({ size = 40, square = false, label = 'Flybyte' }: FlybyteMarkProps) {
   const id = React.useMemo(() => `fb-mark-${++logoSeq}`, []);
   return (
     <svg viewBox={square ? '58 -48 396 396' : '58 52 396 196'} width={square ? size : Math.round((size * 396) / 196)} height={size}
@@ -675,13 +681,12 @@ function SwitchChipDemo() {
     </Col>
   );
 }
-function BrandDemo() {
+function FlybyteMarkDemo() {
   return (
     <Col gap="lg">
-      <div><L>Logo mark on light and dark grounds</L><Row gap="md"><Center className="fb-brand-ground fb-brand-ground--light"><FlybyteMark size={44} /></Center><Center className="fb-brand-ground fb-brand-ground--dark"><FlybyteMark size={44} /></Center></Row></div>
-      <div><L>Lockup: mark + wordmark, product name optional</L><Row gap="xl"><Group gap={10} wrap="nowrap"><FlybyteMark size={26} label="" /><Text fw={700} fz={22} lh={1}>Flybyte</Text></Group><Group gap={10} wrap="nowrap"><FlybyteMark size={26} label="" /><Text fw={700} fz={22} lh={1}>Flybyte <Text span inherit c="dimmed" fw={500}>Wiki</Text></Text></Group></Row></div>
-      <div><L>App icon (square): 16 · 24 · 32 · 40 · 48 px</L><Group gap="lg" align="flex-end">{[16, 24, 32, 40, 48].map((s) => <Stack key={s} gap={4} align="center"><FlybyteMark square size={s} label={`App icon, ${s} pixels`} /><Text size="xs" ff="monospace" c="dimmed">{s}</Text></Stack>)}</Group></div>
-      <div><L>Mascot: personality moments, never the app icon</L><Group gap="lg" wrap="nowrap"><img src={MASCOT_URL} alt="" width={88} height={88} /><Stack gap={2}><Text fw={600}>Welcome to Flybyte Wiki</Text><Text size="sm" c="dimmed">Create your first page to get started.</Text><Button variant="filled" size="xs" mt={6} w="fit-content" leftSection={I(IconPlus, 14)}>New page</Button></Stack></Group></div>
+      <div><L>Logo mark: size is the height in px (default 40)</L><Row gap="lg">{[16, 24, 32, 44].map((s) => <FlybyteMark key={s} size={s} label={`Flybyte, ${s} pixels`} />)}</Row></div>
+      <div><L>square: the app icon, for rail, favicon and sign-in slots</L><Row gap="lg"><FlybyteMark square size={40} /><Center className="fb-brand-ground fb-brand-ground--dark" w={72} h={56}><FlybyteMark square size={40} /></Center></Row></div>
+      <div><L>label: names the mark; empty when text next to it already says Flybyte</L><Row gap="xl"><UnstyledButton aria-label="Flybyte home"><FlybyteMark square size={40} label="" /></UnstyledButton><Group gap={10} wrap="nowrap"><FlybyteMark size={26} label="" /><Text fw={700} fz={22} lh={1}>Flybyte <Text span inherit c="dimmed" fw={500}>Wiki</Text></Text></Group></Row></div>
     </Col>
   );
 }
@@ -1678,7 +1683,7 @@ function ApiClientScreen() {
 export const DEMOS: Record<string, () => React.ReactElement> = {
   Button: ButtonDemo, ActionIcon: ActionIconDemo, UtilityButtons: CloseCopyFileDemo, ToggleButton: ToggleButtonDemo, SplitButton: SplitButtonDemo, ToggleToolbar: ToggleToolbarDemo, ActionBar: ActionBarDemo,
   TextInput: TextInputDemo, NumberInput: NumberMaskDemo, Select: SelectDemo, SelectDropdown: SelectOpenDemo, CascaderTreeSelect: CascaderTreeSelectDemo, InputGroup: InputGroupDemo, InputSections: InputSectionsDemo, Combobox: ComboboxDemo, ComboboxMulti: ComboboxMultiDemo,
-  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, Rating: RatingDemo, Brand: BrandDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
+  Checkbox: CheckboxDemo, Radio: RadioDemo, Switch: SwitchChipDemo, Slider: SliderDemo, Rating: RatingDemo, FlybyteMark: FlybyteMarkDemo, ColorInput: ColorDemo, FileInput: FileJsonFieldsetDemo,
   NavLink: NavLinkDemo, Sidebar: SidebarDemo, Tabs: TabsDemo, DataGrid: DataGridDemo, DataGridTree: DataGridTreeDemo, Breadcrumbs: BreadcrumbsDemo, Pagination: PaginationDemo, Stepper: StepperDemo, Tree: TreeTocMenubarDemo,
   Alert: AlertDemo, Notification: NotificationDemo, Progress: ProgressDemo, Skeleton: SkeletonDemo, EmptyState: EmptyStateDemo, LoadingOverlay: LoadingOverlayDemo,
   Modal: ModalDemo, ConfirmDialog: ConfirmDemo, Drawer: DrawerDemo, Menu: PopoverMenuDemo, Tooltip: TooltipHoverDemo, Dialog: DialogOverlayDemo, Tour: TourDemo, Spotlight: SpotlightDemo,

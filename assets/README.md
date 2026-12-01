@@ -1,6 +1,6 @@
 # Logos
 
-See the Brand page (`components/Brand/README.md`) for when to use which mark.
+See `brand.md` (Docs → Brand) for when to use which mark.
 
 - `flybyte-logo.svg`: the Flybyte infinity mark in the brand palette (brand-blue, brand-blue-deep, brand-violet, brand-violet-deep, brand-coral, brand-amber, brand-orange). The identity. Multi-colour; never recolour. Works on light and dark grounds.
 - `flybyte-icon.svg`: the same mark centred in a square: the app icon (workspace rail 40px, sign-in cards 46px, favicon). In React use `FlybyteMark square`.
