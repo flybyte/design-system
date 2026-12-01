@@ -110,5 +110,6 @@ The platform layer in `flybyte.css` makes buttons and inputs 44px tall, gives ic
   2. Run **Update visual baselines** on that branch (`gh workflow run update-baselines.yml --ref <branch>`). It commits only the screenshots that changed and lists them in the run summary.
   3. Review that list (and the images): only the parts your change touched may appear. Anything else is a regression: fix it and repeat.
   4. Merge the branch into `main` (screenshots included). The test workflow on `main` is then green, so a visual failure there always means an unintended change.
+  Don't delete branches yourself: **Clean up stale branches** (`cleanup-branches.yml`) runs daily and deletes every unprotected branch except `main` whose last commit is 7+ days old and that has no open PR.
   Live demos must render a fixed state when `window.FLYBYTE_STILL` is set (see LogStream).
 - **Accessibility:** the axe scan (WCAG 2.0–2.2 A/AA, every impact) has no exception list: fix the cause, preferably centrally in `theme.ts` or `flybyte.css`. `code/` must pass `npm run lint` with zero warnings; an `eslint-disable` needs a comment saying why.

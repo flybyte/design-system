@@ -1,0 +1,62 @@
+name: Clean up stale branches
+
+# Daily: delete every branch whose last commit is DAYS or more days old.
+# Never touches the default branch, protected branches or branches with an open PR.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list the branches, delete nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: cleanup-branches
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete branches without a commit for 7 days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DAYS: 7
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          cutoff=$(date -u -d "-$DAYS days" +%s)
+          deleted=(); kept=()
+          open_prs=$(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" \
+                       --jq '.[] | select(.head.repo.full_name == env.REPO) | .head.ref')
+
+          while IFS=$'\t' read -r name sha; do
+            [ "$name" = "$default" ] && continue
+            if grep -qxF -- "$name" <<< "$open_prs"; then kept+=("$name (open PR)"); continue; fi
+            last=$(gh api "repos/$REPO/commits/$sha" --jq .commit.committer.date)
+            if [ "$(date -u -d "$last" +%s)" -le "$cutoff" ]; then
+              if [ "$DRY_RUN" != "true" ]; then
+                gh api -X DELETE "repos/$REPO/git/refs/heads/$name"
+              fi
+              deleted+=("$name (last commit $last)")
+            else
+              kept+=("$name (last commit $last)")
+            fi
+          done < <(gh api --paginate "repos/$REPO/branches?per_page=100" \
+                     --jq '.[] | select(.protected | not) | "\(.name)\t\(.commit.sha)"')
+
+          {
+            if [ "$DRY_RUN" = "true" ]; then echo "### Dry run: would delete ${#deleted[@]} branch(es)"
+            else echo "### Deleted ${#deleted[@]} branch(es)"; fi
+            for b in "${deleted[@]}"; do echo "- $b"; done
+            echo "### Kept ${#kept[@]} branch(es) (recent commit or open PR)"
+            for b in "${kept[@]}"; do echo "- $b"; done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
